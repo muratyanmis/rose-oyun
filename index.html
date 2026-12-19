@@ -630,7 +630,7 @@ body.touch .help .kb{display:none}
   <div class="sbox pomain"><i class="cn"></i><i class="cn"></i><i class="cn"></i><i class="cn"></i>
     <div class="pol"><button class="btn" id="poplay">OYNA</button>
       <button class="btn" id="poinst" hidden>📲 Telefona / bilgisayara yükle</button><p class="poih" id="poih" hidden></p>
-      <a class="poon" href="https://claude.ai/artifact/9HWb2aedrsCp8zZRVogSux" target="_blank" rel="noopener">🌐 Çevrimiçi sunucu (PvP, lonca, pazar) · claude.ai</a>
+      <a class="poon" href="https://claude.ai/artifact/9HWb2aedrsCp8zZRVogSux" target="_blank" rel="noopener">🌐 claude.ai sürümü (ayrı dünya)</a>
       <div class="poh">KRALLIKLAR (OYUNDA)</div><div id="poking"></div>
       <div class="poh">SUNUCULAR</div><div id="posrv"></div></div>
     <div class="por"><div class="potabs" role="tablist" id="potabs">
@@ -688,6 +688,7 @@ body.touch .help .kb{display:none}
   </div>
 </div>
 
+<script src="mp.js"></script>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
 <script type="module">
 import * as THREE from 'three';
@@ -3006,7 +3007,7 @@ function ptBody(){const A=netAll();
  <h3>Kontroller</h3><ul><li>Bilgisayar: WASD/ok tuşları hareket, Boşluk saldırı, 1–5 beceriler, I envanter, C karakter, B beceriler, N grup, L lonca, Enter sohbet.</li><li>Telefon: soldaki joystick ve sağdaki düğmeler. Oyun yatay ekranda oynanır.</li></ul>
  <h3>Birlikte oynamak</h3><ul><li>Diğer krallıkların oyuncularına saldırabilirsin; kendi krallığına saldırmak için PK modunu açmalısın.</li><li>Bölge bossları ortaktır: birlikte vurun, hasar veren herkes ganimet alır.</li><li>Sohbette <b>!</b> bağırma, <b>#</b> grup, <b>%</b> lonca mesajıdır.</li></ul>`}
 function renderPortal(force){if($('portal').hidden)return;const A=netAll();
- $('polive').innerHTML=NET.room?`<b>●</b> ${A.g.length+A.lobby} çevrimiçi · oyunda <b>${A.g.length}</b> · portalda ${A.lobby}`:'<span class="off">○ Web sürümü · tek oyunculu</span>';
+ $('polive').innerHTML=NET.room?`<b>●</b> ${A.g.length+A.lobby} çevrimiçi · oyunda <b>${A.g.length}</b> · portalda ${A.lobby}`:'<span class="off">○ Çevrimiçi bağlantı yok · tek başına oynayabilirsin</span>';
  const kc={};for(const k in KING)kc[k]=0;for(const o of A.g)kc[o.k]++;const mx=Math.max(1,...Object.values(kc));
  $('poking').innerHTML=Object.keys(KING).map(k=>`<div class="pok"><span style="color:${KING[k].c}">${KING[k].n}</span><i><b style="width:${kc[k]/mx*100}%;background:${KING[k].c}"></b></i><span>${kc[k]}</span></div>`).join('');
  $('posrv').innerHTML=SRV.map(v=>{let t=0;const cs=CHS.map((c,i)=>{const n=chCount(v.id,i);t+=n;return n?c.n+' '+n:''}).filter(Boolean).join(' · ');return `<div class="pos"><b>${v.n} <small class="podim">${v.tag}</small></b><span class="${t?'':'z'}">${t} oyuncu</span></div>${cs?`<div class="pos" style="font-size:11px"><span></span><span>${cs}</span></div>`:''}`}).join('');
