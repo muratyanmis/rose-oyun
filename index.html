@@ -2527,6 +2527,10 @@ const zn={t:-1};$('mm').addEventListener('click',()=>openWmap());
 
 /* ---------- HUD ---------- */
 let uiDirty=true;
+for(const ev of ['touchstart','touchend'])$('sk').addEventListener(ev,e=>{if(e.cancelable)e.preventDefault()},{passive:false});
+/* hızlı ikinci dokunuşta tarayıcının sayfayı büyütmesini engelle (iOS) */
+{let lastTap=0;document.addEventListener('touchend',e=>{const now=e.timeStamp,t=e.target;if(now-lastTap<350&&e.cancelable&&e.changedTouches.length===1&&!(t.closest&&t.closest('input,textarea,select,.slot,#grid,[data-slot],#slist,#clist,#kcards,#cslots'))){e.preventDefault();
+ if(t.closest&&!t.closest('#sk,#joy,canvas')){const c=t.closest('button,a,label,[data-act],[data-k],[data-m],[data-sv],[data-ch]')||t;c.click()}}lastTap=now},{passive:false})}
 $('sk').addEventListener('pointerdown',e=>{const b=e.target.closest('.s');if(!b)return;e.preventDefault();e.stopPropagation();useSkill(+b.dataset.k)});
 function hud(){calc();
  $('lv').textContent='Sv. '+P.lvl+' '+CLS[P.cls].n;$('pn').textContent=P.name;$('pn').style.color=KING[P.king].c;
