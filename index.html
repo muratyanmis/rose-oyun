@@ -94,7 +94,7 @@ body.touch #chatw{bottom:auto;top:40%;left:50%;transform:translateX(-50%);width:
 #rot{display:none;position:fixed;inset:0;z-index:999;background:radial-gradient(#2a1810,#0b0604);color:#f3d98b;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px;font-family:Cinzel,serif}#rot b{font-size:22px}#rot small{font:14px 'Noto Sans',sans-serif;color:#cbbfa6;max-width:280px}#rot svg{animation:rotp 2s ease-in-out infinite}@keyframes rotp{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
 @media(orientation:portrait){body.touch #rot{display:flex}}
 #onl{display:block;margin:0 auto;background:none;border:0;cursor:pointer;text-decoration:underline dotted;text-align:center;font:600 11px 'Noto Sans',sans-serif;color:#9fe0a0;text-shadow:0 1px 2px #000}
-#bossb{position:fixed;left:50%;top:84px;transform:translateX(-50%);width:min(380px,70vw);padding:6px 10px;text-align:center;z-index:6;pointer-events:none}#bossb b{display:block;color:#ffd36a;font:700 13px Cinzel,serif}#bossb small{display:block;color:#cbbfa6;font-size:11px;margin-top:2px}
+
 #zn{text-align:center;font:700 13px 'Cinzel',serif;color:var(--gold2);text-shadow:0 1px 3px #000}
 #coords{text-align:center;font-size:11px;color:#bba;margin-top:-6px;text-shadow:0 1px 2px #000}
 .mbtn{background:linear-gradient(#5a1414,#3a0c0c);border:1px solid var(--gold);border-radius:4px;padding:8px 6px;font-size:13px;font-weight:600;position:relative;min-height:40px}
@@ -368,7 +368,7 @@ body.touch .help .kb{display:none}
 @media(max-height:520px){
  body.touch #mapw{display:grid;grid-template-columns:1fr 1fr;gap:4px;width:150px}
  body.touch #mm{grid-column:span 2;width:104px;height:104px;justify-self:center}
- body.touch #bossb{top:136px;width:min(300px,62vw);left:42%;padding:4px 8px}body.touch #bossb b{font-size:11px}body.touch #bossb small{font-size:10px}
+
  body.touch #zn{grid-column:span 2;font-size:11px}body.touch #coords{display:none}
  body.touch .mbtn{min-height:30px;padding:3px;font-size:11px}body.touch .mbtn kbd{display:none}
  body.touch #me{width:190px;padding:5px 8px}body.touch #me .nm{font-size:12px}body.touch .bar{height:13px}body.touch .bar span{font-size:10px;line-height:11px}
@@ -484,7 +484,6 @@ body.touch .help .kb{display:none}
     <button id="bGuild" class="gmtag" hidden title="Lonca (L)">Lonca</button>
   </div>
   <button id="warb" class="panel" hidden aria-label="Krallık savaşı durumu"></button>
-  <div id="bossb" class="panel" hidden><b id="bossn"></b><div class="bar hp"><i id="bossi"></i><span id="bosst"></span></div><small id="bossm"></small></div>
   <div id="tg" class="panel" hidden><div id="tgn"></div><div class="bar hp"><i id="tgb"></i><span id="tgt"></span></div></div>
   <div id="mapw">
     <canvas id="mm" width="316" height="316"></canvas>
@@ -1307,10 +1306,7 @@ function netTick(dt){bossTick();if(P.target&&P.target.kind==='peer'&&!pvpOk(P.ta
  const js=JSON.stringify(q);if(js===NET.last)return;NET.last=js;NET.room.presence(q).catch(()=>{})}
 
 function netUi(){mkTick();gwTick();guildSelfSync();if(!$('guild').hidden)renderGuild();if(GD.pend&&T>GD.pend.until){GD.pend=null;$('ginv').hidden=true}partyTick();partyFrame();if(!$('party').hidden)renderParty();if(PT.pend&&T>PT.pend.until){PT.pend=null;$('pinv').hidden=true}const on=$('onl');$('bParty').hidden=!NET.room;if(NET.room){let n=1,m=1;for(const o of NET.others.values()){n++;if(o.map===MAPID)m++}on.hidden=false;on.textContent=(NET.on?'● ':'○ ')+(document.body.classList.contains('touch')?n+' çevrimiçi · Grup':'Çevrimiçi: '+n+' · bu haritada '+m+' · Grup (N)')}else on.hidden=true;
- const bb=$('bossb'),B=MAP.boss;if(!B||dst(P,B)>1000){bb.hidden=true;return}const b=mobs.find(m=>m.boss);bb.hidden=false;
- if(b){let k=BN.d>0?1:0;for(const [key,v] of BN.seen){const i=key.lastIndexOf(':');if(+key.slice(i+1)===BN.e&&v>0)k++}const r=clamp(b.hp/b.maxhp,0,1);
-  $('bossn').textContent='☠ '+b.m.n+' · Sv.'+b.lvl;$('bossi').style.width=(r*100)+'%';$('bosst').textContent='%'+Math.ceil(r*100);$('bossm').textContent=k?k+' savaşçı saldırıyor'+(BN.d>0?' · senin hasarın: '+Math.round(BN.d):''):'Ortak boss: çevrimiçi oyuncularla birlikte yenebilirsin'}
- else{const left=BN.killAt?Math.max(0,BN.killAt+BOSS_RESP-Date.now()):0;$('bossn').textContent='☠ '+MAPS[MAPID].n+' Bossu';$('bossi').style.width='0%';$('bosst').textContent='';$('bossm').textContent=left?'Yeniden doğuşa '+fmtT(left/1000):'Uyanıyor…'}}
+ }
 netInit();
 function spawnWild(){for(let k=0;k<25;k++){const x=80+R()*(WORLD-160),y=80+R()*(WORLD-160);const z=zoneAt(x,y);if(!z||dC(x,y)<460||fishSafe(x,y)||!freeSpot(x,y,16))continue;if(running&&Math.abs(x-P.x)<W/2+100&&Math.abs(y-P.y)<H/2+100)continue;const L=MAP.zm[z];const m=mkMob(L[(R()*L.length)|0],x,y,lvlAt(x,y));m.wild=1;mobs.push(m);return}}
 function addMobNear(s,aggro,el){const z=zoneAt(s.x,s.y)||1,L=MAP.zm[z];for(let k=0;k<15;k++){const a=R()*6.28,d=60+R()*60,x=s.x+Math.cos(a)*d,y=s.y+Math.sin(a)*d;if(!freeSpot(x,y,14))continue;const m=mkMob(el?(z===3?'oni':L[L.length-1]):L[(R()*L.length)|0],x,y,s.lvl,el);if(aggro){m.aggro=true;m.state='chase'}mobs.push(m);return m}}
@@ -2374,7 +2370,7 @@ function hud(){calc();
  $('mpb').style.width=(100*P.mp/S.mmp)+'%';$('mpt').textContent=Math.floor(P.mp)+' / '+S.mmp;
  {const b=[];if(P.shield>0)b.push((P.shieldN||'Kalkan')+' '+Math.ceil(P.shield));if(P.bless>0)b.push('Kutsama '+Math.ceil(P.bless));if(P.rage>0)b.push('Nara '+Math.ceil(P.rage));if(P.evade>0)b.push('Pelerin '+Math.ceil(P.evade));const vz=P.vicT>0?'Zafer '+fmtT(P.vicT):'';const fk=Object.keys(P.fb||{}).filter(k=>P.fb[k]>0),fz=fk.length?'Balık: '+fk.map(k=>FBN[k]+' '+fmtT(P.fb[k])).join(', '):'';const pr=[b.length?b.join(' · ')+' sn':'',vz,fz].filter(Boolean);$('buff').textContent=pr.length?pr.join(' · '):(zoneAt(P.x,P.y)===0?'Güvenli bölge · hızlı iyileşme':'')}
  const xn=need(P.lvl);$('xpb').style.width=(100*P.xp/xn)+'%';$('xpt').textContent='TP %'+(100*P.xp/xn).toFixed(1);
- const t=P.target;if(t&&!t.gone){$('tg').hidden=false;$('tgn').textContent='Sv.'+t.lvl+' '+(t.kind==='stone'?stSty().n:(t.el?'Lider ':'')+t.m.n);$('tgn').style.color=dcol(t.lvl);$('tgb').style.width=(100*t.hp/t.maxhp)+'%';$('tgt').textContent=Math.max(0,Math.ceil(t.hp))+' / '+t.maxhp}else $('tg').hidden=true;
+ const t=P.target;if(t&&!t.gone&&!t.boss){$('tg').hidden=false;$('tgn').textContent='Sv.'+t.lvl+' '+(t.kind==='stone'?stSty().n:(t.el?'Lider ':'')+t.m.n);$('tgn').style.color=dcol(t.lvl);$('tgb').style.width=(100*t.hp/t.maxhp)+'%';$('tgt').textContent=Math.max(0,Math.ceil(t.hp))+' / '+t.maxhp}else $('tg').hidden=true;
  skEls.forEach((el,i)=>{const s=SK[i];el.querySelector('.cd').style.height=(s.cd?100*P.cds[i]/s.cd:0)+'%';el.classList.toggle('low',!!(s.mp&&P.mp<s.mp)||((i===6||i===7)&&!countOf(i===6?'hp':'mp')));if(i>=6)el.querySelector('.n').textContent=countOf(i===6?'hp':'mp')});
  const sb=$('sptb');sb.hidden=!P.spt;sb.textContent=P.spt;
  const pb=$('ptsb');pb.hidden=!P.pts;pb.textContent=P.pts;
