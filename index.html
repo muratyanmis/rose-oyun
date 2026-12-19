@@ -279,6 +279,16 @@ body.touch #chatw{bottom:auto;top:40%;left:50%;transform:translateX(-50%);width:
  repeating-linear-gradient(90deg,transparent 0 6px,#7a6a58 6px 9px,transparent 9px 18px,#7a6a58 18px 21px,transparent 21px 30px),linear-gradient(#2a221c,#120d0a);background-size:30px 14px,100% 100%;background-position:0 16px,0 0;background-repeat:repeat-x,no-repeat}
 .ver{position:fixed;left:10px;bottom:52px;z-index:13;font-size:12px;color:#998f7f;pointer-events:none}
 #bye{text-align:center;color:#f3e9d2;font-size:16px}
+#gmlog{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:12px;background:rgba(6,2,2,.72);backdrop-filter:blur(4px)}#gmlog[hidden]{display:none}
+.gmlb{width:min(380px,94vw);max-height:96vh;overflow:auto;background:linear-gradient(#2a0e0c,#140806);border:1px solid var(--gold);border-radius:10px;box-shadow:0 0 0 4px rgba(217,180,90,.12),0 18px 60px #000;padding:20px 22px 14px;text-align:center;color:var(--ink)}
+.gmcr{width:64px;height:74px;filter:drop-shadow(0 4px 10px rgba(240,106,152,.35))}.gmlb h2{font:800 24px 'Cinzel',serif;color:var(--gold2);margin:6px 0 2px;letter-spacing:.04em}.gmls{margin:0 0 14px;color:#cbbfa6;font-size:14px}
+.gmlf{display:block;text-align:left;font-size:13px;color:var(--gold2);margin-bottom:4px}.gmlpw{display:flex;border:1px solid #8a6a30;border-radius:6px;background:#0c0504;overflow:hidden}.gmlpw:focus-within{border-color:var(--gold2);box-shadow:0 0 0 2px rgba(243,217,139,.25)}
+.gmlpw input{flex:1;min-width:0;background:none;border:0;color:var(--ink);font-size:17px;padding:10px 12px;outline:none;letter-spacing:.05em}.gmlpw button{background:none;border:0;border-left:1px solid #3a2410;color:#cbbfa6;width:46px;font-size:18px;cursor:pointer}.gmlpw button[aria-pressed="true"]{color:var(--gold2)}
+.gmlc{display:flex;align-items:center;gap:8px;justify-content:flex-start;margin:10px 0 2px;font-size:14px;color:#cbbfa6;cursor:pointer}.gmlc input{width:18px;height:18px;accent-color:#b8202a}
+.gmle{min-height:20px;margin:6px 0;color:#ff8a8a;font-size:14px}.gmlbt{display:flex;gap:10px}.gmlbt .btn{flex:1;font-family:'Cinzel',serif;font-size:16px;min-height:44px}.gmlbt .go{background:linear-gradient(#a3262a,#5a0c0c)}.gmlbt .gr{background:linear-gradient(#6a6a66,#3c3c3a);border-color:#9a9a92}
+.gmlbt .btn:disabled{opacity:.6;cursor:wait}.gmlo{font:700 18px 'Cinzel',serif;color:#7fd6ff;margin:4px 0}.gmln{display:block;margin-top:12px;color:#8a8070;font-size:12px}
+.pogm{width:100%;margin-top:10px;background:linear-gradient(#2a3a5a,#141e30);border-color:#7f9fd6}.pogm.on{background:linear-gradient(#1f5a4a,#0e2a22);border-color:#7fd6ff;color:#bfefff}
+@media(max-height:520px){.gmlb{padding:10px 16px 8px}.gmcr{width:40px;height:46px}.gmlb h2{font-size:19px;margin:2px 0}.gmls{margin-bottom:8px}.gmln{margin-top:6px}}
 #portal{position:fixed;inset:0;z-index:14;display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 12px 60px;overflow:auto;background:linear-gradient(rgba(6,3,3,.55),rgba(6,3,3,.35) 30%,rgba(6,3,3,.8) 75%,rgba(4,2,2,.95))}
 #portal .logo{font:800 clamp(40px,9vw,72px)/1 'Cinzel',serif;letter-spacing:.08em;color:var(--gold2);text-shadow:0 0 26px rgba(240,106,152,.55),0 4px 0 #5a1414,0 8px 20px #000;text-align:center}
 #portal .logo small{display:block;font:600 clamp(12px,3vw,16px) 'Cinzel',serif;color:var(--rose);margin-top:4px}
@@ -632,12 +642,26 @@ body.touch .help .kb{display:none}
       <button class="btn" id="poinst" hidden>📲 Telefona / bilgisayara yükle</button><p class="poih" id="poih" hidden></p>
       <a class="poon" href="https://claude.ai/artifact/9HWb2aedrsCp8zZRVogSux" target="_blank" rel="noopener">🌐 claude.ai sürümü (ayrı dünya)</a>
       <div class="poh">KRALLIKLAR (OYUNDA)</div><div id="poking"></div>
-      <div class="poh">SUNUCULAR</div><div id="posrv"></div></div>
+      <div class="poh">SUNUCULAR</div><div id="posrv"></div><button class="btn pogm" id="pogm" type="button" hidden>🛡 GM Girişi</button></div>
     <div class="por"><div class="potabs" role="tablist" id="potabs">
       <button data-pt="news" class="on" role="tab">Haberler</button><button data-pt="online" role="tab">Çevrimiçi</button><button data-pt="rank" role="tab">Sıralama</button><button data-pt="invite" role="tab">Davet Et</button><button data-pt="guide" role="tab">Rehber</button></div>
       <div id="pobody"></div></div>
   </div>
 </div>
+<div id="gmlog" hidden role="dialog" aria-modal="true" aria-labelledby="gmlt"><form class="gmlb" id="gmlf" autocomplete="off" novalidate>
+  <svg class="gmcr" viewBox="0 0 64 74" aria-hidden="true"><defs><linearGradient id="gmg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3d98b"/><stop offset="1" stop-color="#a87a28"/></linearGradient><linearGradient id="gmr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8e1b1b"/><stop offset="1" stop-color="#3d0d0d"/></linearGradient></defs>
+   <path d="M32 2 L60 12 V36 C60 54 46 66 32 72 C18 66 4 54 4 36 V12Z" fill="url(#gmr)" stroke="url(#gmg)" stroke-width="3"/>
+   <g fill="#f06a98" stroke="#5a0c1c" stroke-width="1"><circle cx="32" cy="30" r="9"/><circle cx="24" cy="36" r="7"/><circle cx="40" cy="36" r="7"/><circle cx="27" cy="44" r="7"/><circle cx="37" cy="44" r="7"/></g><circle cx="32" cy="38" r="4.5" fill="#ffd27a"/>
+   <path d="M20 58 L32 50 L44 58" fill="none" stroke="url(#gmg)" stroke-width="3" stroke-linecap="round"/></svg>
+  <h2 id="gmlt">Yönetici Girişi</h2><p class="gmls" id="gmls">Oyun yöneticisi (GM) olarak gir</p>
+  <div id="gmlin"><label class="gmlf" for="gmpw">GM şifresi</label><span class="gmlpw"><input id="gmpw" type="password" autocomplete="current-password" spellcheck="false" autocapitalize="off"><button type="button" id="gmeye" aria-label="Şifreyi göster" aria-pressed="false">👁</button></span>
+   <label class="gmlc"><input type="checkbox" id="gmrem" checked> Bu cihazda hatırla</label>
+   <p class="gmle" id="gmle" role="alert"></p>
+   <div class="gmlbt"><button type="button" class="btn gr" id="gmcan">Vazgeç</button><button type="submit" class="btn go" id="gmgo">Giriş yap</button></div></div>
+  <div id="gmlok" hidden><p class="gmlo">✦ GM olarak giriş yaptın</p><p class="gmls">Oyunda adının yanındaki <b>GM</b> etiketine dokunarak ya da <kbd>G</kbd> tuşuyla yönetici panelini açabilirsin.</p>
+   <div class="gmlbt"><button type="button" class="btn gr" id="gmout">Çıkış yap</button><button type="button" class="btn go" id="gmclose">Tamam</button></div></div>
+  <small class="gmln">Şifren bu cihazdan dışarı gönderilmez; doğrulama cihazında yapılır.</small>
+ </form></div>
 <div id="srv">
   <div class="logo">ROSE<small>Uzak Doğu Efsaneleri</small></div>
   <div class="sbox" id="sbox"><i class="cn"></i><i class="cn"></i><i class="cn"></i><i class="cn"></i>
@@ -688,6 +712,7 @@ body.touch .help .kb{display:none}
   </div>
 </div>
 
+<script>window.ROSE_GMKEY={"v":1,"pub":"MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEMzh1aFQYHrZjD6iGwxv9XtBvCiBwqpFeZ2OP0WJRZc57i1Bja2CRxE45Tbb/5KArYmUtb7V337Lhyut20GES1A==","salt":"+2FeZck8FxmIJwQeqBUCDA==","iv":"qumI9W7PZ+DxZyIF","it":310000,"enc":"XmORl4+0YMVi8dWgZ+8vC1C/l3r2ucKjVsiWKMzTJHZWDUcA0KUfJLbRxfzjU4oCr/lWCdzHlF0GynX0eZ/Fx/6LKSNjrhVGUbmZHfpg/3twHhZUyfyJAKvNMp/b7WkkglZeD3X/rfQjTP/a0AK0WFNZBepTBr2wNZ59qSnROckQFwTWP6tUWAG1YF/tx/dfjL0OrekERlFgqw=="};</script>
 <script src="mp.js"></script>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
 <script type="module">
@@ -1502,7 +1527,7 @@ function gmStatus(){const w=WAR.ph==='war'?`<b style="color:#ff9a5a">Sürüyor �
  const e=k=>evOn(k)?`<b style="color:#b9f07a">Açık ×${EV[k].m} · ${fmtT(evLeft(k))}</b>`:'<b style="color:#998f7f">Kapalı</b>';
  const a=$('gmw'),b=$('gmx'),c=$('gmg');if(a)a.innerHTML='Durum: '+w;if(b)b.innerHTML='Durum: '+e('xp');if(c)c.innerHTML='Durum: '+e('gold');
  const s1=$('gmws');if(s1){s1.disabled=WAR.ph==='war';$('gmwn').disabled=WAR.ph==='war';$('gmwe').disabled=WAR.ph==='off'}}
-function renderGm(){setTimeout(gmPl,0);$('gmbody').innerHTML=`<p class="dim" style="margin-top:0">Oyun Yöneticisi (GM) olarak etkinlikleri sen açıp kapatırsın. Ayarlar bu tarayıcıdaki tüm sunucu ve karakterlerde geçerlidir.</p>
+function renderGm(){setTimeout(gmPl,0);$('gmbody').innerHTML=(GMK&&GMS.key?'<button class="btn" data-gmout="1" style="float:right;margin-left:8px">GM oturumunu kapat</button>':'')+`<p class="dim" style="margin-top:0">Oyun Yöneticisi (GM) olarak etkinlikleri sen açıp kapatırsın. Ayarlar bu tarayıcıdaki tüm sunucu ve karakterlerde geçerlidir.</p>
  <h3 class="fh">⚔ Krallık Savaşı</h3><p id="gmw" class="gms"></p>
  <div class="gmb"><button class="btn" id="gmws">60 sn sonra başlat</button><button class="btn" id="gmwn">Hemen başlat</button><button class="btn" id="gmwe">Bitir / iptal</button></div>
  <div class="gmg">${gmSel('war.dur','Savaş süresi')}${gmSel('war.capT','Sancak alma süresi')}${gmSel('war.riv','Düşman savaşçı')}${gmSel('war.ally','Müttefik savaşçı')}${gmSel('war.every','Otomatik tekrar')}</div>
@@ -1548,7 +1573,7 @@ $('gmbody').addEventListener('click',e=>{const rq=e.target.closest('[data-rq]'),
  else if(b.id==='gmlvlb'){const v=num2('gmlvl',1,120),o=P.lvl;if(v>o){P.pts+=(v-o)*3;P.spt=(P.spt||0)+(v-o)}P.lvl=v;P.xp=0;log('GM: Seviye '+v+' yapıldı.','#7fd6ff');gmAfter();P.hp=S.mhp;P.mp=S.mmp}
  else if(b.id==='gmptsb'){P.pts=num2('gmpts',0,999);log('GM: Statü puanı '+P.pts+'.','#7fd6ff');gmAfter()}
  else if(b.id==='gmsptb'){P.spt=num2('gmspt',0,999);log('GM: Beceri puanı '+P.spt+'.','#7fd6ff');gmAfter()}
- else if(b.dataset.gl){gmGiveLvl(b.dataset.gl)}
+ else if(b.dataset.gl){gmGiveLvl(b.dataset.gl)}else if(b.dataset.gmout){gmLogout()}
  else if(b.id==='gmheal'){calc();P.hp=S.mhp;P.mp=S.mmp;log('GM: Can ve mana dolduruldu.','#7fd6ff');gmAfter()}
  else if(b.id==='gmring'){P.ringT=0;log('GM: Yüzük beklemesi sıfırlandı.','#7fd6ff');gmAfter()}});
 $('gmbody').addEventListener('change',e=>{const el=e.target.closest('select[data-k]');if(!el)return;const [a,b]=el.dataset.k.split('.'),v=+el.value;if(b==='d'){gmDur[a]=v;return}
@@ -2503,9 +2528,9 @@ function trPeerEvents(o,tq,gl,mx){
  for(const v of tq){const n=num(v&&v.n,0,1e9,0);if(n<=o.tqs||!NET.me||v.to!==NET.me||typeof v.tid!=='string')continue;
   if(TR.st||o.map!==MAPID||dst(o,P)>TRD)continue;TR.pend={from:o.peer,tid:v.tid.slice(0,30),until:RT()+30};$('trinvt').textContent='🤝 '+o.rv.name+' (Sv.'+o.lvl+') seninle ticaret yapmak istiyor.';$('trinv').hidden=false}
  o.tqs=Math.max(o.tqs||0,mx(tq));
- for(const v of gl){const n=num(v&&v.n,0,1e9,0);if(n<=o.gls||!NET.me||v.to!==NET.me)continue;if(!GMUID||o.uid!==GMUID)continue;
-  const lv=Math.round(num(v.lv,1,120,0));if(!lv)continue;const old=P.lvl;if(lv>old){P.pts+=(lv-old)*3;P.spt=(P.spt||0)+(lv-old)}P.lvl=lv;P.xp=0;calc();P.hp=S.mhp;P.mp=S.mmp;uiDirty=true;save();
-  log('✦ GM seviyeni '+lv+' yaptı'+(lv>old?' (+'+(lv-old)*3+' statü, +'+(lv-old)+' beceri puanı)':'')+'.','#7fd6ff');float(P.x,P.y,'Sv. '+lv,'#7fd6ff',true,3.5)}
+ for(const v of gl){const n=num(v&&v.n,0,1e9,0);if(n<=o.gls||!NET.me||v.to!==NET.me)continue;const lv=Math.round(num(v.lv,1,120,0));if(!lv)continue;
+  if(GMK){if(typeof v.s!=='string'||v.s.length>200)continue;const me=NET.me;gmVer('rosegm1|'+o.peer+'|'+me+'|'+lv+'|'+n,v.s).then(ok=>{if(ok&&NET.me===me)gmLvlApply(lv)});continue}
+  if(!GMUID||o.uid!==GMUID)continue;gmLvlApply(lv)}
  o.gls=Math.max(o.gls||0,mx(gl))}
 function trTick(){if(TR.pend&&RT()>TR.pend.until){TR.pend=null;$('trinv').hidden=true}
  if(!TR.st)return;const o=TR.peer&&NET.others.get(TR.peer);
@@ -2538,11 +2563,40 @@ $('trinvy').onclick=()=>{const q=TR.pend;TR.pend=null;$('trinv').hidden=true;con
 $('trinvn').onclick=()=>{TR.pend=null;$('trinv').hidden=true;log('Ticaret isteğini reddettin.','#cbbfa6')};
 /* ---------- GM: başka oyuncunun seviyesi ---------- */
 let GMUID=null;
+/* GM girişi (web sürümü): şifre, sürüme gömülü şifreli imza anahtarını çözer; GM işlemleri imzalanır, diğer oyuncular açık anahtarla doğrular */
+const GMK=window.ROSE_GMKEY||null,GMS={key:null,tries:0,lockT:0};
+const b64d=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),b64e=u=>{let s='';new Uint8Array(u).forEach(c=>s+=String.fromCharCode(c));return btoa(s)},TE=new TextEncoder(),ECA={name:'ECDSA',namedCurve:'P-256'},ECS={name:'ECDSA',hash:'SHA-256'};
+let gmPubP=null;const gmPub=()=>gmPubP||(gmPubP=crypto.subtle.importKey('spki',b64d(GMK.pub),ECA,false,['verify']));
+async function gmUnlock(pw){const base=await crypto.subtle.importKey('raw',TE.encode(pw),'PBKDF2',false,['deriveKey']);const ak=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64d(GMK.salt),iterations:GMK.it,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+ const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(GMK.iv)},ak,b64d(GMK.enc));return crypto.subtle.importKey('pkcs8',raw,ECA,false,['sign'])}
+const gmSign=async t=>b64e(await crypto.subtle.sign(ECS,GMS.key,TE.encode(t)));
+const gmVer=async(t,sg)=>{try{return await crypto.subtle.verify(ECS,await gmPub(),b64d(sg),TE.encode(t))}catch(_){return false}};
+async function gmCheck(k){try{const sg=await crypto.subtle.sign(ECS,k,TE.encode('rosegm-test'));return await crypto.subtle.verify(ECS,await gmPub(),sg,TE.encode('rosegm-test'))}catch(_){return false}}
+const gmIdb=(mode,fn)=>new Promise((res,rej)=>{const r=indexedDB.open('rose-gm',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onerror=()=>rej(r.error);r.onsuccess=()=>{const d=r.result,tx=d.transaction('k',mode),q=fn(tx.objectStore('k'));tx.oncomplete=()=>{res(q&&q.result);d.close()};tx.onerror=()=>{rej(tx.error);d.close()}}});
+function gmBtn(){const b=$('pogm');if(!b)return;b.hidden=!GMK;b.classList.toggle('on',!!GMS.key);b.textContent=GMS.key?'🛡 GM olarak giriş yapıldı':'🛡 GM Girişi'}
+function gmSet(k){GMS.key=k;GM=!!k||ptOwner;gmApply();if(!GM&&$('gm'))$('gm').hidden=true;uiDirty=true;ptDirty=true;gmBtn()}
+async function gmRestore(){gmBtn();if(!GMK||!window.indexedDB||!crypto.subtle)return;try{const k=await gmIdb('readonly',st=>st.get('key'));if(k&&await gmCheck(k))gmSet(k)}catch(_){}}
+function gmLogOpen(){const L=$('gmlog');L.hidden=false;const ok=!!GMS.key;$('gmlin').hidden=ok;$('gmlok').hidden=!ok;$('gmls').textContent=ok?'Yönetici oturumun açık':'Oyun yöneticisi (GM) olarak gir';$('gmle').textContent='';
+ if(!ok){$('gmpw').value='';$('gmpw').type='password';$('gmeye').setAttribute('aria-pressed','false');setTimeout(()=>$('gmpw').focus(),30)}else setTimeout(()=>$('gmclose').focus(),30)}
+function gmLogClose(){$('gmlog').hidden=true;$('gmpw').value=''}
+async function gmLogin(){const pw=$('gmpw').value,e=$('gmle'),go=$('gmgo');if(!GMK)return;
+ if(RT()<GMS.lockT){e.textContent='Çok fazla hatalı deneme. '+Math.ceil(GMS.lockT-RT())+' sn sonra tekrar dene.';return}
+ if(!pw){e.textContent='Şifreni yaz.';$('gmpw').focus();return}
+ if(!crypto.subtle){e.textContent='Bu tarayıcı güvenli girişi desteklemiyor (https gerekli).';return}
+ go.disabled=true;go.textContent='Doğrulanıyor…';e.textContent='';
+ try{const k=await gmUnlock(pw);if(!(await gmCheck(k)))throw 0;GMS.tries=0;if($('gmrem').checked)await gmIdb('readwrite',st=>st.put(k,'key')).catch(()=>{});else await gmIdb('readwrite',st=>st.delete('key')).catch(()=>{});
+  gmSet(k);$('gmpw').value='';$('gmlin').hidden=true;$('gmlok').hidden=false;$('gmls').textContent='Yönetici oturumun açık';if(running)log('✦ GM olarak giriş yaptın.','#7fd6ff');setTimeout(()=>$('gmclose').focus(),30)}
+ catch(_){GMS.tries++;if(GMS.tries>=5){GMS.lockT=RT()+30;GMS.tries=0;e.textContent='Şifre yanlış. Çok fazla deneme: 30 sn bekle.'}else e.textContent='Şifre yanlış.';$('gmpw').select()}
+ go.disabled=false;go.textContent='Giriş yap'}
+async function gmLogout(){try{await gmIdb('readwrite',st=>st.delete('key'))}catch(_){}gmSet(null);gmLogClose();if(running)log('GM oturumu kapatıldı.','#cbbfa6')}
+function gmLvlApply(lv){const old=P.lvl;if(lv>old){P.pts+=(lv-old)*3;P.spt=(P.spt||0)+(lv-old)}P.lvl=lv;P.xp=0;calc();P.hp=S.mhp;P.mp=S.mmp;uiDirty=true;save();
+ log('✦ GM seviyeni '+lv+' yaptı'+(lv>old?' (+'+(lv-old)*3+' statü, +'+(lv-old)+' beceri puanı)':'')+'.','#7fd6ff');float(P.x,P.y,'Sv. '+lv,'#7fd6ff',true,3.5)}
 function gmPl(){const box=$('gmpl');if(!box)return;const ae=document.activeElement;if(ae&&box.contains(ae)&&ae.tagName==='INPUT')return;
  const L=[...NET.others.values()].filter(o=>!o.self);if(!NET.room){box.innerHTML='<p class="dim" style="margin:0">Çevrimiçi bağlantı yok.</p>';return}
  if(!L.length){box.innerHTML='<p class="dim" style="margin:0">Şu an oyunda başka oyuncu yok. Seviye yalnızca çevrimiçi oyunculara verilebilir.</p>';return}
  box.innerHTML=L.map(o=>`<div class="gmc"><label class="gmr"><span style="color:${KING[o.rv.king].c}">${escH(o.rv.name)}</span> · Sv.${o.lvl} · ${escH(MAPS[o.map].n)}<input type="number" min="1" max="120" value="${o.lvl}" data-glv="${escH(o.peer)}" aria-label="Yeni seviye"></label><button class="btn" data-gl="${escH(o.peer)}">Seviye ver</button></div>`).join('')}
 function gmGiveLvl(peer){if(!GM)return;const o=NET.others.get(peer),inp=$('gmpl').querySelector(`[data-glv="${CSS.escape(peer)}"]`);if(!o||!inp)return;const lv=clamp(Math.round(+inp.value||0),1,120);
+ if(GMK){if(!GMS.key||!NET.me)return;const n=++NET.glseq;gmSign('rosegm1|'+NET.me+'|'+peer+'|'+lv+'|'+n).then(sg=>{NET.gl.push({n,to:peer,lv,s:sg});if(NET.gl.length>8)NET.gl.shift();NET.sendT=0});log('GM: '+o.rv.name+' adlı oyuncunun seviyesi '+lv+' yapılıyor…','#7fd6ff');return}
  NET.glseq++;NET.gl.push({n:NET.glseq,to:peer,lv});if(NET.gl.length>8)NET.gl.shift();NET.sendT=0;log('GM: '+o.rv.name+' adlı oyuncunun seviyesi '+lv+' yapılıyor…','#7fd6ff')}
 /* ---------- pazar ---------- */
 const MK={tab:'list',sel:null,open:false,name:'',ls:[],ax:0,ay:0,seq:0,by:[],sd:[],sseq:0,pend:new Map(),late:new Map(),npc:[],sig:'',lk:0};
@@ -2961,6 +3015,10 @@ function netAll(){const g=[];let lobby=0;for(const p of NET.peers||[]){if(p.kind
 function chCount(sv,cn){let n=0;for(const p of NET.peers||[]){if(p.kind!=='viewer')continue;const q=p.presence||{};if(q.g==='rose1'&&q.sv===sv&&q.cn===cn&&MAPS[q.m])n++}return n}
 function showPortal(){$('portal').hidden=false;$('srv').hidden=true;$('sband').hidden=true;$('sver').hidden=false;ptDirty=true;renderPortal(true)}
 $('poplay').onclick=()=>{$('portal').hidden=true;showSrv()};
+$('pogm').onclick=gmLogOpen;$('gmlf').addEventListener('submit',e=>{e.preventDefault();gmLogin()});$('gmcan').onclick=gmLogClose;$('gmclose').onclick=gmLogClose;$('gmout').onclick=gmLogout;
+$('gmeye').onclick=()=>{const i=$('gmpw'),sh=i.type==='password';i.type=sh?'text':'password';$('gmeye').setAttribute('aria-pressed',String(sh));$('gmeye').setAttribute('aria-label',sh?'Şifreyi gizle':'Şifreyi göster');i.focus()};
+$('gmlog').addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();gmLogClose()}e.stopPropagation()});$('gmlog').addEventListener('pointerdown',e=>{if(e.target===$('gmlog'))gmLogClose()});
+gmRestore();
 $('sportal').onclick=()=>{showPortal()};
 $('potabs').addEventListener('click',e=>{const b=e.target.closest('[data-pt]');if(!b)return;ptTab=b.dataset.pt;for(const x of $('potabs').children){x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)}renderPortal(true)});
 $('pobody').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
@@ -2978,7 +3036,7 @@ function rkSync(force){if(!GD.db||!GD.uid||RK.ro||RK.pend||!running)return;const
  const ref=GD.db.doc('players/'+GD.uid);const fail=e=>{RK.pend=false;const m=String(e&&(e.code||e.message)||'');if(/perm|denied|invalid|forbid/i.test(m))RK.ro=true};
  ref.update({ch:{[key]:row}}).then(()=>{RK.pend=false},()=>ref.set({ch:{[key]:row}}).then(()=>{RK.pend=false},fail))}
 function rkInit(){try{const C=window.claude;if(!C||typeof C.use!=='function')return;
- Promise.all([C.use('db'),C.use('user')]).then(async([db,user])=>{if(user){try{ptOwner=!!(await user.isOwner())}catch(_){}GM=ptOwner;gmApply();uiDirty=true;ptDirty=true}if(!db)return;
+ Promise.all([C.use('db'),C.use('user')]).then(async([db,user])=>{if(user){try{ptOwner=!!(await user.isOwner())}catch(_){}GM=ptOwner||!!GMS.key;gmApply();uiDirty=true;ptDirty=true}if(!db)return;
   try{const ref=db.doc('gm/owner');if(ptOwner&&user){const id=await user.id();GMUID=id;const cur=await ref.get().catch(()=>null);if(!cur||!cur.exists||cur.data().uid!==id)await ref.set({uid:id})}else{const sn=await ref.get();if(sn&&sn.exists&&typeof sn.data().uid==='string')GMUID=sn.data().uid}}catch(_){}
   const tm=setTimeout(()=>{if(!RK.ready){RK.err='Sıralamaya şu an ulaşılamıyor.';ptDirty=true}},10000);
   db.collection('players').onSnapshot(sn=>{if(!sn.metadata.fromCache){clearTimeout(tm);RK.ready=true;RK.err=''}const rows=[];
