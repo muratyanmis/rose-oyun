@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Rose – Uzak Doğu Efsaneleri</title>
 <meta name="description" content="Rose – Uzak Doğu Efsaneleri: tarayıcıda ve telefonda ücretsiz oynanan 3D aksiyon RPG.">
 <link rel="manifest" href="manifest.webmanifest">
@@ -22,6 +22,7 @@
 html,body{height:100%}
 body{margin:0;overflow:hidden;background:#0c0908;color:var(--ink);font:14px/1.4 'Noto Sans',system-ui,sans-serif;user-select:none;-webkit-user-select:none}
 #gl{position:fixed;inset:0;display:block}
+html,body,button,input,select,textarea,a,[data-k],.slot{touch-action:manipulation}
 canvas#c{position:fixed;inset:0;display:block;touch-action:none}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
@@ -2813,6 +2814,7 @@ function hideDet(){if(sel!==null){sel=null;if(!$('inv').hidden)renderInv()}$('de
 document.addEventListener('pointerdown',e=>{if($('det').hidden)return;if(e.target.closest('#det,.slot'))return;hideDet()});
 setInterval(()=>{if($('inv').hidden&&!$('det').hidden){sel=null;$('det').hidden=true}},250);
 $('grid').addEventListener('click',e=>{const b=e.target.closest('.slot');if(!b)return;const i=+b.dataset.i;sel=inv[i]?(sel===i?null:i):null;renderInv()});
+for(const ev of ['gesturestart','gesturechange'])document.addEventListener(ev,e=>e.preventDefault(),{passive:false});
 $('grid').addEventListener('dblclick',e=>{const b=e.target.closest('.slot');if(!b)return;const i=+b.dataset.i;const it=inv[i];if(it){sel=i;const t=it.type;const a=t==='hp'||t==='mp'?'use':t==='cfish'||t==='bean'?'use':t==='rod'?'eq':t==='weapon'||t==='armor'||GEAR[t]?'eq':t==='book'||t==='crystal'?'read':null;if(a)act(a);else renderInv()}});
 document.querySelector('.ipg').addEventListener('click',e=>{const b=e.target.closest('[data-pg]');if(!b)return;ipg=+b.dataset.pg;if(typeof sel==='number')sel=null;$('det').hidden=true;renderInv()});
 const ISORT={ring:-1,weapon:0,armor:1,helm:2,shld:3,neck:4,boot:5,book:6,crystal:7,bean:7.2,seal:7.5,ore:7.7,shard:8,hp:9,mp:10,rod:11,bait:12,cfish:13,fish:14};
