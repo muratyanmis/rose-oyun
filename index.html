@@ -48,7 +48,7 @@ body.touch #fishb kbd{display:none}
 #market{width:min(520px,96vw)}.mktabs{display:flex;gap:6px;margin-bottom:8px}.mktabs .btn{flex:1}.mktabs .btn:not(.on){opacity:.55}.mktabs .btn.on{background:linear-gradient(#8a1c1c,#4a0c0c);border-color:var(--gold);color:var(--gold2)}
 .mks{border:1px solid #5a3a1a;border-radius:6px;margin:0 0 8px;background:#1a0e08}.mks>header{display:flex;align-items:center;gap:8px;padding:7px 9px;cursor:pointer}.mks>header b{flex:1;color:var(--gold2)}.mks>header small{color:#cbbfa6}
 .mki{display:flex;align-items:center;gap:8px;padding:5px 9px;border-top:1px solid #3a2414}.mki .slot{width:40px;height:40px;flex:none}.mki .slot img{width:100%;height:100%}.mki div{flex:1;min-width:0;font-size:13px}.mki .gold{white-space:nowrap}
-.mki input{width:92px}.mki input.n{width:52px}.mkh{font:700 14px Cinzel,serif;color:var(--gold2);margin:10px 0 6px}.mkf{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:8px}.mkf input{flex:1;min-width:140px}
+.mki input{width:92px}.mki input.n{width:52px}.mki [data-mi]{cursor:pointer}.mki .mkn:hover b{text-decoration:underline}.mkh{font:700 14px Cinzel,serif;color:var(--gold2);margin:10px 0 6px}.mkf{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:8px}.mkf input{flex:1;min-width:140px}
 #bMkt{position:fixed;right:10px;top:50%;transform:translateY(-50%);z-index:4;padding:10px 14px;font:800 15px 'Noto Sans',sans-serif;color:var(--gold2);border:1px solid var(--gold);cursor:pointer;min-height:44px}
 #tele{width:min(560px,96vw)}.wm{position:relative;height:280px;background:radial-gradient(circle at 50% 52%,#3a4a2a,#1a1a12 75%);border:1px solid #5a4a2a;border-radius:8px;overflow:hidden}
 .wm svg{position:absolute;inset:0;width:100%;height:100%}.wm line{stroke:#c9a66b55;stroke-width:.6;stroke-dasharray:1.5 1.2}
@@ -1466,7 +1466,7 @@ function netTick(dt){if(BANNED)return;bossTick();if(P.target&&P.target.kind==='p
   if(o.a){o.atkT-=dt;if(o.atkT<=0)o.atkT=.3}else o.atkT=0}
  NET.uiT-=dt;if(NET.uiT<=0){NET.uiT=.4;netUi()}
  NET.sendT-=dt;if(!NET.room||NET.sendT>0)return;NET.sendT=.12;
- const M=live.get(P);const q={g:'rose1',sv:SRV[srvSel].id,cn:chSel,m:MAPID,x:Math.round(P.x),y:Math.round(P.y),h:M&&M.hd!=null?Math.round(M.hd*100)/100:0,c:P.cls,k:P.king,n:P.name,l:P.lvl,wt:weapon?weapon.t:0,pl:weapon?weapon.plus:0,at:armor?armor.t:0,ap:armor?armor.plus:0,wh:is2h(weapon)?1:0,wj:weapon&&weapon.jm?1:0,w2:weapon2?[weapon2.t,weapon2.plus,weapon2.jm?1:0]:0,hp:Math.round(P.hp),mh:Math.round(S.mhp),pk:P.pk?1:0,hh:NET.hits,kb:NET.kb,ch:NET.chat,gi:NET.ginv,pt:PT.id?{id:PT.id,l:PT.l,pm:isLeader()?[...PT.acc]:null}:null,iv:NET.inv,kk:NET.kick,gx:NET.gx,d:P.dead?1:0,a:P.atkT>0||P.cast>0?1:0,tq:TR.tq,tx:trPub(),gl:NET.gl,st:MK.open&&MAPID==='market'?{n:MK.name||P.name+' Tezgâhı',it:mkPub()}:null,by:MK.by,sd:MK.sd,
+ const M=live.get(P);const q={g:'rose1',sv:SRV[srvSel].id,cn:chSel,m:MAPID,x:Math.round(P.x),y:Math.round(P.y),h:M&&M.hd!=null?Math.round(M.hd*100)/100:0,c:P.cls,k:P.king,n:P.name,l:P.lvl,wt:weapon?weapon.t:0,pl:weapon?weapon.plus:0,at:armor?armor.t:0,ap:armor?armor.plus:0,wh:is2h(weapon)?1:0,wj:weapon&&weapon.jm?1:0,w2:weapon2?[weapon2.t,weapon2.plus,weapon2.jm?1:0]:0,hp:Math.round(P.hp),mh:Math.round(S.mhp),pk:P.pk?1:0,hh:NET.hits,kb:NET.kb,ch:NET.chat,gi:NET.ginv,pt:PT.id?{id:PT.id,l:PT.l,pm:isLeader()?[...PT.acc]:null}:null,iv:NET.inv,kk:NET.kick,gx:NET.gx,d:P.dead?1:0,a:P.atkT>0||P.cast>0?1:0,tq:TR.tq,tx:trPub(),gl:NET.gl,st:null,by:MK.by,sd:MK.sd,
   b:MAP.boss?{m:MAPID,e:BN.e,d:Math.round(BN.d),k:BN.killAt,a:mobs.some(m=>m.boss)?1:0}:null};
  const js=JSON.stringify(q);if(js===NET.last)return;NET.last=js;NET.room.presence(q).catch(()=>{})}
 
@@ -1721,7 +1721,7 @@ let evWas={xp:evOn('xp'),gold:evOn('gold')};
 function evTick(){for(const k of ['xp','gold']){const o=evOn(k);if(evWas[k]&&!o)log((k==='xp'?'TP':'Altın')+' etkinliği sona erdi.','#cbbfa6');evWas[k]=o}if(!$('gm').hidden)gmStatus()}
 /* ---------- harita değiştirme ve ışınlanma ---------- */
 let teleNpc=null,wmSel=null;
-function setMapNow(id){if(MK.open&&id!=='market')mkClose('Pazar Meydanı’ndan ayrıldığın için tezgâhın kapandı.');MAPID=id;MAP=MAPS[id];if(id==='market')mkRestock();P.map=id;genMapData();buildMap3D();drawMmBase();
+function setMapNow(id){MAPID=id;MAP=MAPS[id];if(id==='market')mkRestock();P.map=id;genMapData();buildMap3D();drawMmBase();
  for(const m of mobs)if(m.type==='rival'&&m.rv)m.rv.alive=false;mobs=[];stones=[];drops=[];fx=[];P.target=null;P.moveTo=null;P.npc=null;P.fish=null;P.cook=null;fishNpc=null;teleNpc=null;zn.t=-1;
  for(let i=0;i<stMax();i++)spawnStone();for(let i=0;i<nWild();i++)spawnWild();bnReset();NET.last=''}
 function setMap(id,x,y,cb){if(!MAPS[id])return;closeAll();const L=$('mload');L.querySelector('b').textContent=MAPS[id].n;L.hidden=false;
@@ -2492,9 +2492,27 @@ function makeKK(o){const S=KK.src[o.name];const root=new THREE.Group();const m=S
  const mats=new Map(),flash=[];
  m.traverse(n=>{if(!n.isMesh)return;n.visible=o.show?o.show(n.name):true;if(!mats.has(n.material)){const c=n.material.clone();if(o.tint)c.color.set(o.tint);mats.set(n.material,c);flash.push(c)}n.material=mats.get(n.material);
   if(o.cape&&/Cape|Cloak/.test(n.name)){n.material=n.material.clone();n.material.color.set(o.cape);flash.push(n.material)}});
- const attach=(bone,wk)=>{const b=m.getObjectByName(bone);if(!b)return;const ws=new V3();b.getWorldScale(ws);const w=mkWeaponMesh(wk,o.blade||'#ccc',o.glow,o.wt);if(wk==='fan'){w.rotation.set(0,0,Math.PI);w.scale.setScalar(1.6/ws.x)}else{w.rotation.set(Math.PI,0,0);w.scale.setScalar(1/ws.x)}b.add(w)};
- if(o.extra)attach('handslotr',o.extra);if(o.extraL)attach('handslotl',o.extraL);
- if(o.wn)for(const [nn,k,hn] of o.wn){const nd=m.getObjectByName(nn);if(!nd||!nd.isMesh||!nd.parent)continue;nd.visible=false;if(hn===2&&!o.w2)continue;const gg=nd.geometry;if(!gg.boundingBox)gg.computeBoundingBox();const bb=gg.boundingBox,L=(bb.max.y-bb.min.y)*nd.scale.y;if(!(L>0))continue;const w=hn===2?wpnModel(o.w2.jm?'katar':k,o.w2.t,WPN[o.w2.t].c,o.w2.plus>=7):wpnModel(k,o.wt,o.blade||'#ccc',o.glow);w.position.set(nd.position.x,nd.position.y+bb.min.y*nd.scale.y,nd.position.z);w.scale.setScalar(L);if((hn===2&&o.w2.jm)||(hn!==2&&k==='katar'))w.rotation.y=Math.PI/2;nd.parent.add(w)}
+ const TR=[],TN=16;let atkT=0,clk=Math.random()*9;
+  const trk=(w,y0,y1,col,t,gl)=>{if(o.at==null||!w)return;t=Math.min(TMAX,t|0);const b=new THREE.Object3D(),tp=new THREE.Object3D();b.position.y=y0;tp.position.y=y1;w.add(b);w.add(tp);
+   const pos=new Float32Array(TN*6),cl=new Float32Array(TN*8),g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('color',new THREE.BufferAttribute(cl,4));const ix=[];for(let i=0;i<TN-1;i++){const a=i*2;ix.push(a,a+1,a+2,a+1,a+3,a+2)}g.setIndex(ix);
+   const mesh=new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,depthWrite:false,side:THREE.DoubleSide,toneMapped:false}));mesh.frustumCulled=false;mesh.visible=false;root.add(mesh);
+   const tc=t>=4?TIERC[t]:col,c=new THREE.Color(tc);if(t<4)c.lerp(new THREE.Color('#ffffff'),.25);
+   const R0={b,tp,mesh,pos,cl,c,str:.6+t*.06+(gl?.3:0),hist:[],a:0,ph:Math.random()*6,sp:null,orb:[]};
+   if(t>=4||gl){R0.sp=glowSprite(tc,.28+t*.03+(gl?.15:0));root.add(R0.sp)}
+   if(t>=6)for(let i=0;i<2;i++){const o2=glowSprite(t===6?'#ffd860':'#80ffe8',.12);root.add(o2);R0.orb.push(o2)}
+   TR.push(R0)};
+  const trTick=dt=>{clk+=dt;atkT-=dt;const on=atkT>0,vb=new V3(),vt=new V3();for(const r of TR){r.a=on?Math.min(1,r.a+dt*14):Math.max(0,r.a-dt*4.5);
+    const Tp=root.worldToLocal(r.tp.getWorldPosition(vt)).clone(),B=root.worldToLocal(r.b.getWorldPosition(vb)).clone().lerp(Tp,.3);
+    if(r.sp){r.sp.position.copy(Tp);r.sp.material.opacity=.5+.3*Math.sin(clk*4+r.ph)+r.a*.3}
+    r.orb.forEach((q,i)=>{const u=(clk*.7+i*.5)%1;q.position.lerpVectors(B,Tp,u);q.position.x+=Math.cos(clk*6+i*3)*.06;q.position.z+=Math.sin(clk*6+i*3)*.06;q.material.opacity=Math.sin(u*Math.PI)});
+    if(r.a<=.003){if(r.mesh.visible){r.mesh.visible=false;r.hist.length=0}continue}
+    r.mesh.visible=true;r.hist.unshift([B,Tp]);if(r.hist.length>TN)r.hist.length=TN;
+    for(let i=0;i<TN;i++){const h=r.hist[Math.min(i,r.hist.length-1)],f=Math.min(.85,Math.pow(1-i/(TN-1),1.6)*r.a*r.str);
+     r.pos.set([h[0].x,h[0].y,h[0].z,h[1].x,h[1].y,h[1].z],i*6);r.cl.set([r.c.r,r.c.g,r.c.b,f*.05,r.c.r,r.c.g,r.c.b,f],i*8)}
+    r.mesh.geometry.attributes.position.needsUpdate=true;r.mesh.geometry.attributes.color.needsUpdate=true}};
+ const attach=(bone,wk)=>{const b=m.getObjectByName(bone);if(!b)return;const ws=new V3();b.getWorldScale(ws);const w=mkWeaponMesh(wk,o.blade||'#ccc',o.glow,o.wt);if(wk==='fan'){w.rotation.set(0,0,Math.PI);w.scale.setScalar(1.6/ws.x)}else{w.rotation.set(Math.PI,0,0);w.scale.setScalar(1/ws.x)}b.add(w);return w};
+ if(o.extra){const fw=attach('handslotr',o.extra);if(o.extra==='fan')trk(fw,-.02,-.36,o.blade||'#ccc',o.wt,o.glow)}if(o.extraL)attach('handslotl',o.extraL);
+ if(o.wn)for(const [nn,k,hn] of o.wn){const nd=m.getObjectByName(nn);if(!nd||!nd.isMesh||!nd.parent)continue;nd.visible=false;if(hn===2&&!o.w2)continue;const gg=nd.geometry;if(!gg.boundingBox)gg.computeBoundingBox();const bb=gg.boundingBox,L=(bb.max.y-bb.min.y)*nd.scale.y;if(!(L>0))continue;const w=hn===2?wpnModel(o.w2.jm?'katar':k,o.w2.t,WPN[o.w2.t].c,o.w2.plus>=7):wpnModel(k,o.wt,o.blade||'#ccc',o.glow);w.position.set(nd.position.x,nd.position.y+bb.min.y*nd.scale.y,nd.position.z);w.scale.setScalar(L);if((hn===2&&o.w2.jm)||(hn!==2&&k==='katar'))w.rotation.y=Math.PI/2;nd.parent.add(w);const sf=k==='staff';trk(w,sf?.7:.3,sf?.98:1,hn===2?WPN[o.w2.t].c:(o.blade||'#ccc'),hn===2?o.w2.t:o.wt,hn===2?o.w2.plus>=7:o.glow)}
  const AU=o.at!=null?addArmor(m,o.at,o.ag,flash):null;if(AU)root.add(AU.g);
  if(o.at!=null&&o.at>0){const tc=['#ffffff','#cfe0a8','#b8cce8','#f4b46a','#f0a0b8','#c8b8ff','#ffe0a0','#a8f0e0'][Math.min(TMAX,o.at)];const tm=new Map();m.traverse(n=>{if(n.isMesh&&/_(Body|ArmLeft|ArmRight|LegLeft|LegRight)$/.test(n.name)){if(!tm.has(n.material)){const c=n.material.clone();c.color.multiply(new THREE.Color(tc));tm.set(n.material,c);flash.push(c)}n.material=tm.get(n.material)}})}
  if(o.glow){const b=m.getObjectByName('handslotr');if(b){const ws=new V3();b.getWorldScale(ws);const sp=glowSprite(o.blade||'#fff',1.4/ws.x);sp.position.y=.4/ws.x;b.add(sp)}}
@@ -2506,10 +2524,10 @@ function makeKK(o){const S=KK.src[o.name];const root=new THREE.Group();const m=S
  return {root,flash,kk:o.name,upd(st){const dt=st.dt||0;
   if(st.dead){if(!dead){dead=true;const d=A('Death_A');if(d){d.reset();d.setLoop(THREE.LoopOnce,1);d.clampWhenFinished=true;d.fadeIn(.1).play();if(base&&base!==d)base.fadeOut(.1);base=d}}mixer.update(dt);return}
   if(dead){dead=false;if(base)base.stop();base=null}
-  if(st.sw>prev+.2&&o.atk){const cn=st.sw>1.3?'2H_Melee_Attack_Spin':o.atk[(Math.random()*o.atk.length)|0];const a=A(cn);if(a){a.reset();a.setLoop(THREE.LoopOnce,1);a.clampWhenFinished=false;const dur=st.sw>1.3?.55:.5;a.setEffectiveTimeScale(a.getClip().duration/dur);a.setEffectiveWeight(1);a.fadeIn(.05).play();if(base&&base!==a)base.fadeOut(.08);base=a;oneT=dur*.92}}
+  if(st.sw>prev+.2&&o.atk){const cn=st.sw>1.3?'2H_Melee_Attack_Spin':o.atk[(Math.random()*o.atk.length)|0];const a=A(cn);if(a){a.reset();a.setLoop(THREE.LoopOnce,1);a.clampWhenFinished=false;const dur=st.sw>1.3?.55:.5;a.setEffectiveTimeScale(a.getClip().duration/dur);a.setEffectiveWeight(1);a.fadeIn(.05).play();if(base&&base!==a)base.fadeOut(.08);base=a;oneT=dur*.92;atkT=dur*.95}}
   prev=st.sw;oneT-=dt;
   if(oneT<=0){const n=st.mv>.55?'Running_A':st.mv>.08?'Walking_A':(o.idle||'Idle');setBase(n);if(base&&n!=='Idle')base.setEffectiveTimeScale(n==='Running_A'?clamp(st.mv*1.15,.8,1.4):clamp(st.mv*3,.6,1.2))}
-  mixer.update(dt);
+  mixer.update(dt);if(TR.length)trTick(dt);
   if(m.userData.afx)armFxTick(m.userData.afx,dt,st.mv);
   if(AU){const tt=st.t||0;AU.g.rotation.y=tt*.9;AU.sp.material.opacity=.4+.2*Math.sin(tt*4);AU.orb.forEach((s,i)=>{const a=tt*2.2+i*2.094;s.position.set(Math.cos(a)*.55,.5+.45*Math.sin(tt*1.6+i*2),Math.sin(a)*.55)})}
   const f=st.hit?.22:0;for(const mt of flash)mt.emissive.setRGB(f,f*.12,f*.08)}}}
@@ -2599,7 +2617,7 @@ function sync(e,kind,dt){let M=live.get(e);
  if(e.kind==='peer')want=e.hd;else if(tx!=null)want=Math.atan2(tx-e.x,ty-e.y);else if(moved>.2)want=Math.atan2(e.fx||0,e.fy||1);
  if(M.hd==null)M.hd=want;let df=want-M.hd;df=Math.atan2(Math.sin(df),Math.cos(df));M.hd+=df*Math.min(1,dt*12);
  M.root.rotation.set(0,M.hd,0);if(e===P)horseSync(M,dt);
- {const ws=MAPID==='market'&&(e===P?MK.open:e.kind==='peer'&&!!e.st);if(ws&&!M.stall){M.stall=mkStallMesh(e===P?'#c0392b':'#2f6b9a',true);M.stall.position.set(0,0,1.45);M.root.add(M.stall)}else if(!ws&&M.stall){M.root.remove(M.stall);M.stall=null}}
+ {const ws=false;if(ws&&!M.stall){M.stall=mkStallMesh(e===P?'#c0392b':'#2f6b9a',true);M.stall.position.set(0,0,1.45);M.root.add(M.stall)}else if(!ws&&M.stall){M.root.remove(M.stall);M.stall=null}}
  if(e===P&&P.dead&&!M.kk){M.root.rotation.x=-Math.PI/2;M.root.position.y+=.25}
  M.upd({ph:M.ph,mv:e===P&&P.mount?0:M.mv,sw:e===P?P.atkT/.25:(e.atkT||0)/.3,t:T,hit:(e.hitT||0)>0,dt,dead:e===P&&!!P.dead})}
 function updSee(){camera.updateMatrixWorld();const v=new V3(P.x*S3,hgt(P.x,P.y)+1,P.y*S3);const d=-v.clone().applyMatrix4(camera.matrixWorldInverse).z;v.project(camera);const W2=gl.domElement.width,H2=gl.domElement.height;
@@ -2633,7 +2651,7 @@ function groundAt(sx,sy){_n.set(sx/W*2-1,-(sy/H)*2+1);ray.setFromCamera(_n,camer
 function pickScreen(sx,sy){let best=null,bd=1e9;
  const test=(e,h)=>{const q=proj(e.x,e.y,h);if(!q)return;const d=Math.hypot(q.x-sx,q.y-sy),thr=Math.max(30,q.s*30*(e.sc||1));if(d<thr&&d<bd){bd=d;best=e}};
  for(const e of mobs)if(hostileTo(e)&&!!e.ina===!!P.ina)test(e,1*(e.sc||1));
- for(const o of pvpTargets())test(o,1);for(const s of stones)test(s,2.4);for(const n of NPCS)test(n,1);
+ for(const o of pvpTargets())test(o,1);for(const s of stones)test(s,2.4);for(const n of NPCS)test(n,1);if(MAPID==='market')for(const v of MKS.vis)test(v,1.4);
  return best}
 
 /* yardımcılar (2D katman) */
@@ -2660,7 +2678,7 @@ function draw(dt){dt=dt||0;
   else if(e===tg||e.hp<e.maxhp||e.el||dst(e,P)<300)lab3(e,(e.m.body==='beast'?1.55:2.35)*e.sc,'Sv.'+e.lvl+' '+(e.boss?'☠ ':e.el?'Lider ':'')+e.m.n,e.el?'#ff8a5a':dcol(e.lvl),e.hp<e.maxhp||e===tg?e.hp/e.maxhp:null)}
  for(const o of NET.others.values())if(o.map===MAPID){const pm=partyHas(o);lab3(o,2.35,(pm?'★ ':pvpOk(o)?'⚔ ':'◆ ')+'Sv.'+o.lvl+' '+o.rv.name+(o.dead?' (ölü)':''),pm?'#8fe08a':KING[o.rv.king].c,pm?o.hpR:o.hpR<1||o===tg?o.hpR:null);{const gg=guildOf(o.uid);if(gg)lab3(o,2.68,(warEnemy(o)?'⚔ ':'')+'«'+gg.n+'»',sameGuild(o)?'#9ad0ff':warEnemy(o)?'#ff6a4a':'#cbbfa6')}if(!SET.chatOff&&o.say&&o.say.until>T)bubble(o,o.say.t)}
  if(!SET.chatOff&&P.say&&P.say.until>T)bubble(P,P.say.t);
- if(MAPID==='market'){if(MK.open)lab3(P,3.05,'🏪 '+(MK.name||P.name+' Tezgâhı'),'#ffd27a');for(const o of NET.others.values())if(o.map===MAPID&&o.st)lab3(o,3.05,'🏪 '+o.st.n,'#ffd27a');for(const n of NPCS)if(n.role==='market')lab3(n,2.75,'🏪 '+MKN[n.mi].d,'#ffd27a')}
+ if(MAPID==='market'){for(const v of MKS.vis)lab3(v,3.2,'🏪 '+v.n+' · '+v.st.pn+(v.on?'':' (çevrimdışı)'),v.u===GD.uid?'#ffb36a':'#ffd27a');for(const n of NPCS)if(n.role==='market')lab3(n,2.75,'🏪 '+MKN[n.mi].d,'#ffd27a')}
  for(const d of drops)if(d.item&&dst(d,P)<300)lab3(d,.85,itemName(d.item),isGear(d.item)?TIERC[d.item.t]:'#e8dcc0');
  for(const f of floats){const q=proj(f.x,f.y,f.h||2.6);if(!q)continue;const p=f.t/1.1;ctx.globalAlpha=1-p*p;ctx.font=(f.big?'800 24px Cinzel,serif':'800 18px "Noto Sans",sans-serif');ctx.textAlign='center';ctx.lineWidth=4;ctx.strokeStyle='#000';const y=q.y-p*45;ctx.strokeText(f.txt,q.x,y);ctx.fillStyle=f.c;ctx.fillText(f.txt,q.x,y);ctx.globalAlpha=1}
  const z=zoneAt(P.x,P.y);
@@ -2894,13 +2912,88 @@ function mkRestock(){const lv=P.lvl,tier=()=>{let mx=0;WPN.forEach((w,i)=>{if(w.
   else{const o=[{type:'ore',count:1+((R()*3)|0)},{type:'shard',count:3},{type:'crystal',count:1},{type:'seal',t:0,count:1},{type:'seal',t:1,count:1},{type:'book',c:P.cls,s:(R()*CLS[P.cls].sk.length)|0,count:1},{type:'bait',count:20}];it=o[k%o.length]}
   L.push({k:'n'+mi+'_'+k,i:it,p:mkPrice(it)})}return L})}
 function mkPub(){const out=[];MK.ls=MK.ls.filter(l=>{const it=inv.find(x=>x.id===l.id);if(!it||it.type==='ring'||(stack(it.type)?(it.count||1)<l.n:false))return false;const c=itemSan(Object.assign({},it,stack(it.type)?{count:l.n}:{}));if(!c)return false;out.push({k:l.k,i:c,p:l.p});return true});return out}
+/* ---------- kalıcı oyuncu tezgâhları: eşyalar emanete alınır, satıcı çevrimdışıyken de satış yapılır ---------- */
+const MKS={docs:new Map(),ready:false,ver:0,vis:[],g:null,mesh:new Map(),busy:0},MKSET=6000;
+const msN=(v,a,b,d)=>Math.round(num(v,a,b,d));
+function msSan(d){if(!d||typeof d!=='object')return null;const it=[];if(Array.isArray(d.it))for(const l of d.it.slice(0,MKMAX)){if(!l||typeof l.k!=='string')continue;const i=itemSan(l.i),p=msN(l.p,1,1e9,0);if(i&&p>0)it.push({k:l.k.slice(0,24),i,p})}
+ const wd={};if(Array.isArray(d.wd))for(const w of d.wd)if(Array.isArray(w)&&typeof w[0]==='string')wd[w[0]]=+w[1]||0;
+ const sold=[];if(Array.isArray(d.sold))for(const x of d.sold.slice(-40))if(x&&typeof x.k==='string'&&typeof x.c==='string'){const i=itemSan(x.i);if(i)sold.push({k:x.k,b:String(x.b||''),c:x.c,i,p:msN(x.p,0,1e9,0),ts:+x.ts||0,bn:clean(String(x.bn||'Oyuncu')).slice(0,14)})}
+ return {sv:String(d.sv||''),sk:String(d.sk||''),n:clean(String(d.n||'Tezgâh')).slice(0,24)||'Tezgâh',pn:clean(String(d.pn||'Oyuncu')).slice(0,14)||'Oyuncu',l:msN(d.l,1,120,1),k:KING[d.k]?d.k:'red',x:num(d.x,0,WORLD,CX),y:num(d.y,0,WORLD,CY),ts:+d.ts||0,it,wd,sold}}
+const msOut=st=>st?{sv:st.sv,sk:st.sk,n:st.n,pn:st.pn,l:st.l,k:st.k,x:Math.round(st.x),y:Math.round(st.y),ts:st.ts,it:st.it.map(l=>({k:l.k,i:l.i,p:l.p})),wd:Object.entries(st.wd),sold:st.sold.slice(-40)}:null;
+function msClaims(){const out=[];for(const [b,d] of MKS.docs){if(!d||!Array.isArray(d.bq))continue;for(const c of d.bq.slice(0,60))if(c&&typeof c.c==='string'&&typeof c.u==='string'&&typeof c.k==='string')out.push({b,c:c.c,u:c.u,k:c.k,p:msN(c.p,0,1e9,0),ts:+c.ts||0,bn:clean(String(c.bn||'Oyuncu')).slice(0,14)})}return out}
+function msWin(u,st,l,C){const a=C.filter(c=>c.u===u&&c.k===l.k&&c.p===l.p);if(st.wd[l.k])a.push({w:1,ts:st.wd[l.k],b:'',c:''});a.sort((x,y)=>(x.ts-y.ts)||((x.b+x.c)<(y.b+y.c)?-1:1));return a[0]||null}
+const msSet=w=>!!w&&Date.now()-w.ts>MKSET;
+function msStall(u){if(u===GD.uid&&MK.st)return MK.st;const d=MKS.docs.get(u);return d&&d.mk?msSan(d.mk):null}
+/* alıcıya görünen satırlar: satılmış (kesinleşmiş) olanlar gizlenir, sırası belirlenenler "satılıyor" */
+function msView(u,st,C){const out=[];for(const l of st.it){if(st.sold.some(x=>x.k===l.k))continue;const w=msWin(u,st,l,C);if(msSet(w))continue;out.push({l,pend:!!w,wd:!!st.wd[l.k],mine:!!(w&&!w.w&&w.b===GD.uid)})}return out}
+function msStalls(){if(!MKS.ready)return [];const sv=SRV[srvSel].id,out=[];const us=new Set(MKS.docs.keys());if(GD.uid)us.add(GD.uid);for(const u of us){const st=msStall(u);if(st&&st.sv===sv&&st.it.length)out.push({u,st})}return out}
+const msOn=u=>u===GD.uid?!!running:[...NET.others.values()].some(o=>o.uid===u);
+function msRef(){return GD.db.doc('players/'+GD.uid)}
+function msWrite(v){if(!GD.db||!GD.uid)return Promise.reject({code:'unavailable'});const ref=msRef();return ref.update(v).catch(()=>ref.set(v,{merge:true}))}
+const msWriteS=()=>msWrite({mk:msOut(MK.st)}),msWriteB=()=>{const my=MKS.docs.get(GD.uid),oth=my&&Array.isArray(my.bq)?my.bq.filter(c=>c&&c.sk&&c.sk!==KEY):[];return msWrite({bq:oth.concat((P.mkq||[]).map(q=>({c:q.c,u:q.u,k:q.k,p:q.p,ts:q.ts,bn:q.bn,d:q.d?1:0,sk:KEY})))})};
+function msSnap(sn){MKS.docs=new Map();for(const d of sn.docs)MKS.docs.set(d.id,d.data()||{});
+ if(!MKS.ready){MKS.ready=true;const my=MKS.docs.get(GD.uid);const st=my&&my.mk?msSan(my.mk):null;if(st){MK.st=st;MK.open=st.it.length>0&&st.sk===KEY}}
+ MKS.ver++;msTick()}
+function msGive(i,why){const it=Object.assign({id:++uid},i);if(!addItem(it))drops.push({x:P.x+(R()-.5)*30,y:P.y+(R()-.5)*30,item:it,t:0});return it}
+function msTick(){if(!MKS.ready||!GD.uid||!running)return;const C=msClaims(),me=GD.uid,now=Date.now();let chS=false,chB=false;
+ const st=MK.st;
+ if(st&&st.sk===KEY){for(const l of st.it.slice()){const w=msWin(me,st,l,C);if(!msSet(w))continue;st.it.splice(st.it.indexOf(l),1);delete st.wd[l.k];chS=true;
+   if(w.w){const it=msGive(l.i);log('↩ '+itemName(it)+(it.count>1?' ×'+it.count:'')+' tezgâhından çantana geri döndü.','#cbbfa6')}
+   else{P.gold+=l.p;st.sold.push({k:l.k,b:w.b,c:w.c,i:l.i,p:l.p,ts:now,bn:w.bn});log('💰 '+w.bn+', tezgâhından '+itemName(l.i)+(l.i.count>1?' ×'+l.i.count:'')+' satın aldı (+'+fmt(l.p)+' altın).','#ffd27a');float(P.x,P.y,'+'+fmt(l.p),'#ffd27a',true,3.2)}}
+  const old=now-14*864e5;if(st.sold.some(x=>x.ts<old)){st.sold=st.sold.filter(x=>x.ts>=old);chS=true}
+  if(MK.open&&!st.it.length){MK.open=false;log('🏪 Tezgâhındaki her şey satıldı ya da geri alındı; tezgâh kapandı.','#ffd27a')}}
+ MK.open=!!(st&&st.sk===KEY&&st.it.length);
+ const Q=P.mkq||(P.mkq=[]);
+ for(const q of Q.slice()){const ust=msStall(q.u),sd=ust&&ust.sold.find(x=>x.k===q.k);
+  if(q.d){if(!ust||!ust.it.some(l=>l.k===q.k)){Q.splice(Q.indexOf(q),1);chB=true}continue}
+  const deliver=i=>{const it=msGive(i);q.d=1;chB=true;log('🏪 '+(ust?ust.pn:'Satıcı')+' tezgâhından '+itemName(it)+(it.count>1?' ×'+it.count:'')+' satın aldın (−'+fmt(q.p)+' altın).','#ffd27a')};
+  const refund=m=>{Q.splice(Q.indexOf(q),1);P.gold+=q.p;chB=true;log(m+' '+fmt(q.p)+' altın iade edildi.','#ff8a8a')};
+  if(sd){if(sd.c===q.c)deliver(sd.i);else refund('Eşyayı senden önce başkası aldı.');continue}
+  const l=ust&&ust.it.find(x=>x.k===q.k);
+  if(!l||l.p!==q.p){if(now-q.ts>MKSET*2)refund('Eşya artık satışta değil.');continue}
+  const w=msWin(q.u,ust,l,C);if(!msSet(w))continue;
+  if(!w.w&&w.b===me&&w.c===q.c)deliver(l.i);else refund(w.w?'Satıcı eşyayı tezgâhından kaldırdı.':'Eşyayı senden önce başkası aldı.')}
+ if(chS||chB){uiDirty=true;save();MKS.ver++}if(chS)msWriteS().catch(()=>{});if(chB)msWriteB().catch(()=>{});
+ msSync3D();renderMarketIf2()}
+function renderMarketIf2(){if(!$('market').hidden){const v=MKS.ver+'|'+Math.floor(Date.now()/1500);if(v!==MKS.rv){MKS.rv=v;renderMarket(true)}}}
+function msSync3D(){const on=MAPID==='market'&&typeof scene!=='undefined'&&scene;const L=on?msStalls():[];MKS.vis=L.map(({u,st})=>({kind:'npc',role:'pstall',u,st,x:st.x,y:st.y,on:msOn(u),n:st.n}));
+ if(!on){for(const g of MKS.mesh.values())g.parent&&g.parent.remove(g);MKS.mesh.clear();return}
+ const keep=new Set();for(const v of MKS.vis){const key=v.u+'|'+Math.round(v.x)+'|'+Math.round(v.y);keep.add(key);if(MKS.mesh.has(key))continue;const g=mkStallMesh(v.u===GD.uid?'#c0392b':KING[v.st.k].c,false);g.position.set(v.x*S3,hgt(v.x,v.y),(v.y-26)*S3);scene.add(g);MKS.mesh.set(key,g)}
+ for(const [k,g] of MKS.mesh)if(!keep.has(k)){g.parent&&g.parent.remove(g);MKS.mesh.delete(k)}}
+function mkOpenStall(){if(MAPID!=='market'){log('Tezgâh yalnızca Pazar Meydanı’nda kurulabilir.','#ff8a8a');return}if(P.dead)return;
+ if(!GD.db||!GD.uid||!MKS.ready){log('Tezgâh kurmak için çevrimiçi bağlantı gerekir.','#ff8a8a');return}
+ if(MK.st&&MK.st.it.length&&MK.st.sk!==KEY){log('Başka bir karakterinin tezgâhı hâlâ açık. Önce onu kapat.','#ff8a8a');return}
+ const pub=mkPub();if(!pub.length){log('Önce tezgâhına en az bir eşya koy.','#ff8a8a');return}
+ if(NPCS.some(n=>dst(n,P)<80)){log('Bir tüccarın çok yakınındasın; biraz uzaklaş.','#ff8a8a');return}
+ for(const v of MKS.vis)if(v.u!==GD.uid&&dst(v,P)<80){log('Burada zaten bir tezgâh var; biraz uzaklaş.','#ff8a8a');return}
+ const back=[];for(const l of MK.ls){const it=inv.find(x=>x.id===l.id);if(!it)continue;if(stack(it.type)&&(it.count||1)>l.n){it.count-=l.n;back.push([it,l.n])}else{inv.splice(inv.indexOf(it),1);back.push([it,0])}}sel=null;
+ const prev=MK.st;const st=Object.assign({sold:[]},prev||{},{sv:SRV[srvSel].id,sk:KEY,n:MK.name||P.name+' Tezgâhı',pn:P.name,l:P.lvl,k:P.king,x:P.x,y:P.y,ts:Date.now(),it:pub.concat(prev&&prev.sk===KEY?prev.it:[]).slice(0,MKMAX),wd:prev&&prev.sk===KEY?prev.wd:{}});
+ if(P.mount)toggleMount();MK.ls=[];MK.st=st;MK.open=true;uiDirty=true;save();MKS.ver++;msSync3D();renderMarket(true);
+ msWriteS().then(()=>log('🏪 Tezgâhın kuruldu! Eşyalar tezgâha emanet edildi; oyundan çıksan bile tezgâh açık kalır ve satılanların altını sonra hesabına geçer.','#ffd27a'),()=>{for(const [it,n] of back){if(n)it.count+=n;else inv.push(it)}MK.st=prev;MK.open=false;save();MKS.ver++;msSync3D();renderMarket(true);log('Tezgâh kurulamadı (bağlantı sorunu); eşyalar çantana geri kondu.','#ff8a8a')})}
+function msWithdraw(keys){const st=MK.st;if(!st||st.sk!==KEY)return;const t=Date.now();let n=0;for(const k of keys)if(st.it.some(l=>l.k===k)&&!st.wd[k]){st.wd[k]=t;n++}if(!n)return;MKS.ver++;msWriteS().then(()=>log('↩ Eşya tezgâhtan kaldırılıyor; birkaç saniye içinde çantana döner.','#cbbfa6'),()=>{for(const k of keys)if(st.wd[k]===t)delete st.wd[k];log('Bağlantı sorunu: eşya kaldırılamadı.','#ff8a8a')});renderMarket(true)}
+function msAddLive(l){const st=MK.st,it=inv.find(x=>x.id===l.id);if(!st||!it)return false;const c=itemSan(Object.assign({},it,stack(it.type)?{count:l.n}:{}));if(!c)return false;
+ if(stack(it.type)&&(it.count||1)>l.n)it.count-=l.n;else{inv.splice(inv.indexOf(it),1);sel=null}st.it.push({k:l.k,i:c,p:l.p});save();MKS.ver++;msWriteS().catch(()=>{});return true}
+function msBuy(u,k){const st=msStall(u);if(!st||!st.it.length){log('Bu tezgâh artık açık değil.','#ff8a8a');return}if(u===GD.uid){log('Kendi tezgâhından alamazsın.','#ff8a8a');return}
+ const C=msClaims(),v=msView(u,st,C).find(x=>x.l.k===k);if(!v){log('Bu eşya artık satışta değil.','#ff8a8a');return}const l=v.l;
+ if((P.mkq||[]).some(q=>q.u===u&&q.k===k)){log('Bu eşya için isteğin zaten gönderildi.','#cbbfa6');return}
+ if(v.pend){log('Bu eşya şu an başka birine satılıyor.','#ff8a8a');return}
+ if(P.gold<l.p){log('Yeterli altının yok.','#ff8a8a');return}if(inv.length>=INVMAX){log('Envanter dolu!','#ff8a8a');return}
+ P.gold-=l.p;const q={c:'q'+Date.now().toString(36)+((Math.random()*1e6)|0).toString(36),u,k,p:l.p,ts:Date.now(),bn:P.name};(P.mkq||(P.mkq=[])).push(q);uiDirty=true;save();MKS.ver++;
+ msWriteB().then(()=>log('🏪 '+st.pn+' tezgâhından '+itemName(l.i)+' için satın alma isteğin gönderildi; birkaç saniye içinde tamamlanır.','#ffd27a'),()=>{const i=P.mkq.indexOf(q);if(i>=0&&!q.d){P.mkq.splice(i,1);P.gold+=q.p;save();log('Bağlantı sorunu: satın alma yapılamadı, altının iade edildi.','#ff8a8a')}});renderMarket(true)}
+function msFindItem(src,k){if(src==='mine'){const l=MK.st&&MK.st.it.find(x=>x.k===k);if(l)return l.i;const m=MK.ls.find(x=>x.k===k),it=m&&inv.find(x=>x.id===m.id);return it?Object.assign({},it,stack(it.type)?{count:m.n}:{}):null}
+ if(src==='inv'){return inv.find(x=>x.id===+k)||null}
+ if(src[0]==='n'){const l=(MK.npc[+src.slice(1)]||[]).find(x=>x.k===k);return l?l.i:null}
+ if(src[0]==='d'){const st=msStall(src.slice(1)),l=st&&st.it.find(x=>x.k===k);return l?l.i:null}return null}
+function msShowDet(src,k,row){const it=msFindItem(src,k);if(!it)return;const d=$('det');sel=null;MKS.det=true;d.innerHTML=detail(it,'mk');d.hidden=false;d.style.zIndex='30';
+ const mr=$('market').getBoundingClientRect(),rr=row.getBoundingClientRect(),w=d.offsetWidth,h=d.offsetHeight;let x=mr.left-w-8;if(x<4)x=mr.right+8;if(x+w>innerWidth-4)x=Math.max(4,(innerWidth-w)/2);
+ d.style.left=x+'px';d.style.top=clamp(rr.top-10,4,Math.max(4,innerHeight-h-4))+'px';d.style.right='auto';d.style.bottom='auto'}
 function mkClose(msg){if(!MK.open)return;MK.open=false;NET.sendT=0;if(msg)log(msg,'#ffd27a');MK.sig='';renderMarketIf()}
-function mkOpenStall(){if(MAPID!=='market'){log('Tezgâh yalnızca Pazar Meydanı’nda kurulabilir.','#ff8a8a');return}if(P.dead)return;if(!mkPub().length){log('Önce tezgâhına en az bir eşya koy.','#ff8a8a');return}
+function mkOpenStallOld(){if(MAPID!=='market'){log('Tezgâh yalnızca Pazar Meydanı’nda kurulabilir.','#ff8a8a');return}if(P.dead)return;if(!mkPub().length){log('Önce tezgâhına en az bir eşya koy.','#ff8a8a');return}
  if(NPCS.some(n=>dst(n,P)<80)){log('Bir tüccarın çok yakınındasın; biraz uzaklaş.','#ff8a8a');return}
  for(const o of NET.others.values())if(o.map==='market'&&o.st&&dst(o,P)<70){log('Burada zaten bir tezgâh var; biraz uzaklaş.','#ff8a8a');return}
  if(P.mount)toggleMount();P.moveTo=null;P.target=null;MK.open=true;MK.ax=P.x;MK.ay=P.y;NET.sendT=0;log('🏪 Tezgâhın açıldı. Yürürsen tezgâh kapanır.','#ffd27a');renderMarket(true)}
 function mkTick(){const on=MAPID==='market';$('bMkt').hidden=!on||!running;if(!on&&!$('market').hidden)$('market').hidden=true;
- if(MK.open&&(!on||P.dead||Math.hypot(P.x-MK.ax,P.y-MK.ay)>6))mkClose('Hareket ettiğin için tezgâhın kapandı.');
+ msTick();
  for(const [n,q] of MK.pend)if(RT()>q.until){MK.pend.delete(n);P.gold+=q.p;MK.late.set(n,Object.assign(q,{until:RT()+120}));log('Satıcıdan yanıt gelmedi; '+fmt(q.p)+' altın iade edildi.','#cbbfa6');uiDirty=true;MK.sig=''}
  for(const [n,q] of MK.late)if(RT()>q.until)MK.late.delete(n);
  if(!$('market').hidden&&MK.tab==='list')renderMarket()}
@@ -2929,39 +3022,50 @@ function mkPeerEvents(o,by,sd,mx){
   uiDirty=true;MK.sig='';renderMarketIf()}
  o.sds=Math.max(o.sds||0,mx(sd))}
 function renderMarketIf(){if(!$('market').hidden)renderMarket(true)}
-const mkRow=(l,btn)=>`<div class="mki"><span class="slot"><img src="${iconOf(l.i)}" alt=""></span><div><b style="color:${isGear(l.i)?TIERC[l.i.t]:'#e8dcc0'}">${escH(itemName(l.i))}</b>${l.i.count>1?' ×'+l.i.count:''}<br><span class="gold">${fmt(l.p)} altın</span></div>${btn}</div>`;
+const mkRow=(l,btn,src)=>`<div class="mki"><span class="slot"${src?` data-mi="${escH(src)}" data-k="${escH(l.k)}" role="button" tabindex="0" title="Eşya bilgisi"`:''}><img src="${iconOf(l.i)}" alt=""></span><div${src?` data-mi="${escH(src)}" data-k="${escH(l.k)}" class="mkn"`:''}><b style="color:${isGear(l.i)?TIERC[l.i.t]:'#e8dcc0'}">${escH(itemName(l.i))}</b>${l.i.count>1?' ×'+l.i.count:''}<br><span class="gold">${fmt(l.p)} altın</span></div>${btn}</div>`;
 function renderMarket(force){const box=$('mkbody');if(!box)return;for(const b of document.querySelectorAll('[data-mt]'))b.classList.toggle('on',b.dataset.mt===MK.tab);
  const ae=document.activeElement;if(!force&&ae&&box.contains(ae)&&ae.tagName==='INPUT')return;
- const peers=[...NET.others.values()].filter(o=>o.map==='market'&&o.st&&o.peer!==NET.me);
- const sig=JSON.stringify([MK.tab,MK.sel,MK.open,P.gold,MK.ls.length,MK.pend.size,peers.map(o=>[o.peer,o.st.n,o.st.it.map(l=>l.k+l.p)]),MK.npc.map(a=>a.length)]);if(!force&&sig===MK.sig)return;MK.sig=sig;
+ const C=msClaims(),stalls=msStalls();
+ const sig=JSON.stringify([MK.tab,MK.sel,MK.open,P.gold,MK.ls.length,MKS.ver,MK.npc.map(a=>a.length),inv.length]);if(!force&&sig===MK.sig)return;MK.sig=sig;
  let h='';
- if(MK.tab==='list'){h+=`<p class="dim" style="margin:0 0 8px;font-size:12px">Altın: <span class="gold">${fmt(P.gold)}</span> · Bir tezgâhı açmak için üstüne dokun.</p>`;
-  h+='<div class="mkh">Oyuncu tezgâhları</div>';if(!NET.room)h+='<p class="dim">Çevrimiçi bağlantı yok; oyuncu tezgâhları görünmüyor.</p>';else if(!peers.length)h+='<p class="dim">Şu an Pazar Meydanı’nda açık oyuncu tezgâhı yok.</p>';
-  for(const o of peers){const id='p'+o.peer,op=MK.sel===id;h+=`<div class="mks"><header data-ms="${escH(id)}"><b>🏪 ${escH(o.st.n)}</b><small>${escH(o.rv.name)} · Sv.${o.lvl} · ${o.st.it.length} eşya</small><span>${op?'▾':'▸'}</span></header>`;
-   if(op)for(const l of o.st.it){const pd=[...MK.pend.values()].some(q=>q.to===o.peer&&q.k===l.k);h+=mkRow(l,`<button class="btn" data-mb="${escH(id)}" data-k="${escH(l.k)}"${pd||P.gold<l.p?' disabled':''}>${pd?'Bekleniyor…':'Satın al'}</button>`)}h+='</div>'}
+ if(MK.tab==='list'){h+=`<p class="dim" style="margin:0 0 8px;font-size:12px">Altın: <span class="gold">${fmt(P.gold)}</span> · Bir tezgâhı açmak için üstüne dokun. Eşya bilgisi için eşyanın simgesine ya da adına dokun.</p>`;
+  h+='<div class="mkh">Oyuncu tezgâhları</div>';if(!GD.db)h+='<p class="dim">Çevrimiçi bağlantı yok; oyuncu tezgâhları görünmüyor.</p>';else if(!MKS.ready)h+='<p class="dim">Tezgâhlar yükleniyor…</p>';
+  const rows=stalls.map(({u,st})=>({u,st,v:msView(u,st,C)})).filter(x=>x.v.length||x.u===GD.uid);
+  if(MKS.ready&&!rows.length)h+='<p class="dim">Şu an Pazar Meydanı’nda açık oyuncu tezgâhı yok.</p>';
+  for(const {u,st,v} of rows){const id='d'+u,op=MK.sel===id,on=msOn(u),me=u===GD.uid;
+   h+=`<div class="mks"><header data-ms="${escH(id)}"><b>🏪 ${escH(st.n)}</b><small>${escH(st.pn)} · Sv.${st.l} · ${v.length} eşya · <span style="color:${on?'#7fe08a':'#cbbfa6'}">${on?'çevrimiçi':'çevrimdışı'}</span>${me?' · senin':''}</small><span>${op?'▾':'▸'}</span></header>`;
+   if(op)for(const x of v){const l=x.l,my=(P.mkq||[]).some(q=>q.u===u&&q.k===l.k&&!q.d);
+    const b=me?`<span class="dim" style="font-size:12px">${x.wd?'Kaldırılıyor…':x.pend?'Satılıyor…':'Senin'}</span>`:`<button class="btn" data-mb="${escH(id)}" data-k="${escH(l.k)}"${my||x.pend||P.gold<l.p?' disabled':''}>${my?'Bekleniyor…':x.pend?'Satılıyor…':'Satın al'}</button>`;
+    h+=mkRow(l,b,id)}h+='</div>'}
   h+='<div class="mkh">Tüccar tezgâhları</div>';
   MKN.forEach((m,mi)=>{const id='n'+mi,op=MK.sel===id,L=MK.npc[mi]||[];h+=`<div class="mks"><header data-ms="${id}"><b>${escH(m.n)}</b><small>${escH(m.d)} · ${L.length} eşya</small><span>${op?'▾':'▸'}</span></header>`;
-   if(op){if(!L.length)h+='<p class="dim" style="padding:6px 9px;margin:0">Tezgâh boş. Pazara yeniden gelince mallar yenilenir.</p>';for(const l of L)h+=mkRow(l,`<button class="btn" data-mb="${id}" data-k="${l.k}"${P.gold<l.p?' disabled':''}>Satın al</button>`)}h+='</div>'})}
- else{const listed=new Set(MK.ls.map(l=>l.id)),pub=mkPub();
-  h+=`<div class="mkf"><input id="mkname" maxlength="24" placeholder="Tezgâh adı" value="${escH(MK.name)}" aria-label="Tezgâh adı"><button class="btn" id="mkopen"${MK.open?'':pub.length?'':' disabled'}>${MK.open?'Tezgâhı kapat':'Tezgâhı aç'}</button></div>`;
-  h+=`<p class="dim" style="margin:0 0 8px;font-size:12px">${MK.open?'🏪 Tezgâhın açık. Diğer oyuncular satın aldığında altın otomatik gelir. Yürürsen tezgâh kapanır.':'Eşyalarını fiyatla, sonra tezgâhı aç. En fazla '+MKMAX+' eşya. Tezgâhın, sen pazardayken ve oyun açıkken satış yapar.'}</p>`;
-  h+=`<div class="mkh">Tezgâhımdakiler (${pub.length}/${MKMAX})</div>`;if(!pub.length)h+='<p class="dim">Tezgâhın boş.</p>';
-  for(const l of pub)h+=mkRow(l,`<button class="btn" data-mr="${l.k}">Kaldır</button>`);
+   if(op){if(!L.length)h+='<p class="dim" style="padding:6px 9px;margin:0">Tezgâh boş. Pazara yeniden gelince mallar yenilenir.</p>';for(const l of L)h+=mkRow(l,`<button class="btn" data-mb="${id}" data-k="${l.k}"${P.gold<l.p?' disabled':''}>Satın al</button>`,id)}h+='</div>'})}
+ else{const st=MK.st&&MK.st.sk===KEY?MK.st:null,other=MK.st&&MK.st.it.length&&MK.st.sk!==KEY,live=st?st.it:[],listed=new Set(MK.ls.map(l=>l.id)),pub=mkPub(),cnt=live.length+pub.length;
+  h+=`<div class="mkf"><input id="mkname" maxlength="24" placeholder="Tezgâh adı" value="${escH(MK.open&&st?st.n:MK.name)}" aria-label="Tezgâh adı"${MK.open?' disabled':''}><button class="btn" id="mkopen"${MK.open||(pub.length&&!other)?'':' disabled'}>${MK.open?(pub.length?'Eklenenleri tezgâha koy':'Tezgâhı kapat'):'Tezgâhı aç'}</button></div>`;
+  h+=`<p class="dim" style="margin:0 0 8px;font-size:12px">${other?'⚠ Başka bir karakterinin tezgâhı açık; yeni tezgâh kurmadan önce o karakterle girip kapat.':MK.open?'🏪 Tezgâhın açık. Eşyalar tezgâha emanet edildi; oyundan çıksan ya da başka yere gitsen bile tezgâh açık kalır. Satılan eşyaların altını oyuna girdiğinde hesabına geçer.':'Eşyalarını fiyatla, sonra tezgâhı aç. Eşyalar tezgâha emanet edilir ve sen çevrimdışıyken bile satılır. En fazla '+MKMAX+' eşya.'}</p>`;
+  h+=`<div class="mkh">Tezgâhımdakiler (${cnt}/${MKMAX})</div>`;if(!cnt)h+='<p class="dim">Tezgâhın boş.</p>';
+  for(const l of live){const x=msView(GD.uid,st,C).find(y=>y.l.k===l.k);h+=mkRow(l,x&&x.wd?'<span class="dim" style="font-size:12px">Kaldırılıyor…</span>':x&&x.pend?'<span class="dim" style="font-size:12px">Satılıyor…</span>':!x?'<span class="dim" style="font-size:12px">Satıldı</span>':`<button class="btn" data-mw="${escH(l.k)}">Kaldır</button>`,'mine')}
+  for(const l of pub)h+=mkRow(l,`<button class="btn" data-mr="${l.k}">Çıkar</button>`,'mine');
+  if(st&&st.sold.length){h+='<div class="mkh">Son satışlar</div>';for(const x of st.sold.slice(-6).reverse())h+=`<div class="mki"><span class="slot"><img src="${iconOf(x.i)}" alt=""></span><div><b style="color:${isGear(x.i)?TIERC[x.i.t]:'#e8dcc0'}">${escH(itemName(x.i))}</b>${x.i.count>1?' ×'+x.i.count:''}<br><small class="dim">${escH(x.bn)} aldı · <span class="gold">+${fmt(x.p)}</span></small></div></div>`}
   const cand=inv.map((it,ix)=>({it,ix})).filter(x=>x.it.type!=='ring'&&!listed.has(x.it.id)&&itemSan(x.it));
   h+='<div class="mkh">Envanterden ekle</div>';if(!cand.length)h+='<p class="dim">Satılabilecek eşya yok.</p>';
-  for(const {it} of cand){const st=stack(it.type),c=it.count||1;h+=`<div class="mki"><span class="slot"><img src="${iconOf(it)}" alt=""></span><div><b style="color:${isGear(it)?TIERC[it.t]:'#e8dcc0'}">${escH(itemName(it))}</b>${c>1?' ×'+c:''}<br><small class="dim">Tüccara satış: ${fmt(itemVal(it))}</small></div>${st&&c>1?`<input class="n" type="number" min="1" max="${c}" value="${c}" data-mn="${it.id}" aria-label="Adet">`:''}<input type="number" min="1" max="1000000000" value="${Math.max(1,Math.round(itemVal(it)*3))}" data-mp="${it.id}" aria-label="Fiyat"><button class="btn" data-ma="${it.id}"${pub.length>=MKMAX?' disabled':''}>Ekle</button></div>`}}
- box.innerHTML=h}
-$('market').addEventListener('click',e=>{const t=e.target.closest('[data-mt],[data-ms],[data-mb],[data-mr],[data-ma],#mkopen');if(!t||t.disabled)return;
- if(t.dataset.mt){MK.tab=t.dataset.mt;renderMarket(true);return}
- if(t.dataset.ms!=null){MK.sel=MK.sel===t.dataset.ms?null:t.dataset.ms;renderMarket(true);return}
- if(t.dataset.mb!=null){mkBuy(t.dataset.mb,t.dataset.k);return}
- if(t.dataset.mr!=null){const i=MK.ls.findIndex(l=>l.k===t.dataset.mr);if(i>=0)MK.ls.splice(i,1);NET.sendT=0;if(MK.open&&!MK.ls.length)mkClose('Tezgâhın boşaldı ve kapandı.');renderMarket(true);return}
- if(t.dataset.ma!=null){const id=+t.dataset.ma,it=inv.find(x=>x.id===id);if(!it||MK.ls.length>=MKMAX)return;const pi=$('mkbody').querySelector(`[data-mp="${id}"]`),ni=$('mkbody').querySelector(`[data-mn="${id}"]`);
+  for(const {it} of cand){const stk=stack(it.type),c=it.count||1;h+=`<div class="mki"><span class="slot" data-mi="inv" data-k="${it.id}" role="button" tabindex="0" title="Eşya bilgisi"><img src="${iconOf(it)}" alt=""></span><div data-mi="inv" data-k="${it.id}" class="mkn"><b style="color:${isGear(it)?TIERC[it.t]:'#e8dcc0'}">${escH(itemName(it))}</b>${c>1?' ×'+c:''}<br><small class="dim">Tüccara satış: ${fmt(itemVal(it))}</small></div>${stk&&c>1?`<input class="n" type="number" min="1" max="${c}" value="${c}" data-mn="${it.id}" aria-label="Adet">`:''}<input type="number" min="1" max="1000000000" value="${Math.max(1,Math.round(itemVal(it)*3))}" data-mp="${it.id}" aria-label="Fiyat"><button class="btn" data-ma="${it.id}"${cnt>=MKMAX?' disabled':''}>Ekle</button></div>`}}
+ if(box.__h!==h){box.__h=h;box.innerHTML=h}}
+$('market').addEventListener('click',e=>{const t=e.target.closest('[data-mt],[data-ms],[data-mb],[data-mr],[data-mw],[data-ma],[data-mi],#mkopen');if(!t||t.disabled)return;
+ if(t.dataset.mi!=null){msShowDet(t.dataset.mi,t.dataset.k,t.closest('.mki')||t);return}
+ if(t.dataset.mt){MK.tab=t.dataset.mt;hideDet();renderMarket(true);return}
+ if(t.dataset.ms!=null){MK.sel=MK.sel===t.dataset.ms?null:t.dataset.ms;hideDet();renderMarket(true);return}
+ if(t.dataset.mb!=null){const src=t.dataset.mb;if(src[0]==='d')msBuy(src.slice(1),t.dataset.k);else mkBuy(src,t.dataset.k);return}
+ if(t.dataset.mw!=null){msWithdraw([t.dataset.mw]);return}
+ if(t.dataset.mr!=null){const i=MK.ls.findIndex(l=>l.k===t.dataset.mr);if(i>=0)MK.ls.splice(i,1);renderMarket(true);return}
+ if(t.dataset.ma!=null){const id=+t.dataset.ma,it=inv.find(x=>x.id===id),cnt=(MK.st&&MK.st.sk===KEY?MK.st.it.length:0)+MK.ls.length;if(!it||cnt>=MKMAX)return;const pi=$('mkbody').querySelector(`[data-mp="${id}"]`),ni=$('mkbody').querySelector(`[data-mn="${id}"]`);
   const p=Math.round(+(pi&&pi.value)||0),n=stack(it.type)?clamp(Math.round(+(ni&&ni.value)||(it.count||1)),1,it.count||1):1;if(!(p>=1&&p<=1e9)){log('Geçerli bir fiyat gir (1 – 1.000.000.000).','#ff8a8a');return}
-  MK.lk++;MK.ls.push({k:'s'+Date.now().toString(36).slice(-4)+MK.lk,id,n,p});NET.sendT=0;log('🏪 '+itemName(it)+' tezgâha '+fmt(p)+' altına kondu.','#ffd27a');renderMarket(true);return}
- if(t.id==='mkopen'){const nm=$('mkname');MK.name=clean(nm?nm.value:'').slice(0,24);if(MK.open)mkClose('Tezgâhını kapattın.');else mkOpenStall()}});
+  MK.lk++;const l={k:'s'+Date.now().toString(36)+MK.lk,id,n,p};
+  if(MK.open){if(msAddLive(l))log('🏪 '+itemName(it)+' tezgâhına '+fmt(p)+' altına kondu.','#ffd27a')}else{MK.ls.push(l);log('🏪 '+itemName(it)+' tezgâha '+fmt(p)+' altına eklendi. Satışa çıkarmak için “Tezgâhı aç”a bas.','#ffd27a')}renderMarket(true);return}
+ if(t.id==='mkopen'){const nm=$('mkname');if(!MK.open)MK.name=clean(nm?nm.value:'').slice(0,24);if(MK.open){if(MK.ls.length){for(const l of MK.ls.splice(0))msAddLive(l);renderMarket(true)}else msWithdraw(MK.st.it.map(l=>l.k))}else mkOpenStall()}});
+$('market').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset&&e.target.dataset.mi!=null){e.preventDefault();msShowDet(e.target.dataset.mi,e.target.dataset.k,e.target.closest('.mki')||e.target)}});
 $('market').addEventListener('change',e=>{if(e.target.id==='mkname'){MK.name=clean(e.target.value).slice(0,24);NET.sendT=0}});
-$('bMkt').onclick=()=>{const w=$('market');w.hidden=!w.hidden;if(!w.hidden){MK.sig='';renderMarket(true)}};
+$('bMkt').onclick=()=>{const w=$('market');w.hidden=!w.hidden;if(w.hidden&&$('det').style.zIndex)hideDet();if(!w.hidden){MK.sig='';renderMarket(true)}};
 function mkStallMesh(col,small){const g=new THREE.Group(),wood=std('#6a4228'),cloth=std(col),cream=std('#f3e6c8'),gold=std('#d9b45a',{metalness:.6,roughness:.4});
  box(g,2.4,.85,1,wood,0,.43,0);box(g,2.5,.08,1.1,cream,0,.88,0);for(const x of [-1.15,1.15])for(const z of [-.45,.45])box(g,.09,2.1,.09,wood,x,1.05,z);
  for(let i=0;i<6;i++){const a=box(g,.42,.06,1.4,i%2?cream:cloth,-1.05+i*.42,2.12,0);a.rotation.x=.22}
@@ -2971,12 +3075,12 @@ function mkMarket3D(){for(const n of NPCS){if(n.role!=='market')continue;const d
   const g=mkStallMesh(MKN[n.mi].robe,false);g.position.set(x*S3,hgt(x,y),y*S3);g.rotation.y=Math.atan2(dx,dy);statics.add(g);solids.push({x,y,r:20})}
  const rug=std('#8a2a2a',{roughness:1}),r2=std('#d9b45a',{roughness:1});
  for(const [x,y] of [[CX-560,CY],[CX+560,CY],[CX,CY+560],[CX,CY-560]]){const m=box(statics,6,.04,4,rug,x*S3,hgt(x,y)+.03,y*S3);m.castShadow=false;const m2=box(statics,5,.05,3,r2,x*S3,hgt(x,y)+.04,y*S3);m2.castShadow=false}}
-function openNpc(n){if(n.role==='market'){MK.tab='list';MK.sel='n'+n.mi;MK.sig='';renderMarket(true);$('market').hidden=false;return}const W0=$(n.role),h2=W0&&W0.querySelector('h2');if(h2&&h2.firstChild&&h2.firstChild.nodeType===3&&n.role!=='fish')h2.firstChild.nodeValue=n.n+' ';if(n.role==='tele'){teleNpc=n;renderTele();W0.hidden=false;return}$(n.role).hidden=false;if(n.role==='fish'){fishNpc=n;renderFish()}else if(n.role==='shop')renderShop();else if(n.role==='smith')renderSmith();else renderArena()}
+function openNpc(n){if(n.role==='pstall'){MK.tab='list';MK.sel='d'+n.u;MK.sig='';$('market').hidden=false;renderMarket(true);return}if(n.role==='market'){MK.tab='list';MK.sel='n'+n.mi;MK.sig='';renderMarket(true);$('market').hidden=false;return}const W0=$(n.role),h2=W0&&W0.querySelector('h2');if(h2&&h2.firstChild&&h2.firstChild.nodeType===3&&n.role!=='fish')h2.firstChild.nodeValue=n.n+' ';if(n.role==='tele'){teleNpc=n;renderTele();W0.hidden=false;return}$(n.role).hidden=false;if(n.role==='fish'){fishNpc=n;renderFish()}else if(n.role==='shop')renderShop();else if(n.role==='smith')renderSmith();else renderArena()}
 
 const slotInner=it=>it?`<img src="${iconOf(it)}" alt="" style="--tc:${isGear(it)?TIERC[it.t]+'88':'transparent'}">${it.plus?`<b class="pl">+${it.plus}</b>`:''}${it.count>1?`<i class="ct">${it.count}</i>`:''}`:'';
 let sel=null;
 const TIERN=['Sıradan','Sağlam','Nadir','Destansı','Efsanevi','Mitik','Ejderhan','Göksel'];
-function detail(it,eq){const g=isGear(it);const req=g?(it.type==='weapon'?WPN:ARM)[it.t].lv:0;
+function detail(it,eq){const mkv=eq==='mk';if(mkv)eq=false;const g=isGear(it);const req=g?(it.type==='weapon'?WPN:ARM)[it.t].lv:0;
  const cmp=(v,o)=>o==null?'':v>o?`<span class="gn" title="kuşanılıdan fazla">▲${v-o}</span>`:v<o?`<span class="rd" title="kuşanılıdan az">▼${o-v}</span>`:'<span class="dim">=</span>';
  let h=`<button class="x" data-close-det aria-label="Kapat">×</button><b class="t" style="color:${g?TIERC[it.t]:'#f3e9d2'}">${itemName(it)}</b>`;
  h+=`<div class="ty">${g?TIERN[it.t]+' · '+(it.type==='weapon'?(it.h2?'Çift el silah':it.jm?'Jamadar':'Tek el silah'):it.type==='armor'?'Zırh':GEAR[it.type].n):it.type==='shard'||it.type==='ore'?'Yükseltme malzemesi':it.type==='seal'?'Yükseltme mührü':it.type==='ring'?'Işınlanma eşyası · satılamaz':it.type==='book'?'Beceri kitabı':it.type==='crystal'?'Okunabilir taş':it.type==='bean'?'Derece arındırıcı':it.type==='rod'?'Balıkçılık aleti':it.type==='bait'?'Balıkçılık malzemesi':it.type==='fish'?'Çiğ balık · pişirilebilir':it.type==='cfish'?'Pişmiş balık · yenebilir':'İksir'}${eq?' · kuşanılı':''}</div>`;
@@ -3008,6 +3112,7 @@ function detail(it,eq){const g=isGear(it);const req=g?(it.type==='weapon'?WPN:AR
  if(it.type==='seal')h+=it.t?'<p>Demircide kullanılır: başarı şansını <b>%'+UP_USTA+'</b> artırır ve başarısızlıkta eşyayı korur.</p><p class="dim">Bosslardan düşer veya Tüccar’dan alınır.</p>':'<p>Demircide kullanılır: başarısızlıkta eşya <b>kırılmaz</b> ve seviyesi düşmez.</p><p class="dim">Tüccar’dan alınır, Ruh Taşlarından da düşebilir.</p>';
  if(it.count>1)h+=`<div class="st"><span>Adet</span><span>${it.count}</span></div>`;
  h+=`<hr><div class="st"><span>Satış değeri</span><span class="gold">${fmt(itemVal(it))} altın</span></div>`;
+ if(mkv)return h;
  if(eq){if(GEAR[it.type]||it.type==='rod'||it===weapon2)h+='<div class="acts"><button class="btn" data-act="uneq">Çıkar</button></div>';return h}
  h+='<div class="acts">';
  if(it.type==='weapon'&&P.cls==='asn'&&wcls(it)==='asn')h+=`<button class="btn" data-act="eq">Sağ ele tak</button><button class="btn" data-act="eq2">Sol ele tak</button>`;
@@ -3030,14 +3135,14 @@ function renderInv(){$('eqL').innerHTML=eqSlot('helm','Kask',eqx.helm)+eqSlot('w
  document.querySelectorAll('.ipg [data-pg]').forEach(b=>{const on=+b.dataset.pg===ipg;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
  let h='';for(let j=0;j<IPG;j++){const i=ipg*IPG+j,it=inv[i];h+=`<button class="slot${sel===i?' on':''}" data-i="${i}" aria-label="${it?itemName(it):'Boş'}">${it?slotInner(it):''}</button>`}
  $('grid').innerHTML=h;$('icap').textContent=inv.length+' / '+INVMAX+' yuva dolu';
- const it=sel==='w'?(rodEq||weapon):sel==='w2'?weapon2:sel==='a'?armor:GEAR[sel]?eqx[sel]:inv[sel];const d=$('det');if(!it||$('inv').hidden){d.hidden=true;return}d.innerHTML=detail(it,typeof sel==='string');d.hidden=false;
+ const it=sel==='w'?(rodEq||weapon):sel==='w2'?weapon2:sel==='a'?armor:GEAR[sel]?eqx[sel]:inv[sel];const d=$('det');if(!it||$('inv').hidden){if(!MKS.det)d.hidden=true;return}MKS.det=false;d.style.zIndex='';d.innerHTML=detail(it,typeof sel==='string');d.hidden=false;
  const sb=typeof sel==='string'?document.querySelector('[data-eq="'+sel+'"]'):$('grid').children[sel-ipg*IPG];const r=sb.getBoundingClientRect(),w=d.offsetWidth,hh=d.offsetHeight,ir=$('inv').getBoundingClientRect();
  let x=ir.left-w-8;if(x<6)x=ir.right+8;if(x+w>innerWidth-6)x=clamp(r.left+r.width/2-w/2,6,innerWidth-w-6);
  let y=clamp(r.top+r.height/2-hh/2,6,innerHeight-hh-6);if(x>ir.left-w-8&&x<ir.right&&x+w>ir.left){y=r.bottom+6;if(y+hh>innerHeight-6)y=Math.max(6,r.top-hh-6)}
  d.style.left=x+'px';d.style.top=y+'px'}
-function hideDet(){if(sel!==null){sel=null;if(!$('inv').hidden)renderInv()}$('det').hidden=true}
+function hideDet(){$('det').style.zIndex='';MKS.det=false;if(sel!==null){sel=null;if(!$('inv').hidden)renderInv()}$('det').hidden=true}
 document.addEventListener('pointerdown',e=>{if($('det').hidden)return;if(e.target.closest('#det,.slot'))return;hideDet()});
-setInterval(()=>{if($('inv').hidden&&!$('det').hidden){sel=null;$('det').hidden=true}},250);
+setInterval(()=>{if($('inv').hidden&&!$('det').hidden&&!(MKS.det&&!$('market').hidden)){sel=null;$('det').hidden=true}},250);
 $('grid').addEventListener('click',e=>{const b=e.target.closest('.slot');if(!b)return;const i=+b.dataset.i;sel=inv[i]?(sel===i?null:i):null;renderInv()});
 let dblSel=-1;$('grid').addEventListener('dblclick',e=>{const b=e.target.closest('.slot');if(!b)return;const i=+b.dataset.i;dblSel=i;setTimeout(()=>{dblSel=-1},0);const it=inv[i];if(it){sel=i;const t=it.type;const a=t==='hp'||t==='mp'?'use':t==='cfish'||t==='bean'?'use':t==='rod'?'eq':t==='weapon'||t==='armor'||GEAR[t]?'eq':t==='book'||t==='crystal'?'read':null;if(a)act(a);else renderInv()}});
 document.querySelector('.ipg').addEventListener('click',e=>{const b=e.target.closest('[data-pg]');if(!b)return;ipg=+b.dataset.pg;if(typeof sel==='number')sel=null;$('det').hidden=true;renderInv()});
@@ -3166,12 +3271,12 @@ function renderSrv(){$('slist').innerHTML=SRV.map((v,i)=>{const sp=srvHasSave(i)
  $('clist').innerHTML=CHS.map((c,i)=>`<button class="sl${i===chSel?' on':''}" data-ch="${i}" role="option" aria-selected="${i===chSel}"><span>${c.n}</span><span class="ld ${NET.room?(chCount(SRV[srvSel].id,i)?'y':'b'):c.c}">(${NET.room?chCount(SRV[srvSel].id,i)+' oyuncu':c.ld})</span></button>`).join('');
  $('srvinfo').textContent=SRV[srvSel].d+' Aynı sunucu ve kanaldaki oyuncular birbirini görür; arkadaşlarınla aynı kanalı seç.'}
 function eqFix(){if(noShld(P.cls)&&eqx.shld){inv.push(eqx.shld);eqx.shld=null}if(weapon2&&(P.cls!=='asn'||wcls(weapon2)!=='asn')){inv.push(weapon2);weapon2=null}}
-function makeSave(){return {v:3,roster:roster.map(r=>({name:r.name,cls:r.cls,king:r.king,lvl:r.lvl,k:r.k,d:r.d})),p:{king:P.king,rate:P.rate,kills:P.kills,deaths:P.deaths,pvp:P.pvp,ap:P.ap,cls:P.cls,name:P.name,lvl:P.lvl,xp:P.xp,gold:P.gold+(TR.esc?TR.esc.g:0),str:P.str,vit:P.vit,dex:P.dex,int:P.int,pts:P.pts,al:P.al,pt:Math.round(P.pt||0),fc:P.fc||0,fbest:P.fbest||0,fb:P.fb||{},mount:!!P.mount,map:MAPID,war:P.war||null,vicT:Math.round(P.vicT||0),skl:P.skl,spt:P.spt,bk:P.bk,align:P.align,hp:P.hp,mp:P.mp,x:P.x,y:P.y},w:weapon,a:armor,r:rodEq,w2:weapon2,x:eqx,inv:TR.esc?inv.concat(TR.esc.it):inv,uid}}
+function makeSave(){return {v:3,roster:roster.map(r=>({name:r.name,cls:r.cls,king:r.king,lvl:r.lvl,k:r.k,d:r.d})),p:{king:P.king,rate:P.rate,kills:P.kills,deaths:P.deaths,pvp:P.pvp,ap:P.ap,cls:P.cls,name:P.name,lvl:P.lvl,xp:P.xp,gold:P.gold+(TR.esc?TR.esc.g:0),str:P.str,vit:P.vit,dex:P.dex,int:P.int,pts:P.pts,al:P.al,pt:Math.round(P.pt||0),fc:P.fc||0,fbest:P.fbest||0,fb:P.fb||{},mount:!!P.mount,map:MAPID,war:P.war||null,vicT:Math.round(P.vicT||0),skl:P.skl,spt:P.spt,bk:P.bk,align:P.align,mkq:P.mkq||[],hp:P.hp,mp:P.mp,x:P.x,y:P.y},w:weapon,a:armor,r:rodEq,w2:weapon2,x:eqx,inv:TR.esc?inv.concat(TR.esc.it):inv,uid}}
 function save(){if(!running)return;try{localStorage.setItem(KEY,JSON.stringify(makeSave()))}catch(e){}rkSync()}
-function load(d){if(!d||!d.p)return false;Object.assign(P,d.p);P.map=d.p.map;if(!MAPS[P.map]||(MAPS[P.map].king&&MAPS[P.map].king!==P.king))P.map='home';if(!CLS[P.cls])P.cls='war';if(!KING[P.king])P.king='red';P.rate=P.rate===5?5:1;for(const k of ['kills','deaths','pvp','ap'])P[k]=+P[k]||0;P.ina=false;P.leaveT=0;
+function load(d){if(!d||!d.p)return false;Object.assign(P,d.p);P.mkq=Array.isArray(d.p.mkq)?d.p.mkq.filter(q=>q&&typeof q.c==='string'):[];P.map=d.p.map;if(!MAPS[P.map]||(MAPS[P.map].king&&MAPS[P.map].king!==P.king))P.map='home';if(!CLS[P.cls])P.cls='war';if(!KING[P.king])P.king='red';P.rate=P.rate===5?5:1;for(const k of ['kills','deaths','pvp','ap'])P[k]=+P[k]||0;P.ina=false;P.leaveT=0;
  if(!Array.isArray(d.p.skl)||d.p.skl.length!==5){P.skl=[1,1,1,0,0];P.spt=Math.max(0,P.lvl-3)}P.skl=P.skl.map(v=>clamp(v|0,0,SKMAX));if(!Array.isArray(d.p.bk)){P.skl=P.skl.map(v=>Math.min(v,SK_M));P.bk=[0,0,0,0,0]}P.bk=(P.bk||[]).slice(0,5).map(v=>clamp(v|0,0,BOOKS-1));while(P.bk.length<5)P.bk.push(0);P.align=clamp(+P.align||0,-20000,20000);{const st=CLS[P.cls].st,o=d.p.al||{};P.al={};for(const k of ['str','vit','dex','int'])P.al[k]=clamp(o[k]!=null?o[k]|0:(P[k]|0)-st[k],0,STATMAX)}P.spt=Math.max(0,P.spt|0);P.cds=[0,0,0,0,0,0,0,0];P.rage=P.evade=0;
  if(Array.isArray(d.roster)&&d.roster.length){roster=d.roster.map(r=>Object.assign({alive:false,cdT:0},r))}else genRoster();P.name=String(P.name||'Kahraman').slice(0,14);weapon=d.w||null;weapon2=d.w2&&d.w2.type==='weapon'?d.w2:null;armor=d.a||null;rodEq=d.r&&d.r.type==='rod'?d.r:null;P.cook=null;P.fish=null;{const o=P.fb&&typeof P.fb==='object'?P.fb:{};P.fb={};for(const k in FBV)if(+o[k]>0)P.fb[k]=+o[k]}eqx={helm:null,shld:null,neck:null,boot:null};if(d.x)for(const k of GK)if(d.x[k]&&d.x[k].type===k)eqx[k]=d.x[k];inv=Array.isArray(d.inv)?d.inv:[];uid=d.uid||100;eqFix();if(d.p.wv!==2){P.wv=2;P.x=CX;P.y=CY+80}if(!d.p.ring1){P.ring1=1;if(!inv.some(x=>x.type==='ring'))inv.unshift({id:++uid,type:'ring',t:0})}calc();P.hp=clamp(P.hp||S.mhp,1,S.mhp);P.mp=clamp(P.mp||0,0,S.mmp);if(zoneAt(P.x,P.y)>0&&!freeSpot(P.x,P.y,12)){P.x=CX;P.y=CY+80}return true}
-function newGame(cls,name,king,rate){cls=CLS[cls]?cls:'war';Object.assign(P,{cls,name:name||'Kahraman',king:KING[king]?king:'red',rate:rate===5?5:1,kills:0,deaths:0,pvp:0,ap:0,pk:false,fc:0,fbest:0,fish:null,fb:{},cook:null,mount:false,war:null,vicT:0,ina:false,lvl:1,xp:0,gold:150,pts:0,x:CX,y:CY+80,bless:0,shield:0,rage:0,evade:0,skl:[0,0,0,0,0],spt:0,bk:[0,0,0,0,0],align:0,al:{str:0,vit:0,dex:0,int:0},cds:[0,0,0,0,0,0,0,0],wv:2,ring1:1},CLS[cls].st);
+function newGame(cls,name,king,rate){cls=CLS[cls]?cls:'war';Object.assign(P,{mkq:[],cls,name:name||'Kahraman',king:KING[king]?king:'red',rate:rate===5?5:1,kills:0,deaths:0,pvp:0,ap:0,pk:false,fc:0,fbest:0,fish:null,fb:{},cook:null,mount:false,war:null,vicT:0,ina:false,lvl:1,xp:0,gold:150,pts:0,x:CX,y:CY+80,bless:0,shield:0,rage:0,evade:0,skl:[0,0,0,0,0],spt:0,bk:[0,0,0,0,0],align:0,al:{str:0,vit:0,dex:0,int:0},cds:[0,0,0,0,0,0,0,0],wv:2,ring1:1},CLS[cls].st);
  weapon={id:1,type:'weapon',t:0,plus:9,c:cls};weapon2=cls==='asn'?{id:8,type:'weapon',t:0,plus:9,c:cls}:null;armor={id:2,type:'armor',t:0,plus:9};rodEq=null;P.map='v_'+P.king;P.x=CX;P.y=CY+80;eqx={helm:null,shld:null,neck:null,boot:null};inv=[{id:9,type:'ring',t:0},{id:3,type:'hp',count:50},{id:4,type:'mp',count:50}];uid=10;
  if(P.rate===5){P.lvl=15;P.pts=42;P.spt=14;P.gold=20000;weapon={id:1,type:'weapon',t:2,plus:9,c:cls};weapon2=cls==='asn'?{id:8,type:'weapon',t:2,plus:9,c:cls}:null;armor={id:2,type:'armor',t:2,plus:9};eqx={helm:{id:6,type:'helm',t:1,plus:9},shld:{id:7,type:'shld',t:1,plus:9},neck:{id:8,type:'neck',t:1,plus:9},boot:{id:9,type:'boot',t:1,plus:9}};inv=[{id:13,type:'ring',t:0},{id:3,type:'hp',count:50},{id:4,type:'mp',count:50},{id:5,type:'shard',count:5},{id:11,type:'ore',count:2},{id:12,type:'seal',t:0,count:2}]}
  if(P.rate===5&&cls==='war')inv.push({id:++uid,type:'weapon',t:2,plus:9,c:'war',h2:1});
@@ -3321,7 +3426,7 @@ function rkInit(){try{const C=window.claude;if(!C||typeof C.use!=='function')ret
   try{const ref=db.doc('gm/owner');if(ptOwner&&user){const id=await user.id();GMUID=id;const cur=await ref.get().catch(()=>null);if(!cur||!cur.exists||cur.data().uid!==id)await ref.set({uid:id})}else{const sn=await ref.get();if(sn&&sn.exists&&typeof sn.data().uid==='string')GMUID=sn.data().uid}}catch(_){}
   BANDB=db;const myId=user?await user.id().catch(()=>null):null;try{db.collection('gm').onSnapshot(sn=>{const d=sn.docs.find(x=>x.id==='bans');banCheck(d?d.data():null,myId)},()=>{})}catch(_){}
   const tm=setTimeout(()=>{if(!RK.ready){RK.err='Sıralamaya şu an ulaşılamıyor.';ptDirty=true}},10000);
-  db.collection('players').onSnapshot(sn=>{if(!sn.metadata.fromCache){clearTimeout(tm);RK.ready=true;RK.err=''}const rows=[];
+  db.collection('players').onSnapshot(sn=>{try{if(GD.uid||myId){if(!GD.uid&&myId){GD.uid=myId;GD.db=GD.db||db}msSnap(sn)}}catch(e){console.error(e)}if(!sn.metadata.fromCache){clearTimeout(tm);RK.ready=true;RK.err=''}const rows=[];
    for(const d of sn.docs){const o=d.data()||{},ch=o.ch&&typeof o.ch==='object'?o.ch:{};for(const k in ch){const r=ch[k];if(!r||typeof r!=='object')continue;
     rows.push({uid:d.id,n:clean(r.n||'Oyuncu').slice(0,14)||'Oyuncu',l:Math.round(num(r.l,1,120,1)),c:CLS[r.c]?r.c:'war',k:KING[r.k]?r.k:'red',pvp:Math.round(num(r.pvp,0,1e9,0)),kl:Math.round(num(r.kl,0,1e9,0)),sv:SRV.find(v=>v.id===r.sv)||null,g:clean(r.g||'').slice(0,16),ts:+r.ts||0})}}
    RK.rows=rows;ptDirty=true},e=>{clearTimeout(tm);RK.err='Sıralama yüklenemedi.';ptDirty=true})}).catch(()=>{})}catch(_){}}
