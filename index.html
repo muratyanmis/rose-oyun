@@ -2844,7 +2844,7 @@ function mkHair(st,col){const g=new THREE.Group();const m=std(col,{roughness:.75
  if(st===1){for(let i=0;i<18;i++){const a=i/18*Math.PI*2,e=.35+(i%3)*.25;const d=new THREE.Vector3(Math.cos(a)*Math.cos(e),Math.sin(e),Math.sin(a)*Math.cos(e)-.25).normalize();const c=add(CN(.09,.3),i%2?dk:m,d.x*.48,d.y*.48+.02,d.z*.48,0,0,0);c.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d)}}
  if(st===2){add(new THREE.TorusGeometry(.09,.03,6,12),dk,0,.28,-.48);let y=.24,z=-.56;for(let i=0;i<6;i++){add(SP(.12-i*.012),i%2?dk:m,0,y,z,0,0,0,1,1.5,1);y-=.16;z-=.03-i*.012}}
  if(st===3){add(new THREE.CylinderGeometry(.09,.11,.34,10),m,0,.6,-.08,Math.PI/2-.3);add(new THREE.TorusGeometry(.1,.03,6,12),std('#c9a24a',{metalness:.6,roughness:.4}),0,.56,-.2,.25)}
- if(st===4){add(new THREE.CylinderGeometry(.5,.56,.9,18,1,true,Math.PI*.6,Math.PI*1.8),m,0,-.35,-.05,0,0,0,1,1,.9);for(const sd of [-1,1])for(let i=0;i<3;i++)add(SP(.1),i%2?dk:m,sd*.46,-.1-i*.2,.12,0,0,0,.8,1.4,.8);
+ if(st===4){add(new THREE.CylinderGeometry(.5,.56,.9,18,1,true,Math.PI*.58,Math.PI*.84),m,0,-.35,-.05,0,0,0,1,1,.9);for(const sd of [-1,1])for(let i=0;i<3;i++)add(SP(.1),i%2?dk:m,sd*.46,-.1-i*.2,.12,0,0,0,.8,1.4,.8);
   for(let i=0;i<7;i++)add(SP(.12),i%2?dk:m,(i-3)*.14,-.8,-.25+Math.abs(i-3)*.04,0,0,0,1,1.3,.8)}
  if(st===5){for(let i=0;i<7;i++){const a=.35-i*.33;add(CN(.11,.4+(i>1&&i<5?.14:0)),m,0,Math.cos(a)*.5+.04,Math.sin(a)*.5,a,0,0,.45,1,1.9)}}
  if(st===6){for(const sd of [-1,1]){add(SP(.17),m,sd*.33,.42,-.12);add(new THREE.TorusGeometry(.13,.025,6,12),std('#f06aa0'),sd*.3,.38,-.1,0,0,sd*.8)}}
@@ -2854,7 +2854,22 @@ function mkHair(st,col){const g=new THREE.Group();const m=std(col,{roughness:.75
 function attachHair(m,o){if(!o.hair||!o.hair[0])return;let hm=null,hb=null;m.traverse(n=>{if(n.isMesh&&/_Head/.test(n.name)&&n.visible)hm=hm||n;if(n.isBone&&/^head$/i.test(n.name))hb=hb||n});if(!hm||!hb)return;
  m.updateMatrixWorld(true);const bb=new THREE.Box3().setFromObject(hm),R=(bb.max.x-bb.min.x)/2;const h=mkHair(o.hair[0],HCOL[o.hair[1]]||HCOL[0]);const sc=R/.5;
  const par=m.parent;const pw=new THREE.Matrix4().copy(par.matrixWorld).invert();const c=new THREE.Vector3((bb.min.x+bb.max.x)/2,bb.max.y-R,(bb.min.z+bb.max.z)/2+.02*sc).applyMatrix4(pw);h.position.copy(c);h.scale.setScalar(sc);par.add(h);par.updateMatrixWorld(true);hb.attach(h);
- hm.material=hm.material.clone()}
+ hairTint(hm,HCOL[o.hair[1]]||HCOL[0])}
+/* modelin kendi saç bölgesini (doku rengine göre) seçilen renge boyar: perçem şapkanın altından taşmasın */
+const HMASK=new Map();
+function hairMask(hm){const ge=hm.geometry;if(HMASK.has(ge.uuid))return HMASK.get(ge.uuid);let ok=false;
+ try{const img=hm.material.map&&hm.material.map.image,uv=ge.attributes.uv,pos=ge.attributes.position;if(img&&uv&&pos){const W=img.width,H=img.height,cv=document.createElement('canvas');cv.width=W;cv.height=H;const cx=cv.getContext('2d',{willReadFrequently:true});cx.drawImage(img,0,0);const D=cx.getImageData(0,0,W,H).data;
+  const px=i=>{const u=((uv.getX(i)%1)+1)%1,v=((uv.getY(i)%1)+1)%1,x=Math.min(W-1,u*W|0),y=Math.min(H-1,v*H|0),k=(y*W+x)*4;return [D[k],D[k+1],D[k+2]]};
+  let top=0,y0=1e9,y1=-1e9,x0=1e9,x1=-1e9;for(let i=0;i<pos.count;i++){const y=pos.getY(i),x=pos.getX(i);if(y>y1){y1=y;top=i}if(y<y0)y0=y;if(x<x0)x0=x;if(x>x1)x1=x}const xm=(x0+x1)/2,hw=(x1-x0)/2;
+  const dist=(a,b)=>Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1])+Math.abs(a[2]-b[2]);let fz=0,zm=-1e9;for(let i=0;i<pos.count;i++){const z=pos.getZ(i),y=pos.getY(i);if(y<y0+(y1-y0)*.6&&y>y0+(y1-y0)*.2&&z>zm){zm=z;fz=i}}const skin=px(fz);
+  const refs=[];for(let i=0;i<pos.count;i++)if(pos.getY(i)>y0+(y1-y0)*.8){const c=px(i);if(dist(c,skin)>60&&!refs.some(r=>dist(r,c)<20))refs.push(c)}if(!refs.length)refs.push(px(top));
+  const cut=y0+(y1-y0)*.5,m=new Float32Array(pos.count);
+  for(let i=0;i<pos.count;i++){const c=px(i);const yy=pos.getY(i);if((yy>cut||(Math.abs(pos.getX(i)-xm)>hw*.6&&yy>y0+(y1-y0)*.15))&&refs.some(r=>dist(r,c)<40))m[i]=1}
+  ge.setAttribute('hmask',new THREE.BufferAttribute(m,1));ok=true}}catch(e){}
+ HMASK.set(ge.uuid,ok);return ok}
+function hairTint(hm,col){const mt=hm.material.clone();hm.material=mt;if(!hairMask(hm))return;const hc=new THREE.Color(col);
+ mt.onBeforeCompile=sh=>{sh.uniforms.uHair={value:hc};sh.vertexShader='attribute float hmask;\nvarying float vHm;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvHm=hmask;');
+  sh.fragmentShader='uniform vec3 uHair;\nvarying float vHm;\n'+sh.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\nif(vHm>.5)diffuseColor.rgb=uHair;')};mt.customProgramCacheKey=()=>'hairT';mt.needsUpdate=true}
 function makeKK(o){const S=KK.src[o.name];const root=new THREE.Group();const m=SkeletonUtils.clone(S.scene);const sc=1.8/S.h;m.scale.setScalar(sc);root.add(m);root.updateMatrixWorld(true);
  const mats=new Map(),flash=[];
  m.traverse(n=>{if(!n.isMesh)return;n.visible=o.show?o.show(n.name):true;if(!mats.has(n.material)){const c=n.material.clone();if(o.tint)c.color.set(o.tint);mats.set(n.material,c);flash.push(c)}n.material=mats.get(n.material);
