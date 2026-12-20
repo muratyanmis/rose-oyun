@@ -2849,14 +2849,21 @@ function mkHair(st,col){const g=new THREE.Group();const m=std(col,{roughness:.75
  if(st===5){for(let i=0;i<7;i++){const a=.35-i*.33;add(CN(.11,.4+(i>1&&i<5?.14:0)),m,0,Math.cos(a)*.5+.04,Math.sin(a)*.5,a,0,0,.45,1,1.9)}}
  if(st===6){for(const sd of [-1,1]){add(SP(.17),m,sd*.33,.42,-.12);add(new THREE.TorusGeometry(.13,.025,6,12),std('#f06aa0'),sd*.3,.38,-.1,0,0,sd*.8)}}
  if(st===7){let y=.05,z=-.52;for(let i=0;i<9;i++){add(SP(.1-i*.005),i%2?dk:m,(i%2?.03:-.03),y,z,0,0,0,1,1.25,1);y-=.13;z-=.015}add(CN(.08,.18),m,0,y-.02,z,Math.PI);add(new THREE.TorusGeometry(.06,.02,6,10),std('#c9a24a',{metalness:.6}),0,y+.08,z,Math.PI/2)}
- if(st===8){const R=(i,k)=>((Math.sin(i*12.9898+k*78.233)*43758.5453)%1+1)%1;for(let i=0;i<14;i++){const a=R(i,1)*Math.PI*2,e=R(i,2)*.9+.15;const d=new THREE.Vector3(Math.cos(a)*Math.cos(e),Math.sin(e),Math.sin(a)*Math.cos(e)-.15).normalize();add(SP(.15),i%2?dk:m,d.x*.47,d.y*.47,d.z*.47,R(i,3)*2,R(i,4)*2,R(i,5)*2,1,1.6,.8)}}
+ if(st===8){const R=(i,k)=>((Math.sin(i*12.9898+k*78.233)*43758.5453)%1+1)%1;for(let i=0;i<14;i++){const a=R(i,1)*Math.PI*2,e=R(i,2)*.8+.35;const d=new THREE.Vector3(Math.cos(a)*Math.cos(e),Math.sin(e),Math.sin(a)*Math.cos(e)-.15).normalize();if(d.z>.3&&d.y<.75)d.set(d.x,.75,.3).normalize();add(SP(.15),i%2?dk:m,d.x*.47,d.y*.47,d.z*.47,R(i,3)*2,R(i,4)*2,R(i,5)*2,1,1.6,.8)}}
  return g}
-function attachHair(m,o){if(!o.hair||!o.hair[0])return;let hm=null,hb=null;m.traverse(n=>{if(n.isMesh&&/_Head/.test(n.name)&&n.visible)hm=hm||n;if(n.isBone&&/^head$/i.test(n.name))hb=hb||n});if(!hm||!hb)return;
- m.updateMatrixWorld(true);const bb=new THREE.Box3().setFromObject(hm),R=(bb.max.x-bb.min.x)/2;const h=mkHair(o.hair[0],HCOL[o.hair[1]]||HCOL[0]);const sc=R/.5;
- const par=m.parent;const pw=new THREE.Matrix4().copy(par.matrixWorld).invert();const c=new THREE.Vector3((bb.min.x+bb.max.x)/2,bb.max.y-R,(bb.min.z+bb.max.z)/2+.02*sc).applyMatrix4(pw);h.position.copy(c);h.scale.setScalar(sc);par.add(h);par.updateMatrixWorld(true);hb.attach(h);
+function attachHair(m,o){if(!o.hair||!o.hair[0])return;let hm=null;m.traverse(n=>{if(n.isMesh&&/_Head/.test(n.name)&&n.visible)hm=hm||n});if(!hm)return;
+ const h=mkHair(o.hair[0],HCOL[o.hair[1]]||HCOL[0]),ge=hm.geometry;if(!ge.boundingBox)ge.computeBoundingBox();const bb=ge.boundingBox,R=(bb.max.x-bb.min.x)/2;
+ const C=new THREE.Vector3((bb.min.x+bb.max.x)/2,bb.max.y-R,(bb.min.z+bb.max.z)/2+.02*R/.5);
+ const L=new THREE.Matrix4().compose(C,new THREE.Quaternion(),new THREE.Vector3(R/.5,R/.5,R/.5));
+ if(hm.isSkinnedMesh&&hm.skeleton){const sk=hm.skeleton;let j=sk.bones.findIndex(b=>/^head$/i.test(b.name));if(j<0)return;
+  /* kafa kemiğinin yerel uzayı = boneInverse · bindMatrix · geometri: duruştan bağımsız */
+  const M=new THREE.Matrix4().multiplyMatrices(sk.boneInverses[j],hm.bindMatrix).multiply(L);M.decompose(h.position,h.quaternion,h.scale);sk.bones[j].add(h)}
+ else{h.applyMatrix4(L);hm.add(h)}
  hairTint(hm,HCOL[o.hair[1]]||HCOL[0])}
 /* modelin kendi saç bölgesini (doku rengine göre) seçilen renge boyar: perçem şapkanın altından taşmasın */
 const HMASK=new Map();
+/* aynı saç tonu ya da onun gölgede koyulaşmış hali mi? (KayKit dokusu yukarıdan aşağı koyulaşır) */
+function hmatch(c,r){const d=(a,b)=>Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1])+Math.abs(a[2]-b[2]);if(r[0]+r[1]+r[2]<90)return d(c,r)<40;const k=(c[0]*r[0]+c[1]*r[1]+c[2]*r[2])/(r[0]*r[0]+r[1]*r[1]+r[2]*r[2]);return k>.55&&k<1.15&&d(c,[r[0]*k,r[1]*k,r[2]*k])<30}
 function hairMask(hm){const ge=hm.geometry;if(HMASK.has(ge.uuid))return HMASK.get(ge.uuid);let ok=false;
  try{const img=hm.material.map&&hm.material.map.image,uv=ge.attributes.uv,pos=ge.attributes.position;if(img&&uv&&pos){const W=img.width,H=img.height,cv=document.createElement('canvas');cv.width=W;cv.height=H;const cx=cv.getContext('2d',{willReadFrequently:true});cx.drawImage(img,0,0);const D=cx.getImageData(0,0,W,H).data;
   const px=i=>{const u=((uv.getX(i)%1)+1)%1,v=((uv.getY(i)%1)+1)%1,x=Math.min(W-1,u*W|0),y=Math.min(H-1,v*H|0),k=(y*W+x)*4;return [D[k],D[k+1],D[k+2]]};
@@ -2864,7 +2871,7 @@ function hairMask(hm){const ge=hm.geometry;if(HMASK.has(ge.uuid))return HMASK.ge
   const dist=(a,b)=>Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1])+Math.abs(a[2]-b[2]);let fz=0,zm=-1e9;for(let i=0;i<pos.count;i++){const z=pos.getZ(i),y=pos.getY(i);if(y<y0+(y1-y0)*.6&&y>y0+(y1-y0)*.2&&z>zm){zm=z;fz=i}}const skin=px(fz);
   const refs=[];for(let i=0;i<pos.count;i++)if(pos.getY(i)>y0+(y1-y0)*.8){const c=px(i);if(dist(c,skin)>60&&!refs.some(r=>dist(r,c)<20))refs.push(c)}if(!refs.length)refs.push(px(top));
   const cut=y0+(y1-y0)*.5,m=new Float32Array(pos.count);
-  for(let i=0;i<pos.count;i++){const c=px(i);const yy=pos.getY(i);if((yy>cut||(Math.abs(pos.getX(i)-xm)>hw*.6&&yy>y0+(y1-y0)*.15))&&refs.some(r=>dist(r,c)<40))m[i]=1}
+  for(let i=0;i<pos.count;i++){const c=px(i);const yy=pos.getY(i);if((yy>cut||Math.abs(pos.getX(i)-xm)>hw*.55)&&refs.some(r=>hmatch(c,r)))m[i]=1}
   ge.setAttribute('hmask',new THREE.BufferAttribute(m,1));ok=true}}catch(e){}
  HMASK.set(ge.uuid,ok);return ok}
 function hairTint(hm,col){const mt=hm.material.clone();hm.material=mt;if(!hairMask(hm))return;const hc=new THREE.Color(col);
