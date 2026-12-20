@@ -65,7 +65,8 @@ body.touch #fishb kbd{display:none}
 #ginv{position:fixed;left:50%;top:18%;transform:translateX(-50%);width:min(360px,90vw);padding:10px 12px;z-index:12;text-align:center;font-size:14px}
 .gmtag#bParty{position:absolute;right:8px;bottom:8px;margin:0;padding:3px 8px;font-size:11px;background:linear-gradient(#8fe08a,#3a8a3a)}
 .gmtag{font:800 10px 'Noto Sans',sans-serif;color:#111;background:linear-gradient(#ffe08a,#d9a63a);border:1px solid #fff6;border-radius:4px;padding:1px 5px;margin-right:6px;vertical-align:2px;cursor:pointer;min-height:0}
-#gm{width:min(560px,96vw)}.gmi{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:4px;margin:6px 0}.gmi .slot{position:relative;aspect-ratio:1;cursor:pointer}.gmi .slot:hover::after{content:'×';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:800 26px sans-serif;color:#ff6a5a;background:#000a;border-radius:3px}.gmi .eq{outline:1px solid #d9b45a}.gmr input{background:#140c09;color:#f0e2c0;border:1px solid #6a4a22;border-radius:4px;padding:6px;font-size:13px;width:100%}.gmc{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:end;margin:4px 0}.gms{margin:2px 0 6px;font-size:13px}.gmb{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0}.gmb .btn{flex:1;min-width:110px}
+#gm{width:min(560px,96vw)}.gmgr{border:1px solid #d9b45a55;border-radius:8px;padding:4px 8px;margin:6px 0;background:#0000002a}.gmgr>summary{cursor:pointer;font-weight:700;color:#f3d98a;padding:4px 0}.gmct{margin:4px 0 8px}.gmct>b{display:block;font-size:12px;color:#cbbfa6;margin:2px 0 4px}.gmch{display:flex;flex-wrap:wrap;gap:4px}.gmch button{font:12px inherit;font-size:12px;padding:4px 8px;border-radius:6px;background:#2a1f1a;border:1px solid #5a4636;color:#f3e6c4}.gmch button.on{border-color:#ffd36a;background:#6a4218;color:#fff}
+.gmi{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:4px;margin:6px 0}.gmi .slot{position:relative;aspect-ratio:1;cursor:pointer}.gmi .slot:hover::after{content:'×';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:800 26px sans-serif;color:#ff6a5a;background:#000a;border-radius:3px}.gmi .eq{outline:1px solid #d9b45a}.gmr input{background:#140c09;color:#f0e2c0;border:1px solid #6a4a22;border-radius:4px;padding:6px;font-size:13px;width:100%}.gmc{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:end;margin:4px 0}.gms{margin:2px 0 6px;font-size:13px}.gmb{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0}.gmb .btn{flex:1;min-width:110px}
 .gmg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0}.gmr{display:flex;flex-direction:column;gap:2px;font-size:12px;color:#cbbfa6}.gmr select{background:#140c09;color:#f0e2c0;border:1px solid #6a4a22;border-radius:4px;padding:6px;font:600 13px 'Noto Sans',sans-serif;min-height:34px}
 .mbtn.on{box-shadow:0 0 0 2px #f3d98b,0 0 14px #f3d98b88}
 .cookp{border:1px solid #6a3a14;background:#1d0f08;border-radius:6px;padding:6px 8px;margin-bottom:8px;display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center;font-size:13px}.cbar{grid-column:1;height:8px;background:#000;border-radius:4px;overflow:hidden}.cbar i{display:block;height:100%;background:linear-gradient(90deg,#ff7a1a,#ffd34d)}.cookp .btn{grid-row:1/3;grid-column:2}
@@ -798,10 +799,14 @@ const AFN={mag:['Ateş','Buz','Yıldırım'],sha:['Saldırı','Şifa']},AFC={mag
 const hasAf=it=>!!(it&&it.type==='weapon'&&it.af!=null&&AFN[wcls(it)]&&AFN[wcls(it)][it.af]);
 const wCol=it=>hasAf(it)?AFC[wcls(it)][it.af]:WPN[it.t].c;
 /* 30 ve 75. seviye özel silahlar: ortalama zarar + , beceri hasarı − (kendi tasarımımız) */
-const SPW={30:{lv:30,a:72,t:3,od:[10,25],os:[5,12],nb:'Fırtına Yayı',n:{war:'Fırtına Kılıcı',asn:'Fırtına Hançeri',mag:'Fırtına Asası',sha:'Fırtına Yelpazesi'}},75:{lv:75,a:200,t:6,od:[25,50],os:[10,25],nb:'Kızıl Ay Yayı',n:{war:'Kızıl Ay Kılıcı',asn:'Kızıl Ay Hançeri',mag:'Kızıl Ay Asası',sha:'Kızıl Ay Yelpazesi'}}};
+const SPW={30:{lv:30,a:72,t:3,od:[10,59],os:[5,29],nb:'Fırtına Yayı',n:{war:'Fırtına Kılıcı',asn:'Fırtına Hançeri',mag:'Fırtına Asası',sha:'Fırtına Yelpazesi'}},75:{lv:75,a:200,t:6,od:[25,59],os:[10,29],nb:'Kızıl Ay Yayı',n:{war:'Kızıl Ay Kılıcı',asn:'Kızıl Ay Hançeri',mag:'Kızıl Ay Asası',sha:'Kızıl Ay Yelpazesi'}}};
 const isSp=it=>!!(it&&it.type==='weapon'&&it.sp&&SPW[it.sp]);
 const reqLv=it=>isSp(it)?SPW[it.sp].lv:(it.type==='weapon'?WPN:ARM)[it.t].lv;
-function spItem(sp,c,p,bw,bk){const S0=SPW[sp],r=([a,b])=>a+Math.round(R()*(b-a));const o={type:'weapon',t:S0.t,plus:p|0,c,sp,od:[r(S0.od),-r(S0.os)]};if(bw&&c==='asn'){o.bw=1;if(bk)o.bk=bk}return o}
+const SPMAXP=.02;function spRoll([a,b]){if(R()<SPMAXP)return b;return a+Math.min(b-1-a,Math.floor(Math.pow(R(),2.2)*(b-a)))}
+/* iki tür: ortalama + / beceri −  ya da  beceri + / ortalama − */
+function spOd(S0){return R()<.5?[spRoll(S0.od),-spRoll(S0.os)]:[-spRoll(S0.os),spRoll(S0.os)]}
+const sgn=v=>(v<0?'−':'+')+'%'+Math.abs(v);
+function spItem(sp,c,p,bw,bk){const S0=SPW[sp];const o={type:'weapon',t:S0.t,plus:p|0,c,sp,od:spOd(S0)};if(bw&&c==='asn'){o.bw=1;if(bk)o.bk=bk}return o}
 const WN2=['Meşe Büyük Kılıç','Çelik Nodaçi','Kızıl Teber','Ejder Büyük Kılıcı','Gül Büyük Kılıcı','Yıldız Nodaçisi','Ejder Kral Büyük Kılıcı','Göksel Lotus Büyük Kılıcı','Ejderha Ruhu Büyük Kılıcı'],H2ATK=1.35,H2SPD=1.25;
 const is2h=it=>!!(it&&it.type==='weapon'&&it.h2);
 const KING={red:{n:'Kızıl Lotus',c:'#e0474f'},blue:{n:'Mavi Turna',c:'#4a8ff0'},gold:{n:'Altın Ejder',c:'#e8b83a'}};
@@ -1097,9 +1102,9 @@ const S={};
 const DMGK=.75,NOBOTS=true;
 /* efsun (eşya bonusları) — kendi tasarımımız */
 const EFK={hp:{n:'Maks. HP',b:120,u:''},mp:{n:'Maks. MP',b:60,u:''},atk:{n:'Saldırı gücü',b:6,u:'%'},def:{n:'Savunma',b:18,u:''},crit:{n:'Kritik vuruş şansı',b:4,u:'%'},prc:{n:'Delici vuruş şansı',b:4,u:'%'},aspd:{n:'Saldırı hızı',b:6,u:'%'},spd:{n:'Hareket hızı',b:5,u:'%'},mob:{n:'Canavarlara karşı güç',b:8,u:'%'},pvp:{n:'Oyunculara karşı güç',b:6,u:'%'},dr:{n:'Alınan hasarı azaltma',b:4,u:'%'},skl:{n:'Beceri hasarı',b:8,u:'%'}};
-const EFDEF=['hp','mp','def','dr','mob','pvp','spd','aspd'],EFP={brc:['atk','crit','prc','mob','pvp','aspd','mp'],weapon:['atk','crit','prc','mob','spd','def'],armor:EFDEF,helm:EFDEF,shld:EFDEF};
+const EFDEF=['hp','mp','def','dr','mob','pvp','spd','aspd'],EFP={brc:['atk','crit','prc','mob','pvp','aspd','mp'],weapon:['atk','crit','prc','mob','def'],armor:EFDEF,helm:EFDEF,shld:EFDEF};
 const EFN=['Efsun Tılsımı','Değişim Tılsımı','Efsun Küresi'],EFMAX=4,EFCH=[100,85,70,55],EFORB=50;
-const EFNOW=['skl','od','hp','mp','aspd','pvp'];/* silahlara efsunla beceri hasarı / ortalama zarar gelmez */
+const EFNOW=['skl','od','hp','mp','aspd','pvp','spd'];/* silahlara efsunla beceri hasarı / ortalama zarar gelmez */
 const efPool=it=>EFP[it.type]||Object.keys(EFK);
 const efCap=(k,t)=>Math.round(EFK[k].b*(1+(t|0)*.25));
 function efRoll(it,skip){const ks=efPool(it).filter(k=>!skip.includes(k));if(!ks.length)return null;const k=ks[(R()*ks.length)|0];return [k,Math.max(1,Math.round(efCap(k,it.t)*(.4+R()*.6)))]}
@@ -1787,7 +1792,8 @@ function renderGm(){setTimeout(gmPl,0);$('gmbody').innerHTML=(GMK&&GMS.key?'<but
  <div class="gmg">${gmSel('war.dur','Savaş süresi')}${gmSel('war.capT','Sancak alma süresi')}${gmSel('war.riv','Düşman savaşçı')}${gmSel('war.ally','Müttefik savaşçı')}${gmSel('war.every','Otomatik tekrar')}</div>
  <h3 class="fh">✦ TP Etkinliği</h3><p id="gmx" class="gms"></p><div class="gmg">${gmSel('xp.m','Çarpan')}${gmSel('xp.d','Süre')}</div><div class="gmb"><button class="btn" data-ev="xp" data-on="1">Başlat</button><button class="btn" data-ev="xp">Bitir</button></div>
  <h3 class="fh">🎒 Eşya Yönetimi</h3><p class="dim" style="margin:0;font-size:12px">Herhangi bir eşyayı kendi envanterine ekle. Aşağıdaki eşyalardan birine basarsan silinir (kuşanılı olanlar altın çerçeveli).</p>
- <div class="gmg"><label class="gmr" style="grid-column:1/-1">Eşya<select id="gmit">${GMI.map((d,i)=>`<option value="${i}">${d.n}</option>`).join('')}</select></label>
+ <input type="hidden" id="gmit" value="0"><div class="gmbx">${gmBoxes()}</div><p class="gms" style="margin:4px 0">Seçili eşya: <b id="gmsel" class="gold">—</b></p>
+ <div class="gmg">
  <label class="gmr">Kademe<select id="gmt">${TIERN.map((n,i)=>`<option value="${i}">${i+1} · ${n}</option>`).join('')}</select></label>
  <label class="gmr">Yükseltme<select id="gmp">${[...Array(10).keys()].map(i=>`<option value="${i}">+${i}</option>`).join('')}</select></label>
  <label class="gmr">Adet<input id="gmn" type="number" min="1" max="999" value="1"></label><div class="gmr" style="justify-content:end"><button class="btn" id="gmadd">Envantere ekle</button></div></div>
@@ -1800,19 +1806,27 @@ function renderGm(){setTimeout(gmPl,0);$('gmbody').innerHTML=(GMK&&GMS.key?'<but
  <h3 class="fh">✦ Becerilerim</h3><p class="gms">Kendi 5 becerini tek dokunuşla istediğin dereceye çıkar.</p><div class="gmb"><button class="btn" data-gsk="17">Hepsi M1</button><button class="btn" data-gsk="27">Hepsi G1</button><button class="btn" data-gsk="36">Hepsi G10</button><button class="btn" data-gsk="37">Hepsi P</button></div>
  <h3 class="fh">🌐 Çevrimiçi oyuncular</h3><div id="gmpl" class="gmg"></div>
  <h3 class="fh">✦ Altın Etkinliği</h3><p id="gmg" class="gms"></p><div class="gmg">${gmSel('gold.m','Çarpan')}${gmSel('gold.d','Süre')}</div><div class="gmb"><button class="btn" data-ev="gold" data-on="1">Başlat</button><button class="btn" data-ev="gold">Bitir</button></div>`;gmStatus();gmInv();gmFields()}
-const GMI=(()=>{const L=[];const g=(n,mk,o)=>L.push(Object.assign({n,mk},o||{}));
- for(const c in CLS)g('Silah · '+CLS[c].n,(t,p)=>({type:'weapon',t,plus:p,c}),{tier:1,plus:1});
- for(const sp of [30,75])for(const c in CLS)g(SPW[sp].n[c]+' (Sv.'+sp+')',(t,p)=>spItem(sp,c,p),{plus:1});
- g('Yay · '+CLS.asn.n+' (Ok Yolu)',(t,p)=>({type:'weapon',t,plus:p,c:'asn',bw:1}),{tier:1,plus:1});[1,2].forEach(k=>g(BKM[k].n+' Yay · '+CLS.asn.n+' (Ok Yolu)',(t,p)=>({type:'weapon',t,plus:p,c:'asn',bw:1,bk:k}),{tier:1,plus:1}));for(const sp of [30,75])[0,1,2].forEach(k=>g(bowName({type:'weapon',sp,bk:k,bw:1})+' (Sv.'+sp+')',(t,p)=>spItem(sp,'asn',p,1,k),{plus:1}));for(const c in AFN)AFN[c].forEach((a,b)=>g('Silah · '+CLS[c].n+' · '+a,(t,p)=>({type:'weapon',t,plus:p,c,af:b}),{tier:1,plus:1}));
- g('Jamadar · '+CLS.asn.n,(t,p)=>({type:'weapon',t,plus:p,c:'asn',jm:1}),{tier:1,plus:1});g('Çift el silah · '+CLS.war.n,(t,p)=>({type:'weapon',t,plus:p,c:'war',h2:1}),{tier:1,plus:1});g('Zırh',(t,p)=>({type:'armor',t,plus:p}),{tier:1,plus:1});
- for(const k of GK)g(GEAR[k].n,(t,p)=>({type:k,t,plus:p}),{tier:1,plus:1});
- g('Işınlanma Yüzüğü',()=>({type:'ring',t:0}));g('Kırmızı İksir',(t,p,n)=>({type:'hp',count:n}),{st:1});g('Mavi İksir',(t,p,n)=>({type:'mp',count:n}),{st:1});
- g('Ruh Parçası',(t,p,n)=>({type:'shard',count:n}),{st:1});g('Ejder Cevheri',(t,p,n)=>({type:'ore',count:n}),{st:1});g('Ruh Kristali',(t,p,n)=>({type:'crystal',count:n}),{st:1});g('Arınma Fasulyesi',(t,p,n)=>({type:'bean',count:n}),{st:1});
+const GMI=(()=>{const L=[];let G='gen',CT='';const g=(n,mk,o)=>L.push(Object.assign({n,mk,grp:G,cat:CT},o||{}));
+ for(const c in CLS){G=c;
+  CT='Silahlar';g('Silah',(t,p)=>({type:'weapon',t,plus:p,c}),{tier:1,plus:1});
+  if(AFN[c])AFN[c].forEach((a,b)=>g('Silah · '+a,(t,p)=>({type:'weapon',t,plus:p,c,af:b}),{tier:1,plus:1}));
+  if(c==='war')g('Çift el silah',(t,p)=>({type:'weapon',t,plus:p,c:'war',h2:1}),{tier:1,plus:1});
+  if(c==='asn'){g('Jamadar',(t,p)=>({type:'weapon',t,plus:p,c:'asn',jm:1}),{tier:1,plus:1});g('Yay',(t,p)=>({type:'weapon',t,plus:p,c:'asn',bw:1}),{tier:1,plus:1});[1,2].forEach(k=>g(BKM[k].n+' Yay',(t,p)=>({type:'weapon',t,plus:p,c:'asn',bw:1,bk:k}),{tier:1,plus:1}))}
+  CT='Özel silahlar (Sv.30 / Sv.75)';for(const sp of [30,75])g(SPW[sp].n[c]+' (Sv.'+sp+')',(t,p)=>spItem(sp,c,p),{plus:1});
+  if(c==='asn')for(const sp of [30,75])[0,1,2].forEach(k=>g(bowName({type:'weapon',sp,bk:k,bw:1})+' (Sv.'+sp+')',(t,p)=>spItem(sp,'asn',p,1,k),{plus:1}));
+  CT='Zırh ve takılar';g('Zırh',(t,p)=>({type:'armor',t,plus:p}),{tier:1,plus:1});for(const k of GK)if(!(k==='shld'&&c==='asn'))g(GEAR[k].n,(t,p)=>({type:k,t,plus:p}),{tier:1,plus:1});
+  CLS[c].br.forEach((B,b)=>{CT='Beceri kitapları · '+B.n;B.sk.forEach((k,i)=>g(k.n,(t,p,n)=>({type:'book',c,b,s:i,count:n}),{st:1}))})}
+ G='gen';CT='Sandık ve iksirler';g('Işınlanma Yüzüğü',()=>({type:'ring',t:0}));g('Kırmızı İksir',(t,p,n)=>({type:'hp',count:n}),{st:1});g('Mavi İksir',(t,p,n)=>({type:'mp',count:n}),{st:1});
+ for(const [ty,nm] of [['spdp','Rüzgâr İksiri'],['aspp','Şimşek İksiri'],['schest','Başlangıç Sandığı'],['chest','Zindan Sandığı'],['dchest','Ejderha Sandığı']])g(nm,(t,p,n)=>({type:ty,count:n}),{st:1});
+ CT='Malzemeler';g('Ruh Parçası',(t,p,n)=>({type:'shard',count:n}),{st:1});g('Ejder Cevheri',(t,p,n)=>({type:'ore',count:n}),{st:1});g('Ruh Kristali',(t,p,n)=>({type:'crystal',count:n}),{st:1});g('Arınma Fasulyesi',(t,p,n)=>({type:'bean',count:n}),{st:1});
+ g('Ejderha Pençesi',(t,p,n)=>({type:'dclaw',count:n}),{st:1});g('Ejderha Pulu',(t,p,n)=>({type:'dscale',count:n}),{st:1});
  for(const t of [0,1])g(SEALN[t],(x,p,n)=>({type:'seal',t,count:n}),{st:1});
- for(const t of [0,1,2])g(EFN[t],(x,p,n)=>({type:'ench',t,count:n}),{st:1});
- for(const c in CLS)CLS[c].br.forEach((B,b)=>B.sk.forEach((k,i)=>g('Kitap · '+CLS[c].n+' · '+B.n+' · '+k.n,(t,p,n)=>({type:'book',c,b,s:i,count:n}),{st:1})));
- ROD.forEach((r,i)=>g('Olta · '+r.n,()=>({type:'rod',t:i})));g('Balık Yemi',(t,p,n)=>({type:'bait',count:n}),{st:1});
+ CT='Efsun';for(const t of [0,1,2])g(EFN[t],(x,p,n)=>({type:'ench',t,count:n}),{st:1});
+ CT='Balıkçılık';ROD.forEach((r,i)=>g('Olta · '+r.n,()=>({type:'rod',t:i})));g('Balık Yemi',(t,p,n)=>({type:'bait',count:n}),{st:1});
  FISH.forEach((f,i)=>{g('Balık · '+f.n,(t,p,n)=>({type:'fish',f:i,count:n}),{st:1});g('Pişmiş · '+f.n,(t,p,n)=>({type:'cfish',f:i,count:n}),{st:1})});return L})();
+function gmBoxes(){const gr=[...Object.keys(CLS),'gen'];let h='';for(const G of gr){const items=GMI.map((d,i)=>[d,i]).filter(([d])=>d.grp===G);const cats=[...new Set(items.map(([d])=>d.cat))];
+ h+=`<details class="gmgr"${G===P.cls?' open':''}><summary>${G==='gen'?'🎒 Genel (tüm sınıflar)':'⚔ '+CLS[G].n}</summary>`+cats.map(ct=>`<div class="gmct"><b>${ct}</b><div class="gmch">${items.filter(([d])=>d.cat===ct).map(([d,i])=>`<button type="button" data-gi="${i}">${d.n}</button>`).join('')}</div></div>`).join('')+'</details>'}return h}
+function gmPick(i){const d=GMI[i];if(!d)return;$('gmit').value=i;for(const b of $('gmbody').querySelectorAll('[data-gi]'))b.classList.toggle('on',+b.dataset.gi===i);const sl=$('gmsel');if(sl)sl.textContent=(d.grp==='gen'?'Genel':CLS[d.grp].n)+' · '+d.cat+' · '+d.n;gmFields()}
 function gmFields(){const f=(id,v)=>{const e=$(id);if(e&&document.activeElement!==e)e.value=v};f('gmgold',P.gold|0);f('gmlvl',P.lvl);f('gmpts',P.pts|0);f('gmspt',P.spt|0);
  const d=GMI[+($('gmit')||{}).value||0];if(d){$('gmt').disabled=!d.tier;$('gmp').disabled=!d.plus;$('gmn').disabled=false}}
 function gmInv(){const box=$('gminv');if(!box)return;const eqs=[['w',weapon],['w2',weapon2],['a',armor],['r',rodEq],...GK.map(k=>[k,eqx[k]])].filter(x=>x[1]);
@@ -1820,7 +1834,7 @@ function gmInv(){const box=$('gminv');if(!box)return;const eqs=[['w',weapon],['w
 function gmAdd(d,t,p,n){if(d.st){const it=Object.assign({id:++uid},d.mk(t,p,n));return addItem(it)?1:0}let k=0;for(let i=0;i<n;i++){if(inv.length>=INVMAX){log('Envanter dolu!','#ff8a8a');break}const it=Object.assign({id:++uid},d.mk(Math.min(t,d.n.startsWith('Olta')?2:TMAX),p,1));if(it.type==='rod')it.t=Math.min(it.t,2);inv.push(it);k++}return k}
 function gmAfter(){calc();P.hp=Math.min(P.hp,S.mhp);P.mp=Math.min(P.mp,S.mmp);buildSK();uiDirty=true;gmInv();gmFields();save()}
 $('gmbody').addEventListener('change',e=>{if(e.target.id==='gmit'){gmFields();return}});
-$('gmbody').addEventListener('click',e=>{const rq=e.target.closest('[data-rq]'),ri=e.target.closest('[data-ri]');
+$('gmbody').addEventListener('click',e=>{const gi=e.target.closest('[data-gi]');if(gi){gmPick(+gi.dataset.gi);return}const rq=e.target.closest('[data-rq]'),ri=e.target.closest('[data-ri]');
  if(rq){const k=rq.dataset.rq;const it=k==='w'?weapon:k==='w2'?weapon2:k==='a'?armor:k==='r'?rodEq:eqx[k];if(!it)return;if(k==='w')weapon=null;else if(k==='w2')weapon2=null;else if(k==='a')armor=null;else if(k==='r'){rodEq=null;P.fish=null}else eqx[k]=null;if(sel===k)sel=null;log('GM: '+itemName(it)+' silindi.','#7fd6ff');gmAfter();return}
  if(ri){const i=+ri.dataset.ri,it=inv[i];if(!it)return;inv.splice(i,1);sel=null;log('GM: '+itemName(it)+(it.count>1?' ×'+it.count:'')+' silindi.','#7fd6ff');gmAfter();return}
  const b=e.target.closest('button');if(!b)return;const num2=(id,a,z)=>clamp(Math.round(+$(id).value||0),a,z);
@@ -3253,7 +3267,7 @@ function gmGiveLvl(peer){if(!GM)return;const o=NET.others.get(peer),inp=$('gmpl'
 const MK={tab:'list',sel:null,open:false,name:'',ls:[],ax:0,ay:0,seq:0,by:[],sd:[],sseq:0,pend:new Map(),late:new Map(),npc:[],sig:'',lk:0};
 const MKMAX=10,MKTO=20;
 function itemSan(i){if(!i||typeof i!=='object')return null;const ty=i.type,ti=v=>Math.round(num(v,0,99,0)),cnt=()=>Math.round(num(i.count,1,9999,1)),pl=()=>Math.min(CHANCE.length,ti(i.plus));
- if(ty==='weapon'){const t=ti(i.t);if(t>=WPN.length||typeof i.c!=='string'||!CLS[i.c])return null;const o={type:'weapon',t,plus:pl(),c:i.c};if(SPW[i.sp]&&Array.isArray(i.od)){const S0=SPW[i.sp];o.sp=+i.sp;o.t=S0.t;o.od=[Math.round(num(i.od[0],S0.od[0],S0.od[1],S0.od[0])),-Math.round(num(-i.od[1],S0.os[0],S0.os[1],S0.os[1]))];if(i.bw&&i.c==='asn'){o.bw=1;const k=Math.round(num(i.bk,0,2,0));if(k)o.bk=k}return efSan(o,i)}if(i.h2&&i.c==='war'&&t<WN2.length)o.h2=1;if(i.jm&&i.c==='asn')o.jm=1;else if(i.bw&&i.c==='asn'){o.bw=1;const k=Math.round(num(i.bk,0,2,0));if(k)o.bk=k}if(AFN[i.c]&&i.af!=null){const a=ti(i.af);if(a<AFN[i.c].length)o.af=a}return efSan(o,i)}
+ if(ty==='weapon'){const t=ti(i.t);if(t>=WPN.length||typeof i.c!=='string'||!CLS[i.c])return null;const o={type:'weapon',t,plus:pl(),c:i.c};if(SPW[i.sp]&&Array.isArray(i.od)){const S0=SPW[i.sp];o.sp=+i.sp;o.t=S0.t;{const a=Math.round(+i.od[0]||0),b=Math.round(+i.od[1]||0);o.od=(b>0&&a<0)?[-Math.round(num(-a,S0.os[0],S0.os[1],S0.os[0])),Math.round(num(b,S0.os[0],S0.os[1],S0.os[0]))]:[Math.round(num(a,S0.od[0],S0.od[1],S0.od[0])),-Math.round(num(-b,S0.os[0],S0.os[1],S0.os[1]))]}if(i.bw&&i.c==='asn'){o.bw=1;const k=Math.round(num(i.bk,0,2,0));if(k)o.bk=k}return efSan(o,i)}if(i.h2&&i.c==='war'&&t<WN2.length)o.h2=1;if(i.jm&&i.c==='asn')o.jm=1;else if(i.bw&&i.c==='asn'){o.bw=1;const k=Math.round(num(i.bk,0,2,0));if(k)o.bk=k}if(AFN[i.c]&&i.af!=null){const a=ti(i.af);if(a<AFN[i.c].length)o.af=a}return efSan(o,i)}
  if(ty==='armor'){const t=ti(i.t);return t<ARM.length?efSan({type:'armor',t,plus:pl()},i):null}
  if(typeof ty==='string'&&GEAR.hasOwnProperty(ty)){const t=ti(i.t);return t<GEAR[ty].nm.length?efSan({type:ty,t,plus:pl()},i):null}
  if(ty==='hp'||ty==='mp'||ty==='shard'||ty==='crystal'||ty==='ore'||ty==='bait'||ty==='bean'||ty==='chest'||ty==='spdp'||ty==='aspp'||ty==='schest'||ty==='dclaw'||ty==='dscale'||ty==='dchest')return {type:ty,count:cnt()};
@@ -3468,7 +3482,7 @@ function detail(it,eq){const mkv=eq==='mk';if(mkv)eq=false;const g=isGear(it);co
   if(hasAf(it)){const c=wcls(it),ok=P.cls===c&&P.br===it.af;h+=`<div class="st"><span>Yol uyumu</span><b style="color:${AFC[c][it.af]}">${CLS[c].br[it.af].n}</b></div><p style="font-size:12px;margin:4px 0;color:${ok?'#9fe0a0':'#cbbfa6'}">${CLS[c].br[it.af].n} becerilerinin gücü %${Math.round((AFM-1)*100)} artar${c==='sha'&&it.af===1?' (iyileştirme, kutsama ve kalkan dahil)':''}.${ok?' Senin yolunla uyumlu!':''}</p>`}
   if(isBow(it))h+=`<p style="font-size:12px;color:#f0e0b0;margin:4px 0">Yay: uzaktan ok atar (menzil ${BKM[it.bk|0].r}).${it.bk?' <b>'+BKM[it.bk].d+'</b>.':''} İki elle kullanılır. Yalnızca <b>Ok Yolu</b> suikastçıları kuşanabilir.</p>`;
   if(isSp(it)&&it.sp===30)h+=`<p style="font-size:12px;color:#ffb36a;margin:4px 0">Kum Çölü (Akrep Kanyonu) ve Hayalet Vadisi uzmanlarından %${Math.round(UZDROP*100)} şansla düşer. Uzman öldükten 10 dakika sonra yeniden çıkar.</p>`;
-  if(isSp(it)&&it.od)h+=`<div class="st"><span>Ortalama zarar</span><b style="color:#7fe07a">+%${it.od[0]}</b></div><div class="st"><span>Beceri hasarı</span><b style="color:#ff7a6a">−%${-it.od[1]}</b></div><p style="font-size:12px;color:#ffcf8a;margin:4px 0">Özel silah: normal vuruşların ortalama hasarı artar, becerilerin hasarı azalır. Değerler her silahta farklı çıkar (Sv.${it.sp}: ortalama +%${SPW[it.sp].od[0]}–${SPW[it.sp].od[1]}, beceri −%${SPW[it.sp].os[0]}–${SPW[it.sp].os[1]}).</p>`;
+  if(isSp(it)&&it.od)h+=`<div class="st"><span>Ortalama zarar</span><b style="color:${it.od[0]>=0?'#7fe07a':'#ff7a6a'}">${sgn(it.od[0])}</b></div><div class="st"><span>Beceri hasarı</span><b style="color:${it.od[1]>=0?'#7fe07a':'#ff7a6a'}">${sgn(it.od[1])}</b></div><p style="font-size:12px;color:#ffcf8a;margin:4px 0">Özel silah iki türlü çıkar: ya normal vuruşların ortalama hasarı artar ve becerilerin hasarı azalır, ya da beceri hasarı artar ve ortalama hasar azalır (Sv.${it.sp}: ortalama +%${SPW[it.sp].od[0]}–${SPW[it.sp].od[1]} / beceri −%${SPW[it.sp].os[0]}–${SPW[it.sp].os[1]}, ya da beceri +%${SPW[it.sp].os[0]}–${SPW[it.sp].os[1]} / ortalama −%${SPW[it.sp].os[0]}–${SPW[it.sp].os[1]}). Efsun değiştirme nesnesi türü de yeniden belirler. Yüksek değerler zor gelir; en üst değerlerin (%${SPW[it.sp].od[1]} / %${SPW[it.sp].os[1]}) çıkma şansı yalnızca %2’dir.</p>`;
   if(it.jm)h+=`<p style="font-size:12px;color:#c9b8ff;margin:4px 0">Jamadar: yumrukla kavranan, iki yan çubuklu saplama hançeri. Saldırı gücü %${Math.round((JMATK-1)*100)} fazla, kritik şansı +%${(JMCRIT*100).toFixed(1).replace('.',',')}. İki ele de takılabilir.</p>`;
   if(it.h2)h+=`<div class="st"><span>Saldırı hızı</span><span style="color:#ffb36a">Yavaş (−%${Math.round((1-1/H2SPD)*100)})</span></div><p style="font-size:12px;color:#ffb36a;margin:4px 0">Çift el: iki elle tutulur, kalkanla birlikte kullanılamaz. Saldırı gücü %${Math.round((H2ATK-1)*100)} daha yüksektir.</p>`}
  if(it.type==='armor'){const o=!eq&&armor?aDef(armor):null;
@@ -3537,7 +3551,7 @@ function efUse(it,k){if(!it||!isGear(it))return;const ef=Array.isArray(it.ef)?it
  if(!efTake(k)){log('Elinde '+EFN[k]+' yok.','#ff8a8a');return}
  const ch=k===0?EFCH[ef.length]:k===2?EFORB:100;
  if(R()*100>=ch){log('✦ '+EFN[k]+' parladı ama efsun tutmadı… ('+itemName(it)+')','#cbbfa6');fx.push({k:'ring',x:P.x,y:P.y-20,t:0,d:.5,c:'160,150,140'})}
- else{if(k===1&&spod){const S0=SPW[it.sp],r=([a,b])=>a+Math.round(R()*(b-a));it.od=[r(S0.od),-r(S0.os)];log('✦ '+itemName(it)+' ortalama zarar +%'+it.od[0]+', beceri hasarı −%'+(-it.od[1]),'#7fe07a')}if(k===1&&ef.length){const n=ef.length;it.ef=[];for(let i=0;i<n;i++){const r=efRoll(it,it.ef.map(x=>x[0]));if(r)it.ef.push(r)}log('✦ '+itemName(it)+' efsunları değişti: '+it.ef.map(efLine).join(', '),'#c9b8ff')}
+ else{if(k===1&&spod){const S0=SPW[it.sp];it.od=spOd(S0);log('✦ '+itemName(it)+' ortalama zarar '+sgn(it.od[0])+', beceri hasarı '+sgn(it.od[1]),'#7fe07a')}if(k===1&&ef.length){const n=ef.length;it.ef=[];for(let i=0;i<n;i++){const r=efRoll(it,it.ef.map(x=>x[0]));if(r)it.ef.push(r)}log('✦ '+itemName(it)+' efsunları değişti: '+it.ef.map(efLine).join(', '),'#c9b8ff')}
   else if(k!==1){const r=efRoll(it,ef.map(x=>x[0]));if(r){ef.push(r);log('✦ '+itemName(it)+' yeni efsun: '+efLine(r)+(k===2?' (5. efsun)':''),'#ffd36a')}}
   fx.push({k:'ring',x:P.x,y:P.y-20,t:0,d:.8,c:k===2?'200,150,255':'255,215,120'});sfx('lvl')}
  const hp=P.hp/S.mhp;calc();P.hp=Math.min(S.mhp,Math.round(hp*S.mhp));P.mp=Math.min(P.mp,S.mmp);uiDirty=true;renderInv();save()}
