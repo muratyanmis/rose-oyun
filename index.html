@@ -2613,19 +2613,69 @@ function mkHorse(){const g=new THREE.Group(),coat=std('#7a4a2a'),dark=std('#2a1a
  const hd=new THREE.Group();hd.position.set(0,1.78,1.05);g.add(hd);const head=new THREE.Mesh(new THREE.BoxGeometry(.26,.28,.42),coat);head.rotation.x=.55;head.position.z=.12;hd.add(head);
  const mz=new THREE.Mesh(new THREE.BoxGeometry(.22,.2,.2),cream);mz.position.set(0,-.13,.32);mz.rotation.x=.55;hd.add(mz);
  for(const x of [-.08,.08]){const ear=new THREE.Mesh(new THREE.ConeGeometry(.05,.16,5),coat);ear.position.set(x,.2,-.02);hd.add(ear);const eye=new THREE.Mesh(new THREE.SphereGeometry(.03,6,5),dark);eye.position.set(x*1.6,.04,.12);hd.add(eye)}
- const mane=new THREE.Mesh(new THREE.BoxGeometry(.07,.16,.85),dark);mane.position.set(0,1.58,.72);mane.rotation.x=-.95;g.add(mane);
- const tail=new THREE.Group();tail.position.set(0,1.18,-.78);g.add(tail);const tl=new THREE.Mesh(cyl(.09,.03,.75,6),dark);tl.position.set(0,-.3,-.12);tl.rotation.x=-.35;tail.add(tl);
+ const at=armor?Math.max(0,Math.min(TMAX,armor.t|0)):0,gl=!!(armor&&armor.plus>=9),gc=AGLOW[at];
+ const hair=at>=5?std(['','','','','','#3a2a6a','#5a2a10','#cfeee6'][at],{emissive:gc,emissiveIntensity:gl?.9:.45}):dark;
+ const mane=new THREE.Mesh(new THREE.BoxGeometry(.07,.16,.85),hair);mane.position.set(0,1.58,.72);mane.rotation.x=-.95;g.add(mane);
+ const tail=new THREE.Group();tail.position.set(0,1.18,-.78);g.add(tail);const tl=new THREE.Mesh(cyl(.09,.03,.75,6),hair);tl.position.set(0,-.3,-.12);tl.rotation.x=-.35;tail.add(tl);
  const legs=[];for(const [x,z] of [[-.18,.52],[.18,.52],[-.18,-.5],[.18,-.5]]){const pv=new THREE.Group();pv.position.set(x,.9,z);g.add(pv);const l=new THREE.Mesh(cyl(.08,.06,.78,7),coat);l.position.y=-.4;l.castShadow=true;pv.add(l);const h=new THREE.Mesh(new THREE.BoxGeometry(.13,.1,.15),hoof);h.position.y=-.82;pv.add(h);legs.push(pv)}
  const blanket=new THREE.Mesh(new THREE.BoxGeometry(.74,.05,.66),std(KING[P.king]?KING[P.king].c:'#a22'));blanket.position.set(0,1.37,-.02);g.add(blanket);
  const saddle=new THREE.Mesh(new THREE.BoxGeometry(.5,.12,.46),std('#4a2a18'));saddle.position.set(0,1.44,-.02);g.add(saddle);const horn=new THREE.Mesh(cyl(.04,.05,.14,6),gold);horn.position.set(0,1.55,.18);g.add(horn);
  for(const x of [-.34,.34]){const st=new THREE.Mesh(new THREE.TorusGeometry(.06,.015,5,8),gold);st.position.set(x,.95,0);g.add(st)}
- g.scale.setScalar(HORSE_SC);return {g,legs,hd,tail,body,blanket,king:P.king}}
-function horseSync(M,dt){if(!P.mount){if(HORSE)HORSE.g.visible=false;return}
- if(!HORSE||HORSE.king!==P.king){if(HORSE)scene.remove(HORSE.g);HORSE=mkHorse();scene.add(HORSE.g)}
+ const B=at>0?horseBard(g,hd,legs,at,gl,gc):{};
+ g.scale.setScalar(HORSE_SC);const tg=new THREE.Group();scene.add(tg);
+ return Object.assign({g,legs,hd,tail,body,blanket,king:P.king,key:P.king+at+(gl?'g':''),gl,gc,tg,tr:[],tt:0,T:0},B)}
+/* binek zırhı: binicinin zırh kademesiyle aynı tarzda (kendi tasarımımız) */
+function horseBard(g,hd,legs,at,gl,gc){const acc=['#f0c060','#9ae070','#7ad0ff','#ffb040','#ff4040','#c8a8ff','#ff5030','#6affe0'][at];
+ const mc=['#7a5232','#7a5232','#9aa6b4','#d08a30','#9a1e2c','#6a5ac8','#d4a030','#e8f4ee'][at];
+ const plate=envIt(std(mc,{metalness:at>=2?.75:.1,roughness:at>=2?.3:.8,emissive:gl?gc:'#000000',emissiveIntensity:gl?.3:0}));
+ const gold=envIt(std('#e3b448',{metalness:.92,roughness:.26,emissive:gl?gc:'#000000',emissiveIntensity:gl?.15:0}),1.2);
+ const gem=c=>envIt(std(c,{emissive:c,emissiveIntensity:1.3,metalness:.3,roughness:.15}));
+ const cloth=std(KING[P.king]?KING[P.king].c:'#a22',{roughness:.9,side:THREE.DoubleSide});
+ const cry=at===7?std('#6affe0',{emissive:'#6affe0',emissiveIntensity:.8,metalness:.1,roughness:.05,transparent:true,opacity:.8}):null;
+ const add=(par,gg,mt,x,y,z,rx=0,ry=0,rz=0)=>{const o=new THREE.Mesh(gg,mt);o.position.set(x,y,z);o.rotation.set(rx,ry,rz);o.castShadow=true;par.add(o);return o};
+ const BX=(a,b,c)=>new THREE.BoxGeometry(a,b,c);
+ /* yan örtüler */
+ for(const sd of [-1,1]){add(g,BX(.03,.44,1.12),at>=3?plate:cloth,sd*.355,.98,-.05);add(g,BX(.045,.05,1.14),at>=3?gold:plate,sd*.365,.75,-.05);
+  if(at>=3)for(const z of [-.4,0,.4])add(g,new THREE.SphereGeometry(.03,8,6),gold,sd*.375,.98,z-.05);
+  if(at>=4)add(g,new THREE.OctahedronGeometry(.07),gem(acc),sd*.39,.98,-.05)}
+ /* göğüs zırhı ve başlık */
+ if(at>=2){const ch=add(g,new THREE.SphereGeometry(.3,14,8,0,Math.PI*2,0,Math.PI/2),plate,0,1.0,.68,Math.PI/2);ch.scale.set(1,.42,.9);
+  if(at>=3)add(g,new THREE.SphereGeometry(.05,10,8),at>=4?gem(acc):gold,0,1.0,.68+.3*.42+.01)}
+ const hp=new THREE.Group();hp.position.z=.12;hp.rotation.x=.55;hd.add(hp);
+ if(at>=1)add(hp,BX(.29,.035,.46),at>=2?plate:cloth,0,.15,0);
+ if(at>=2){for(const sd of [-1,1])add(hp,BX(.03,.2,.4),plate,sd*.145,.05,0);}
+ if(at>=3)add(hp,BX(.05,.045,.46),gold,0,.175,0);
+ if(at>=4)add(hp,new THREE.OctahedronGeometry(.05),gem(acc),0,.19,.08);
+ /* boyun plakaları */
+ if(at>=2){const nk=new THREE.Group();nk.position.set(0,1.45,.78);nk.rotation.x=.62;g.add(nk);for(const sd of [-1,1])add(nk,BX(.025,.4,.2),plate,sd*.19,.02,0);if(at>=3)for(const sd of [-1,1])add(nk,BX(.03,.03,.22),gold,sd*.2,.22,0)}
+ /* kademe süsleri */
+ if(at===5)for(const [z,h] of [[-.06,.16],[.04,.24],[.14,.16]])add(hp,new THREE.ConeGeometry(.025,h,6),gem('#c8a8ff'),0,.2+h/2,z,-.3);
+ if(at===6)for(const sd of [-1,1])add(hp,new THREE.ConeGeometry(.04,.34,8),gold,sd*.1,.28,-.14,-1.1,0,sd*.35);
+ if(at===7){add(hp,new THREE.OctahedronGeometry(1),cry,0,.3,.02).scale.set(.04,.18,.04);for(const sd of [-1,1])add(g,new THREE.OctahedronGeometry(1),cry,sd*.4,1.25,-.05,0,0,sd*.3).scale.set(.04,.16,.04)}
+ if(at>=5){const fin=new THREE.MeshStandardMaterial({color:gc,emissive:gc,emissiveIntensity:.8,transparent:true,opacity:.75,side:THREE.DoubleSide,depthWrite:false});
+  for(const sd of [-1,1]){const w=new THREE.Group();w.position.set(sd*.38,1.12,.05);g.add(w);for(let i=0;i<3;i++){const f=add(w,new THREE.PlaneGeometry(.12,.42-i*.08),fin,0,.12,-i*.1,0,sd*Math.PI/2,sd*(.6+i*.25));f.castShadow=false}}}
+ const o={};if(!gl)return o;
+ /* +9 parlama: gövde ışığı, rün çemberi, toynak ışıkları, yükselen kıvılcımlar */
+ o.sp=glowSprite(gc,2.6);o.sp.position.set(0,1.05,0);g.add(o.sp);
+ o.ring=new THREE.Mesh(geo('hrune',()=>{const r=new THREE.PlaneGeometry(2.2,2.2);r.rotateX(-Math.PI/2);return r}),new THREE.MeshBasicMaterial({map:runeTex,color:gc,transparent:true,opacity:.8,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));o.ring.position.y=.03;g.add(o.ring);
+ o.hf=legs.map(pv=>{const s2=glowSprite(gc,.42);s2.position.y=-.82;pv.add(s2);return s2});
+ o.mo=[];for(let i=0;i<8;i++){const m=sparkSprite(i%3?gc:'#ffffff',.12);m.userData={a:i*2.4,r:.35+(i*.37%1)*.3,ph:i/8,sp:.5+(i*.53%1)*.5};g.add(m);o.mo.push(m)}
+ return o}
+function horseSync(M,dt){if(HORSE)horseFx(HORSE,M,dt);if(!P.mount){if(HORSE)HORSE.g.visible=false;return}
+ const hk=P.king+(armor?Math.max(0,Math.min(TMAX,armor.t|0)):0)+(armor&&armor.plus>=9?'g':'');
+ if(!HORSE||HORSE.key!==hk){if(HORSE){scene.remove(HORSE.g);scene.remove(HORSE.tg)}HORSE=mkHorse();scene.add(HORSE.g)}
  const H=HORSE;H.g.visible=true;H.g.position.copy(M.root.position);H.g.rotation.set(0,M.hd,0);const ph=M.ph*.7,a=.75*M.mv;
  H.legs[0].rotation.x=Math.sin(ph)*a;H.legs[3].rotation.x=Math.sin(ph)*a;H.legs[1].rotation.x=Math.sin(ph+Math.PI)*a;H.legs[2].rotation.x=Math.sin(ph+Math.PI)*a;
  const bob=Math.abs(Math.sin(ph))*.08*M.mv;H.g.position.y+=bob;H.hd.rotation.x=Math.sin(ph*2)*.08*M.mv+Math.sin(T*1.5)*.03;H.tail.rotation.x=.2+Math.sin(T*2+ph)*.15;H.tail.rotation.z=Math.sin(T*1.3)*.15;
  M.root.position.y+=RIDE_Y+bob}
+const _hv=new V3();
+function horseFx(H,M,dt){H.T+=dt;const T2=H.T,on=P.mount&&H.g.visible;
+ if(H.sp){H.sp.material.opacity=.35+.15*Math.sin(T2*4);H.ring.rotation.y=T2*.5;H.ring.material.opacity=.6+.25*Math.sin(T2*2.5);H.hf.forEach((s,i)=>s.material.opacity=.6+.4*Math.sin(T2*6+i));
+  for(const o of H.mo){const u=o.userData,f=(T2*u.sp*.45+u.ph)%1,a=u.a+T2*.8;o.position.set(Math.cos(a)*u.r,.1+f*1.6,Math.sin(a)*u.r*1.6);o.material.opacity=Math.sin(f*Math.PI);const k=.08+.06*Math.sin(f*Math.PI);o.scale.set(k,k,1)}
+  /* koşarken toynak izi */
+  if(on&&M&&M.mv>.3){H.tt-=dt;if(H.tt<=0){H.tt=.045;const lg=H.legs[(Math.random()*4)|0];lg.children[1].getWorldPosition(_hv);let sp=H.tr.find(x=>x.l<=0);if(!sp&&H.tr.length<28){sp={s:sparkSprite(Math.random()<.35?'#ffffff':H.gc,.3),l:0};H.tg.add(sp.s);H.tr.push(sp)}
+   if(sp){sp.l=.6;sp.s.position.copy(_hv);sp.s.position.y+=.05;sp.s.visible=true}}}}
+ for(const t of H.tr){if(t.l<=0){t.s.visible=false;continue}t.l-=dt;const q=Math.max(0,t.l/.6);t.s.material.opacity=q;const k=.12+.3*q;t.s.scale.set(k,k,1);t.s.position.y+=dt*.5}}
 function sync(e,kind,dt){let M=live.get(e);
  if(M&&M.want&&KK.src[M.want]&&KK.clips){scene.remove(M.root);live.delete(e);M=null}
  if(e===P){const key=P.cls+P.king+(armor?armor.t+(armor.plus>=9?'g':''):'-')+(weapon?weapon.t+'_'+(weapon.plus>=7)+wcls(weapon)+(weapon.h2?'2':'')+(weapon.jm?'j':''):'-')+(weapon2?'L'+weapon2.t+(weapon2.plus>=7)+(weapon2.jm?'j':''):'')+(rodEq?'R'+rodEq.t:'')+(M&&M.want?'w':'');if(M&&M.key!==key){scene.remove(M.root);live.delete(e);M=null}if(!M){M=buildFor(P);M.key=key;scene.add(M.root);live.set(e,M)}}
