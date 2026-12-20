@@ -110,6 +110,13 @@ body.touch #chatw{bottom:auto;top:40%;left:50%;transform:translateX(-50%);width:
 #log{position:fixed;left:10px;bottom:84px;width:min(340px,60vw);pointer-events:none;font-size:13px;text-shadow:0 1px 2px #000,0 0 4px #000}
 #log div{animation:fade 8s forwards}
 @keyframes fade{0%,80%{opacity:1}100%{opacity:0}}
+#plog{position:fixed;left:50%;bottom:58px;transform:translateX(-50%);width:min(380px,64vw);text-align:center;pointer-events:none;font-size:13px;z-index:4;text-shadow:0 1px 2px #000,0 0 4px #000;display:flex;flex-direction:column;align-items:center}
+#plog div{animation:fade 5s forwards;background:rgba(18,10,8,.55);border-radius:10px;padding:1px 10px;margin-top:2px}
+body.touch #plog{bottom:26px;width:40vw;font-size:12px}
+.setr{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid rgba(217,180,90,.18);font-size:15px}
+.setr input[type=range]{flex:1;accent-color:#d9b45a}.setr input[type=checkbox]{width:22px;height:22px;accent-color:#d9b45a}.setr b{min-width:38px;text-align:right;color:var(--gold2)}
+#banned{position:fixed;inset:0;z-index:99;background:radial-gradient(circle,#2a0808,#0c0505);display:grid;place-items:center;text-align:center;color:#f3e9d2;padding:20px}
+#banned h2{font:800 28px 'Cinzel',serif;color:#ff6a5a;margin:0 0 8px}
 #sk{position:fixed;right:14px;bottom:16px;width:284px;height:284px;transform-origin:100% 100%;pointer-events:none;background:none;border:0;box-shadow:none;padding:0}
 .s{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;padding:0;overflow:hidden;pointer-events:auto;background:radial-gradient(circle at 50% 40%,#3a1c14,#0c0606 72%);
  border:3px solid #8f6d30;box-shadow:inset 0 0 0 2px #1d0f08,inset 0 0 14px #000,0 0 0 2px #0009,0 5px 12px #000b;transition:transform .08s}
@@ -391,7 +398,7 @@ body.touch .help .kb{display:none}
  body.touch #me{width:190px;padding:5px 8px}body.touch #me .nm{font-size:12px}body.touch .bar{height:13px}body.touch .bar span{font-size:10px;line-height:11px}
  body.touch #log{top:122px;bottom:auto;width:38vw;font-size:11px}
  body.touch #sk{transform:scale(.74)}
- #menu{top:6px;gap:8px}#menu .mbtn{width:46px;height:46px}#menu svg{width:22px;height:22px}#menu em{font-size:9px}
+ #menu{top:6px;gap:5px}#menu .mbtn{width:43px;height:43px}#menu svg{width:22px;height:22px}#menu em{font-size:9px}
  body.touch #joy{width:118px;height:118px;bottom:16px}
  body.touch #tg{top:70px;width:210px}
 }
@@ -516,6 +523,7 @@ body.touch .help .kb{display:none}
     <button class="mbtn" id="bWar" title="Krallık Savaşı (V)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h2v20H5zM8 3h11l-3 4 3 4H8z"/></svg><em>Savaş</em><kbd>V</kbd></button>
     <button class="mbtn pk" id="bPk" aria-pressed="false" title="PK modu (K)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3l7.5 7.5-1.6 1.6L3 5V3h1zm16 0h1v2l-9.6 9.6 1.4 1.4-1.4 1.4-1.8-1.8L6.8 19l.7.7-1.4 1.4-3.2-3.2 1.4-1.4.7.7 3.4-3.8-1.8-1.8 1.4-1.4 1.4 1.4L20 3zM13.5 14.5l2-2 3.6 3.6 1.4-1.4 1.4 1.4-1.6 1.6 1.4 1.4-1.4 1.4-1.4-1.4-1.6 1.6-1.4-1.4 1.4-1.4-3.4-3.4z"/></svg><em>PK: Kapalı</em><kbd>K</kbd></button>
     <button class="mbtn" id="bChat" title="Sohbet (Enter)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg><em>Sohbet</em><kbd>↵</kbd></button>
+    <button class="mbtn" id="bSet" title="Ayarlar (O)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 2h3.4l.5 2.6 1.6.7 2.2-1.5 2.4 2.4-1.5 2.2.7 1.6 2.4.5v3.4l-2.6.5-.7 1.6 1.5 2.2-2.4 2.4-2.2-1.5-1.6.7-.5 2.6h-3.4l-.5-2.6-1.6-.7-2.2 1.5-2.4-2.4 1.5-2.2-.7-1.6L2 13.7v-3.4l2.6-.5.7-1.6-1.5-2.2 2.4-2.4 2.2 1.5 1.6-.7zM12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z"/></svg><em>Ayarlar</em><kbd>O</kbd></button>
     <button class="mbtn" id="bHorse" aria-pressed="false" title="Ata bin / in (H)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4l-3 1-2-2-1 3c-3 0-6 1-8 4l-2 1-1 3 2 1 1-1 1 2v6h2l1-5h6l1 5h2v-6l1-4 1-1 1 1 1-2-1-4-1-2z"/></svg><em>At</em><kbd>H</kbd></button>
   </div>
   <div id="pframe" class="panel" hidden></div>
@@ -524,6 +532,7 @@ body.touch .help .kb{display:none}
   <div id="trinv" class="panel" hidden><span id="trinvt"></span><div class="gmb"><button class="btn" id="trinvy">Kabul et</button><button class="btn" id="trinvn">Reddet</button></div></div>
   <div id="pinv" class="panel" hidden><span id="pinvt"></span><div class="gmb"><button class="btn" id="pinvy">Kabul et</button><button class="btn" id="pinvn">Reddet</button></div></div>
   <div id="log" aria-live="polite"></div>
+  <div id="plog" aria-live="polite"></div>
   <div id="chatw" class="panel" hidden><input id="chatin" maxlength="101" autocomplete="off" placeholder="Mesaj yaz… (başına ! koyarsan tüm haritalara bağırırsın)" aria-label="Sohbet mesajı"><button id="chatgo">Gönder</button></div>
   <button id="fishb" class="panel" hidden aria-label="Balık tut (F)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21L19 3M19 3c2 5 1 9-3 11M16 14a2 2 0 1 0 0 .1"/></svg><em>Balık Tut</em><kbd>F</kbd></button>
   <div id="sk" class="panel"></div>
@@ -579,6 +588,14 @@ body.touch .help .kb{display:none}
   <div id="telebody"></div>
 </div>
 <div id="mload" hidden><span>Yolculuk ediliyor…</span><b></b></div>
+<div id="setw" class="win panel" hidden>
+  <h2><span>Ayarlar</span> <button class="x" data-close aria-label="Kapat">×</button></h2>
+  <label class="setr"><input type="checkbox" id="sMus"> Müzik</label>
+  <label class="setr">Müzik sesi <input type="range" id="sVol" min="0" max="100" step="5"><b id="sVolv"></b></label>
+  <label class="setr"><input type="checkbox" id="sChat"> Sohbeti gizle</label>
+  <p class="dim" style="font-size:12px;margin:10px 0 0">Sohbet gizliyken oyuncu mesajları ve konuşma balonları görünmez; sen yine mesaj gönderebilirsin. Ayarlar bu cihazda saklanır.</p>
+</div>
+<div id="banned" hidden><div><h2>⛔ Hesabın yasaklandı</h2><p id="bant"></p><p class="dim">Bu karar oyun yöneticisi (GM) tarafından verildi.</p></div></div>
 <div id="gm" class="win panel" hidden>
   <h2><span>GM Paneli</span> <button class="x" data-close aria-label="Kapat">×</button></h2>
   <div id="gmbody"></div>
@@ -1109,6 +1126,36 @@ const segD=(px,py,ax,ay,bx,by)=>{const vx=bx-ax,vy=by-ay,l=vx*vx+vy*vy||1;const 
 const hostileTo=m=>!m.friendly||P.pk||m.aggro;
 const enemies=()=>mobs.filter(hostileTo).concat(stones,typeof NET!=='undefined'?pvpTargets():[]);
 const float=(x,y,txt,c,big,h)=>floats.push({x,y,txt,c,big,h,t:0});
+const SET=Object.assign({mus:1,vol:55,chatOff:0},(()=>{try{return JSON.parse(localStorage.getItem('rose-ayar')||'{}')}catch(_){return {}}})());
+function setSave(){try{localStorage.setItem('rose-ayar',JSON.stringify(SET))}catch(_){}}
+function chatLog(t,c){if(!SET.chatOff)log(t,c)}
+function plog(t,c){const d=document.createElement('div');d.textContent=t;if(c)d.style.color=c;const L=$('plog');L.appendChild(d);while(L.children.length>4)L.firstChild.remove();setTimeout(()=>d.remove(),5200)}
+/* müzik: tarayıcıda üretilen pentatonik ezgi (koto benzeri tel + pad + davul) */
+const MUS={ctx:null,g:null,fx:null,nt:0,step:0,deg:0,ch:0,timer:null};const PENTA=[0,3,5,7,10],PROG=[0,5,3,7];
+const hz=m=>440*2**((m-69)/12);
+function musRoot(){return ({home:50,v_red:52,v_blue:47,v_gold:50,desert:45,ice:52,fire:45,ghost:43,dungeon:40,market:55})[MAPID]||(MAP&&MAP.stoneOnly?48:50)}
+function musInit(){if(MUS.ctx)return true;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;try{const c=new AC();MUS.ctx=c;MUS.g=c.createGain();MUS.g.gain.value=0;MUS.g.connect(c.destination);
+ const dl=c.createDelay(1);dl.delayTime.value=.36;const fb=c.createGain();fb.gain.value=.3;const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1800;dl.connect(lp);lp.connect(fb);fb.connect(dl);lp.connect(MUS.g);MUS.fx=c.createGain();MUS.fx.gain.value=.45;MUS.fx.connect(dl);
+ MUS.nt=c.currentTime+.2;MUS.timer=setInterval(musTick,100);return true}catch(_){return false}}
+function musOut(g){g.connect(MUS.g);g.connect(MUS.fx)}
+function pluck(t,m,v,d){const c=MUS.ctx,o=c.createOscillator(),o2=c.createOscillator(),f=c.createBiquadFilter(),g=c.createGain(),g2=c.createGain();o.type='triangle';o2.type='sawtooth';o.frequency.value=hz(m);o2.frequency.value=hz(m)*1.004;g2.gain.value=.18;
+ f.type='lowpass';f.frequency.setValueAtTime(3400,t);f.frequency.exponentialRampToValueAtTime(420,t+d*.7);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.006);g.gain.exponentialRampToValueAtTime(.0004,t+d);
+ o.connect(f);o2.connect(g2);g2.connect(f);f.connect(g);musOut(g);o.start(t);o2.start(t);o.stop(t+d+.05);o2.stop(t+d+.05)}
+function pad(t,m,d){const c=MUS.ctx,g=c.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05,t+1.6);g.gain.setValueAtTime(.05,t+d-1.4);g.gain.linearRampToValueAtTime(0,t+d);g.connect(MUS.g);
+ for(const k of [0,7,12]){const o=c.createOscillator();o.type='sine';o.frequency.value=hz(m+k);o.detune.value=(k-6)*1.5;o.connect(g);o.start(t);o.stop(t+d+.1)}}
+function drum(t,v){const c=MUS.ctx,o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(120,t);o.frequency.exponentialRampToValueAtTime(45,t+.35);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+.5);o.connect(g);g.connect(MUS.g);o.start(t);o.stop(t+.55)}
+function musTick(){const c=MUS.ctx;if(!c||c.state!=='running')return;const E=60/74/2;if(MUS.nt<c.currentTime)MUS.nt=c.currentTime+.05;
+ while(MUS.nt<c.currentTime+.4){const t=MUS.nt,st=MUS.step,r=musRoot();
+  if(st%32===0){MUS.ch=PROG[(st/32|0)%4];pad(t,r-12+MUS.ch,32*E)}
+  if(st%8===0)drum(t,st%32===0?.32:.18);else if(st%8===6&&Math.random()<.3)drum(t,.1);
+  const end=st%16===14;if(Math.random()<(end?.9:st%2?.35:.6)){MUS.deg=clamp(MUS.deg+[-2,-1,-1,1,1,2,0][(Math.random()*7)|0],0,9);const m=r+12+Math.floor(MUS.deg/5)*12+PENTA[MUS.deg%5];pluck(t,m,end?.16:.11,end?2.4:1.1);if(Math.random()<.12)pluck(t+E/2,m+(Math.random()<.5?12:7),.05,.8)}
+  if(st%16===15)MUS.deg=Math.max(0,MUS.deg-1);MUS.step++;MUS.nt+=E}}
+function musApply(){if(!MUS.ctx)return;const v=SET.mus?(SET.vol/100)*.55:0;MUS.g.gain.setTargetAtTime(v,MUS.ctx.currentTime,.25);
+ if(SET.mus&&!document.hidden){if(MUS.ctx.state!=='running')MUS.ctx.resume().catch(()=>{})}else setTimeout(()=>{if(MUS.ctx&&(!SET.mus||document.hidden))MUS.ctx.suspend().catch(()=>{})},900)}
+function musKick(){if(!SET.mus)return;if(musInit())musApply()}
+for(const ev of ['pointerdown','keydown','touchend'])document.addEventListener(ev,musKick,{capture:true,passive:true});
+document.addEventListener('visibilitychange',()=>{if(MUS.ctx)musApply()});
+function renderSet(){$('sMus').checked=!!SET.mus;$('sVol').value=SET.vol;$('sVolv').textContent=SET.vol+'%';$('sVol').disabled=!SET.mus;$('sChat').checked=!!SET.chatOff}
 function log(t,c){const d=document.createElement('div');d.textContent=t;if(c)d.style.color=c;const L=$('log');L.appendChild(d);while(L.children.length>8)L.firstChild.remove()}
 
 /* ---------- canavarlar & taşlar ---------- */
@@ -1184,8 +1231,8 @@ function netPeerEvents(o,q){const hh=Array.isArray(q.hh)?q.hh.slice(-12):[],kb=q
  if(kb){const n=num(kb.n,0,1e9,0);if(n>o.ks){o.ks=n;if(kb.p===NET.me&&NET.me){const pts=10+Math.max(0,o.lvl-P.lvl)*2;P.pvp+=pts;P.kills++;const we=warEnemy(o);if(we){gwScore(we);log('⚔ Lonca savaşı: +1 puan!','#ff9a6a')}if(o.rv.king!==P.king)warScore(P.king,10,true);else if(!o.pk&&!we){P.pvp=Math.max(0,P.pvp-20-pts);log('Kendi krallığından bir oyuncuyu alt ettin! PK cezası: -20 PvP puanı.','#ff8a8a')}
     log('⚔ ['+KING[o.rv.king].n+'] '+o.rv.name+' alt edildi! +'+pts+' PvP puanı',KING[o.rv.king].c);float(P.x,P.y,'+'+pts+' PvP','#ff8fbd',true,3.5);if(P.target===o)P.target=null;uiDirty=true}
    else if(o.map===MAPID){const k=NET.others.get(kb.p);if(k)log('⚔ '+k.rv.name+', '+o.rv.name+' adlı oyuncuyu alt etti.','#cbbfa6')}}}
- for(const c of ch){const n=num(c&&c.n,0,1e9,0);if(n<=o.cs)continue;const t=clean(c.t||'').slice(0,100);if(!t)continue;if(c.s===3){if(GD.my&&c.g===GD.my&&sameGuild(o))log('[Lonca] '+o.rv.name+': '+t,'#9ad0ff');continue}if(c.s===2){if(PT.id&&c.g===PT.id&&partyHas(o))log('[Grup] '+o.rv.name+': '+t,'#8fe08a');continue}const sh=!!c.s;if(!sh&&c.m!==MAPID)continue;
-  log('['+(sh?'Bağır':'Yakın')+'] '+o.rv.name+': '+t,sh?'#ffb36a':'#e8f0ff');o.say={t,until:T+6}}o.cs=Math.max(o.cs,mx(ch))}
+ for(const c of ch){const n=num(c&&c.n,0,1e9,0);if(n<=o.cs)continue;const t=clean(c.t||'').slice(0,100);if(!t)continue;if(c.s===3){if(GD.my&&c.g===GD.my&&sameGuild(o))chatLog('[Lonca] '+o.rv.name+': '+t,'#9ad0ff');continue}if(c.s===2){if(PT.id&&c.g===PT.id&&partyHas(o))chatLog('[Grup] '+o.rv.name+': '+t,'#8fe08a');continue}const sh=!!c.s;if(!sh&&c.m!==MAPID)continue;
+  chatLog('['+(sh?'Bağır':'Yakın')+'] '+o.rv.name+': '+t,sh?'#ffb36a':'#e8f0ff');o.say={t,until:T+6}}o.cs=Math.max(o.cs,mx(ch))}
 function netPartyEvents(o,iv,kk,gx,mx){
  for(const v of iv){const n=num(v&&v.n,0,1e9,0);if(n<=o.is||v.to!==NET.me||!NET.me||typeof v.id!=='string')continue;
   if(PT.id)log(o.rv.name+' seni grubuna davet etti, ama zaten bir gruptasın.','#cbbfa6');else if(o.rv.king!==P.king)continue;else{PT.pend={from:o.peer,id:v.id.slice(0,40),name:o.rv.name,until:T+30};$('pinvt').textContent=o.rv.name+' (Sv.'+o.lvl+') seni grubuna davet ediyor.';$('pinv').hidden=false}}o.is=Math.max(o.is,mx(iv));
@@ -1342,7 +1389,7 @@ function sendChat(){const i=$('chatin');let t=clean(i.value).slice(0,101);i.valu
  if(NET.chatT>T){log('Çok hızlı yazıyorsun, biraz bekle.','#cbbfa6');return}NET.chatT=T+1;
  const sh=t[0]==='!',gp=t[0]==='#',gl=t[0]==='%';if(sh||gp||gl)t=clean(t.slice(1));t=t.slice(0,100);if(!t)return;if(gp&&!PT.id){log('Bir grupta değilsin.','#cbbfa6');return}if(gl&&!GD.my){log('Bir loncada değilsin.','#cbbfa6');return}
  NET.cseq++;NET.chat.push(gl?{n:NET.cseq,t,s:3,g:GD.my,m:MAPID}:gp?{n:NET.cseq,t,s:2,g:PT.id,m:MAPID}:{n:NET.cseq,t,s:sh?1:0,m:MAPID});if(NET.chat.length>4)NET.chat.shift();NET.sendT=0;
- log('['+(gl?'Lonca':gp?'Grup':sh?'Bağır':'Yakın')+'] '+P.name+': '+t,gl?'#9ad0ff':gp?'#8fe08a':sh?'#ffb36a':'#ffffff');if(!gp&&!gl)P.say={t,until:T+6};
+ chatLog('['+(gl?'Lonca':gp?'Grup':sh?'Bağır':'Yakın')+'] '+P.name+': '+t,gl?'#9ad0ff':gp?'#8fe08a':sh?'#ffb36a':'#ffffff');if(!gp&&!gl)P.say={t,until:T+6};
  if(!NET.room||!NET.on)log('(Çevrimiçi bağlantı yok: mesajını kimse görmüyor.)','#8a8070')}
 const num=(v,a,b,d)=>typeof v==='number'&&isFinite(v)?clamp(v,a,b):d;
 function netInit(){try{const C=window.claude;if(!C||typeof C.use!=='function')return;C.use('room').then(r=>{if(!r)return;NET.room=r;
@@ -1367,7 +1414,7 @@ function bossTick(){if(!MAP.boss)return;if(BN.map!==MAPID)bnReset();const b=mobs
  if(b){const t=bossDmgTotal();const hp=b.maxhp-t;if(hp<b.hp)b.hp=hp;if(b.hp<=0&&!b.gone)kill(b)}
  else{const n=Date.now();if(n>=BN.wait&&(!BN.killAt||n>=BN.killAt+BOSS_RESP)&&netBossAllowed())spawnBoss()}}
 function netBossAllowed(){for(const o of NET.others.values())if(o.map===MAPID&&o.b&&o.b.e>=BN.e&&!o.b.a&&o.b.k&&Date.now()<o.b.k+BOSS_RESP)return false;return true}
-function netTick(dt){bossTick();if(P.target&&P.target.kind==='peer'&&!pvpOk(P.target))P.target=null;
+function netTick(dt){if(BANNED)return;bossTick();if(P.target&&P.target.kind==='peer'&&!pvpOk(P.target))P.target=null;
  for(const o of NET.others.values()){const k=Math.min(1,dt*8);const dx=o.tx-o.x,dy=o.ty-o.y;if(Math.hypot(dx,dy)>400){o.x=o.tx;o.y=o.ty}else{o.x+=dx*k;o.y+=dy*k}
   if(o.a){o.atkT-=dt;if(o.atkT<=0)o.atkT=.3}else o.atkT=0}
  NET.uiT-=dt;if(NET.uiT<=0){NET.uiT=.4;netUi()}
@@ -1576,6 +1623,7 @@ function renderGm(){setTimeout(gmPl,0);$('gmbody').innerHTML=(GMK&&GMS.key?'<but
  <div class="gmc"><label class="gmr">Statü puanı<input id="gmpts" type="number" min="0" max="999"></label><button class="btn" id="gmptsb">Ayarla</button></div>
  <div class="gmc"><label class="gmr">Beceri puanı<input id="gmspt" type="number" min="0" max="999"></label><button class="btn" id="gmsptb">Ayarla</button></div></div>
  <div class="gmb"><button class="btn" id="gmheal">Can ve manayı doldur</button><button class="btn" id="gmring">Yüzük beklemesini sıfırla</button></div>
+ <h3 class="fh">✦ Becerilerim</h3><p class="gms">Kendi 5 becerini tek dokunuşla istediğin dereceye çıkar.</p><div class="gmb"><button class="btn" data-gsk="17">Hepsi M1</button><button class="btn" data-gsk="27">Hepsi G1</button><button class="btn" data-gsk="36">Hepsi G10</button><button class="btn" data-gsk="37">Hepsi P</button></div>
  <h3 class="fh">🌐 Çevrimiçi oyuncular</h3><div id="gmpl" class="gmg"></div>
  <h3 class="fh">✦ Altın Etkinliği</h3><p id="gmg" class="gms"></p><div class="gmg">${gmSel('gold.m','Çarpan')}${gmSel('gold.d','Süre')}</div><div class="gmb"><button class="btn" data-ev="gold" data-on="1">Başlat</button><button class="btn" data-ev="gold">Bitir</button></div>`;gmStatus();gmInv();gmFields()}
 const GMI=(()=>{const L=[];const g=(n,mk,o)=>L.push(Object.assign({n,mk},o||{}));
@@ -1606,6 +1654,9 @@ $('gmbody').addEventListener('click',e=>{const rq=e.target.closest('[data-rq]'),
  else if(b.id==='gmlvlb'){const v=num2('gmlvl',1,120),o=P.lvl;if(v>o){P.pts+=(v-o)*3;P.spt=(P.spt||0)+(v-o)}P.lvl=v;P.xp=0;log('GM: Seviye '+v+' yapıldı.','#7fd6ff');gmAfter();P.hp=S.mhp;P.mp=S.mmp}
  else if(b.id==='gmptsb'){P.pts=num2('gmpts',0,999);log('GM: Statü puanı '+P.pts+'.','#7fd6ff');gmAfter()}
  else if(b.id==='gmsptb'){P.spt=num2('gmspt',0,999);log('GM: Beceri puanı '+P.spt+'.','#7fd6ff');gmAfter()}
+ else if(b.dataset.gsk){gmSkApply(+b.dataset.gsk,true)}
+ else if(b.dataset.gsp){gmSend(b.dataset.gsp,'sk',+$('gmpl').querySelector(`[data-gskv="${CSS.escape(b.dataset.gsp)}"]`).value)}
+ else if(b.dataset.gbn){gmBan(b.dataset.gbn)}else if(b.dataset.gub){gmUnban(b.dataset.gub)}
  else if(b.dataset.gl){gmGiveLvl(b.dataset.gl)}else if(b.dataset.gmout){gmLogout()}
  else if(b.id==='gmheal'){calc();P.hp=S.mhp;P.mp=S.mmp;log('GM: Can ve mana dolduruldu.','#7fd6ff');gmAfter()}
  else if(b.id==='gmring'){P.ringT=0;log('GM: Yüzük beklemesi sıfırlandı.','#7fd6ff');gmAfter()}});
@@ -1748,7 +1799,7 @@ function autoTarget(){let b=null,bd=360;for(const e of enemies()){if(!!e.ina!==!
 /* ---------- giriş ---------- */
 const keys={};
 addEventListener('keydown',e=>{if(!running)return;if(e.target&&(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'))return;const k=e.key.toLowerCase();if(k==='enter'){e.preventDefault();openChat();return}keys[k]=true;
- if(k===' '){e.preventDefault();autoTarget()}else if(k>='1'&&k<='7')useSkill(+k);else if(k==='b')toggle('skw');else if(k==='i')toggle('inv');else if(k==='c')toggle('char');else if(k==='escape')closeAll();else if(k==='p')toggle('rank');else if(k==='k')togglePk();else if(k==='v')toggle('war');else if(k==='f')fishAct();else if(k==='g'){if(GM)toggle('gm')}else if(k==='t')ringUse();else if(k==='m')openWmap();else if(k==='h')toggleMount();else if(k==='n')toggle('party');else if(k==='l')toggle('guild')});
+ if(k===' '){e.preventDefault();autoTarget()}else if(k>='1'&&k<='7')useSkill(+k);else if(k==='b')toggle('skw');else if(k==='o')toggle('setw');else if(k==='i')toggle('inv');else if(k==='c')toggle('char');else if(k==='escape')closeAll();else if(k==='p')toggle('rank');else if(k==='k')togglePk();else if(k==='v')toggle('war');else if(k==='f')fishAct();else if(k==='g'){if(GM)toggle('gm')}else if(k==='t')ringUse();else if(k==='m')openWmap();else if(k==='h')toggleMount();else if(k==='n')toggle('party');else if(k==='l')toggle('guild')});
 addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=false});
 function pick(x,y){let best=null;
@@ -1812,11 +1863,11 @@ function update(dt){T+=dt;P.pt=(P.pt||0)+dt;calc();
  for(const s of stones)s.hitT=Math.max(0,s.hitT-dt);
  for(const d of drops.slice()){d.t+=dt;if(d.t>120){drops.splice(drops.indexOf(d),1);continue}
   if(!P.dead&&dst(P,d)<36){if(d.gold){P.gold+=d.gold;float(P.x,P.y,'+'+d.gold+' altın','#f3d98b',false,2.8);drops.splice(drops.indexOf(d),1);uiDirty=true}
-   else if(d.item&&!d.full){if(addItem(d.item)){log(itemName(d.item)+(d.item.count>1?' ×'+d.item.count:'')+' aldın.',isGear(d.item)?TIERC[d.item.t]:'#e8dcc0');drops.splice(drops.indexOf(d),1);uiDirty=true}else d.full=3}}
+   else if(d.item&&!d.full){if(addItem(d.item)){plog(itemName(d.item)+(d.item.count>1?' ×'+d.item.count:'')+' aldın.',isGear(d.item)?TIERC[d.item.t]:'#e8dcc0');drops.splice(drops.indexOf(d),1);uiDirty=true}else d.full=3}}
   if(d.full){d.full-=dt;if(d.full<=0)d.full=0}}
  rivalT-=dt;if(rivalT<=0){rivalT=4;if(mobs.filter(m=>m.type==='rival'&&!m.duel&&!m.war).length<CHS[chSel].rv)spawnRival()}
  warTick(dt);fishTick(dt);
- shoutT-=dt;if(shoutT<=0){shoutT=25+R()*25;const r=roster[(R()*roster.length)|0];if(r){const ks=Object.keys(KING).filter(k=>k!==r.king);const t=SHOUTS[(R()*SHOUTS.length)|0].replace('{K}',KING[r.king].n).replace('{E}',KING[ks[(R()*2)|0]].n);log('['+KING[r.king].n+'] '+r.name+': '+t,KING[r.king].c)}}
+ if(0){const r=roster[(R()*roster.length)|0];if(r){const ks=Object.keys(KING).filter(k=>k!==r.king);const t=SHOUTS[(R()*SHOUTS.length)|0].replace('{K}',KING[r.king].n).replace('{E}',KING[ks[(R()*2)|0]].n);log('['+KING[r.king].n+'] '+r.name+': '+t,KING[r.king].c)}}
  wildT-=dt;if(wildT<=0){wildT=1.5;if(mobs.filter(m=>m.wild).length<nWild())spawnWild()}
  netTick(dt);
  stoneT-=dt;if(stoneT<=0){stoneT=2.5;if(stones.length<stMax())spawnStone()}
@@ -2465,8 +2516,8 @@ function draw(dt){dt=dt||0;
  if(MAPID==='home')for(const f of WAR.fl)lab3(f,3.3,'Sancak '+f.n+(f.own?' · '+KING[f.own].n:'')+(WAR.ph==='war'&&f.pk?' %'+Math.round(f.prog*100):''),f.own?KING[f.own].c:'#e8dcc0',null);
  for(const e of mobs){if(e.type==='rival')lab3(e,2.35,(e.war&&e.ally?'Müttefik · ':'')+'Sv.'+e.lvl+' '+e.rv.name,KING[e.rv.king].c,e.hp<e.maxhp||e===tg?e.hp/e.maxhp:null);
   else if(e===tg||e.hp<e.maxhp||e.el||dst(e,P)<300)lab3(e,(e.m.body==='beast'?1.55:2.35)*e.sc,'Sv.'+e.lvl+' '+(e.boss?'☠ ':e.el?'Lider ':'')+e.m.n,e.el?'#ff8a5a':dcol(e.lvl),e.hp<e.maxhp||e===tg?e.hp/e.maxhp:null)}
- for(const o of NET.others.values())if(o.map===MAPID){const pm=partyHas(o);lab3(o,2.35,(pm?'★ ':pvpOk(o)?'⚔ ':'◆ ')+'Sv.'+o.lvl+' '+o.rv.name+(o.dead?' (ölü)':''),pm?'#8fe08a':KING[o.rv.king].c,pm?o.hpR:o.hpR<1||o===tg?o.hpR:null);{const gg=guildOf(o.uid);if(gg)lab3(o,2.68,(warEnemy(o)?'⚔ ':'')+'«'+gg.n+'»',sameGuild(o)?'#9ad0ff':warEnemy(o)?'#ff6a4a':'#cbbfa6')}if(o.say&&o.say.until>T)bubble(o,o.say.t)}
- if(P.say&&P.say.until>T)bubble(P,P.say.t);
+ for(const o of NET.others.values())if(o.map===MAPID){const pm=partyHas(o);lab3(o,2.35,(pm?'★ ':pvpOk(o)?'⚔ ':'◆ ')+'Sv.'+o.lvl+' '+o.rv.name+(o.dead?' (ölü)':''),pm?'#8fe08a':KING[o.rv.king].c,pm?o.hpR:o.hpR<1||o===tg?o.hpR:null);{const gg=guildOf(o.uid);if(gg)lab3(o,2.68,(warEnemy(o)?'⚔ ':'')+'«'+gg.n+'»',sameGuild(o)?'#9ad0ff':warEnemy(o)?'#ff6a4a':'#cbbfa6')}if(!SET.chatOff&&o.say&&o.say.until>T)bubble(o,o.say.t)}
+ if(!SET.chatOff&&P.say&&P.say.until>T)bubble(P,P.say.t);
  if(MAPID==='market'){if(MK.open)lab3(P,3.05,'🏪 '+(MK.name||P.name+' Tezgâhı'),'#ffd27a');for(const o of NET.others.values())if(o.map===MAPID&&o.st)lab3(o,3.05,'🏪 '+o.st.n,'#ffd27a');for(const n of NPCS)if(n.role==='market')lab3(n,2.75,'🏪 '+MKN[n.mi].d,'#ffd27a')}
  for(const d of drops)if(d.item&&dst(d,P)<300)lab3(d,.85,itemName(d.item),isGear(d.item)?TIERC[d.item.t]:'#e8dcc0');
  for(const f of floats){const q=proj(f.x,f.y,f.h||2.6);if(!q)continue;const p=f.t/1.1;ctx.globalAlpha=1-p*p;ctx.font=(f.big?'800 24px Cinzel,serif':'800 18px "Noto Sans",sans-serif');ctx.textAlign='center';ctx.lineWidth=4;ctx.strokeStyle='#000';const y=q.y-p*45;ctx.strokeText(f.txt,q.x,y);ctx.fillStyle=f.c;ctx.fillText(f.txt,q.x,y);ctx.globalAlpha=1}
@@ -2547,9 +2598,10 @@ function hud(){calc();
  if(uiDirty){uiDirty=false;if(!$('rank').hidden)renderRank();if(!$('arena').hidden)renderArena();if(!$('inv').hidden)renderInv();if(!$('char').hidden)renderChar();if(!$('skw').hidden)renderSkw();if(!$('smith').hidden)renderSmith();if(!$('shop').hidden)renderShop();if(!$('gm').hidden&&GM){gmInv();gmFields()}}}
 
 /* ---------- pencereler ---------- */
-function toggle(id){const el=$(id);if(id==='gm'&&!GM){el.hidden=true;return}el.hidden=!el.hidden;if(!el.hidden){if(id==='gm')renderGm();if(id==='inv')renderInv();if(id==='char')renderChar();if(id==='skw')renderSkw();if(id==='rank')renderRank();if(id==='war')renderWar();if(id==='party'){PT.sig='';renderParty()}if(id==='guild')renderGuild(true)}}
-function closeAll(){for(const id of ['inv','char','shop','smith','rank','arena','skw','war','fish','camp','gm','tele','party','guild','market'])$(id).hidden=true}
+function toggle(id){const el=$(id);if(id==='gm'&&!GM){el.hidden=true;return}el.hidden=!el.hidden;if(!el.hidden){if(id==='gm')renderGm();if(id==='setw')renderSet();if(id==='inv')renderInv();if(id==='char')renderChar();if(id==='skw')renderSkw();if(id==='rank')renderRank();if(id==='war')renderWar();if(id==='party'){PT.sig='';renderParty()}if(id==='guild')renderGuild(true)}}
+function closeAll(){for(const id of ['setw','inv','char','shop','smith','rank','arena','skw','war','fish','camp','gm','tele','party','guild','market'])$(id).hidden=true}
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('.win').hidden=true);
+$('bSet').onclick=()=>toggle('setw');$('sMus').onchange=e=>{SET.mus=e.target.checked?1:0;setSave();renderSet();if(SET.mus)musKick();else musApply()};$('sVol').oninput=e=>{SET.vol=+e.target.value;setSave();$('sVolv').textContent=SET.vol+'%';musApply()};$('sChat').onchange=e=>{SET.chatOff=e.target.checked?1:0;setSave()};
 $('bInv').onclick=()=>toggle('inv');$('bChar').onclick=()=>toggle('char');$('bRank').onclick=()=>toggle('rank');$('bSk').onclick=()=>toggle('skw');$('bPk').onclick=()=>togglePk();
 function togglePk(){P.pk=!P.pk;const b=$('bPk');b.classList.toggle('on',P.pk);b.setAttribute('aria-pressed',P.pk);b.querySelector('em').textContent=P.pk?'PK: Açık':'PK: Kapalı';log(P.pk?'PK modu açık: kendi krallığından oyunculara da saldırabilirsin (ceza: -20 PvP).':'PK modu kapalı.',P.pk?'#ff6b6b':'#ccc')}
 function renderRank(){const rows=roster.map(r=>({n:r.name,c:r.cls,k:r.king,l:r.lvl,ki:r.k,d:r.d})).concat([{n:P.name,c:P.cls,k:P.king,l:P.lvl,ki:P.kills,d:P.deaths,me:1}]).sort((a,b)=>b.ki-a.ki||a.d-b.d);
@@ -2581,9 +2633,10 @@ function trPeerEvents(o,tq,gl,mx){
  for(const v of tq){const n=num(v&&v.n,0,1e9,0);if(n<=o.tqs||!NET.me||v.to!==NET.me||typeof v.tid!=='string')continue;
   if(TR.st||o.map!==MAPID||dst(o,P)>TRD)continue;TR.pend={from:o.peer,tid:v.tid.slice(0,30),until:RT()+30};$('trinvt').textContent='🤝 '+o.rv.name+' (Sv.'+o.lvl+') seninle ticaret yapmak istiyor.';$('trinv').hidden=false}
  o.tqs=Math.max(o.tqs||0,mx(tq));
- for(const v of gl){const n=num(v&&v.n,0,1e9,0);if(n<=o.gls||!NET.me||v.to!==NET.me)continue;const lv=Math.round(num(v.lv,1,120,0));if(!lv)continue;
-  if(GMK){if(typeof v.s!=='string'||v.s.length>200)continue;const me=NET.me;gmVer('rosegm1|'+o.peer+'|'+me+'|'+lv+'|'+n,v.s).then(ok=>{if(ok&&NET.me===me)gmLvlApply(lv)});continue}
-  if(!GMUID||o.uid!==GMUID)continue;gmLvlApply(lv)}
+ for(const v of gl){const n=num(v&&v.n,0,1e9,0);if(n<=o.gls||!NET.me||v.to!==NET.me)continue;const lv=Math.round(num(v.lv,1,1e6,0));if(!lv)continue;if((v.k||'lv')==='lv'&&lv>120)continue;
+  const k=v.k==='sk'||v.k==='ban'?v.k:'lv',run=()=>k==='sk'?gmSkApply(clamp(lv,1,SKMAX)):k==='ban'?banApply(lv===1?0:Date.now()+(lv===2?BANPERM:(lv-2)*60000),v.u):gmLvlApply(lv);
+  if(GMK){if(typeof v.s!=='string'||v.s.length>200)continue;const me=NET.me;gmVer('rosegm1|'+o.peer+'|'+me+'|'+(k==='lv'?'':k+':')+lv+'|'+n,v.s).then(ok=>{if(ok&&NET.me===me)run()});continue}
+  if(!GMUID||o.uid!==GMUID)continue;run()}
  o.gls=Math.max(o.gls||0,mx(gl))}
 function trTick(){if(TR.pend&&RT()>TR.pend.until){TR.pend=null;$('trinv').hidden=true}
  if(!TR.st)return;const o=TR.peer&&NET.others.get(TR.peer);
@@ -2644,10 +2697,34 @@ async function gmLogin(){const pw=$('gmpw').value,e=$('gmle'),go=$('gmgo');if(!G
 async function gmLogout(){try{await gmIdb('readwrite',st=>st.delete('key'))}catch(_){}gmSet(null);gmLogClose();if(running)log('GM oturumu kapatıldı.','#cbbfa6')}
 function gmLvlApply(lv){const old=P.lvl;if(lv>old){P.pts+=(lv-old)*3;P.spt=(P.spt||0)+(lv-old)}P.lvl=lv;P.xp=0;calc();P.hp=S.mhp;P.mp=S.mmp;uiDirty=true;save();
  log('✦ GM seviyeni '+lv+' yaptı'+(lv>old?' (+'+(lv-old)*3+' statü, +'+(lv-old)+' beceri puanı)':'')+'.','#7fd6ff');float(P.x,P.y,'Sv. '+lv,'#7fd6ff',true,3.5)}
-function gmPl(){const box=$('gmpl');if(!box)return;const ae=document.activeElement;if(ae&&box.contains(ae)&&ae.tagName==='INPUT')return;
- const L=[...NET.others.values()].filter(o=>!o.self);if(!NET.room){box.innerHTML='<p class="dim" style="margin:0">Çevrimiçi bağlantı yok.</p>';return}
- if(!L.length){box.innerHTML='<p class="dim" style="margin:0">Şu an oyunda başka oyuncu yok. Seviye yalnızca çevrimiçi oyunculara verilebilir.</p>';return}
- box.innerHTML=L.map(o=>`<div class="gmc"><label class="gmr"><span style="color:${KING[o.rv.king].c}">${escH(o.rv.name)}</span> · Sv.${o.lvl} · ${escH(MAPS[o.map].n)}<input type="number" min="1" max="120" value="${o.lvl}" data-glv="${escH(o.peer)}" aria-label="Yeni seviye"></label><button class="btn" data-gl="${escH(o.peer)}">Seviye ver</button></div>`).join('')}
+const BANPERM=4102444800000-Date.now();let BANS={},BANNED=false,BANDB=null;
+function gmSend(peer,k,val,extra){if(!GM)return false;const o=NET.others.get(peer);if(!o)return false;
+ if(GMK){if(!GMS.key||!NET.me)return false;const n=++NET.glseq;gmSign('rosegm1|'+NET.me+'|'+peer+'|'+(k==='lv'?'':k+':')+val+'|'+n).then(sg=>{NET.gl.push(Object.assign({n,to:peer,lv:val,k,s:sg},extra||{}));if(NET.gl.length>8)NET.gl.shift();NET.sendT=0})}
+ else{NET.glseq++;NET.gl.push(Object.assign({n:NET.glseq,to:peer,lv:val,k},extra||{}));if(NET.gl.length>8)NET.gl.shift();NET.sendT=0}
+ if(k==='sk')log('GM: '+o.rv.name+' adlı oyuncunun becerileri '+skLab(val)+' yapılıyor…','#7fd6ff');return true}
+function gmSkApply(L,self){for(let i=0;i<5;i++)P.skl[i]=L;P.bk=[0,0,0,0,0];buildSK();if(!$('skw').hidden)renderSkw();uiDirty=true;save();skFx(true);
+ log(self?'GM: Tüm becerilerin '+skLab(L)+' yapıldı.':'✦ GM tüm becerilerini '+skLab(L)+' ('+skRank(L)+') yaptı.','#7fd6ff');float(P.x,P.y,'Beceriler '+skLab(L),'#7fd6ff',true,3.5)}
+const banTxt=u=>u-Date.now()>3e9?'kalıcı':new Date(u).toLocaleString('tr-TR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})+' tarihine kadar';
+async function gmBan(peer){const o=NET.others.get(peer);if(!o||!GM)return;const sel=$('gmpl').querySelector(`[data-gbnv="${CSS.escape(peer)}"]`),mins=+(sel&&sel.value)||0;
+ if(!confirm(o.rv.name+' adlı oyuncu '+(mins?(mins>=1440?mins/1440+' gün':mins/60+' saat'):'kalıcı olarak')+' yasaklansın mı?'))return;
+ const until=mins?Date.now()+mins*60000:Date.now()+BANPERM;gmSend(peer,'ban',mins?mins+2:2);if(o.uid)await banStore(o.uid,until,o.rv.name);
+ log('⛔ GM: '+o.rv.name+' yasaklandı ('+banTxt(until)+').','#ff8a8a');renderGm()}
+async function gmUnban(uid){const e=BANS[uid];if(!GM||!e)return;await banStore(uid,0,e.n);for(const o of NET.others.values())if(o.uid===uid)gmSend(o.peer,'ban',1);log('GM: '+e.n+' adlı oyuncunun yasağı kaldırıldı.','#7fd6ff');renderGm()}
+async function banStore(uid,u,n){const e={u,n:clean(n||'Oyuncu').slice(0,14)};if(GMK&&GMS.key)try{e.s=await gmSign('rosegm1|ban|'+uid+'|'+u)}catch(_){}
+ BANS[uid]=e;if(!BANDB)return;const ref=BANDB.doc('gm/bans');try{await ref.update({b:{[uid]:e}})}catch(_){try{await ref.set({b:Object.assign({},BANS)})}catch(e2){log('Yasak kaydedilemedi: '+(e2&&e2.message||e2),'#ff8a8a')}}}
+function gmBanList(){const L=Object.entries(BANS).filter(([,e])=>e&&e.u>Date.now());return '<h3 class="fh" style="grid-column:1/-1">⛔ Yasaklı oyuncular</h3>'+(L.length?L.map(([id,e])=>`<div class="gmc" style="grid-column:1/-1"><span class="gmr">${escH(e.n)} · ${banTxt(e.u)}</span><button class="btn" data-gub="${escH(id)}">Yasağı kaldır</button></div>`).join(''):'<p class="dim" style="margin:0;grid-column:1/-1">Yasaklı oyuncu yok.</p>')}
+async function banCheck(sn,myId){const d=sn&&sn.b&&typeof sn.b==='object'?sn.b:{},out={};for(const id in d){const e=d[id];if(!e||typeof e!=='object')continue;const u=+e.u||0;
+  if(GMK){if(typeof e.s!=='string'||!(await gmVer('rosegm1|ban|'+id+'|'+u,e.s).catch(()=>false)))continue}out[id]={u,n:clean(e.n||'Oyuncu').slice(0,14),s:e.s}}
+ BANS=out;if(myId&&!GM){const e=out[myId];if(e&&e.u>Date.now())banApply(e.u);else if(BANNED&&(!e||e.u<=Date.now()))banApply(0)}uiDirty=true}
+function banApply(until){try{if(until>Date.now())localStorage.setItem('rose-ban',String(until));else localStorage.removeItem('rose-ban')}catch(_){}
+ if(GM)return;BANNED=until>Date.now();$('banned').hidden=!BANNED;if(BANNED){$('bant').textContent='Yasak süresi: '+banTxt(until)+'.';closeAll();P.moveTo=null;P.target=null}else log('GM yasağını kaldırdı. İyi oyunlar!','#9fe0a0')}
+{const u=+localStorage.getItem('rose-ban')||0;if(u>Date.now())setTimeout(()=>banApply(u),0)}
+function gmPl(){const box=$('gmpl');if(!box)return;const ae=document.activeElement;if(ae&&box.contains(ae)&&(ae.tagName==='INPUT'||ae.tagName==='SELECT'))return;
+ const L=[...NET.others.values()].filter(o=>!o.self);if(!NET.room){box.innerHTML='<p class="dim" style="margin:0">Çevrimiçi bağlantı yok.</p>'+gmBanList();return}
+ if(!L.length){box.innerHTML='<p class="dim" style="margin:0">Şu an oyunda başka oyuncu yok. Seviye, beceri ve yasak yalnızca çevrimiçi oyunculara verilebilir.</p>'+gmBanList();return}
+ box.innerHTML=L.map(o=>`<div class="gmc"><label class="gmr"><span style="color:${KING[o.rv.king].c}">${escH(o.rv.name)}</span> · Sv.${o.lvl} · ${escH(MAPS[o.map].n)}<input type="number" min="1" max="120" value="${o.lvl}" data-glv="${escH(o.peer)}" aria-label="Yeni seviye"></label><button class="btn" data-gl="${escH(o.peer)}">Seviye ver</button></div>
+ <div class="gmc"><label class="gmr">Beceri derecesi<select data-gskv="${escH(o.peer)}"><option value="17">M1</option><option value="27">G1</option><option value="36">G10</option><option value="37" selected>P</option></select></label><button class="btn" data-gsp="${escH(o.peer)}">Beceri ver</button></div>
+ <div class="gmc" style="grid-column:1/-1"><label class="gmr">Yasakla (${escH(o.rv.name)})<select data-gbnv="${escH(o.peer)}"><option value="60">1 saat</option><option value="1440">1 gün</option><option value="10080">7 gün</option><option value="0">Kalıcı</option></select></label><button class="btn" data-gbn="${escH(o.peer)}" style="background:linear-gradient(#8a1a1a,#4a0a0a)">⛔ Banla</button></div>`).join('')+gmBanList()}
 function gmGiveLvl(peer){if(!GM)return;const o=NET.others.get(peer),inp=$('gmpl').querySelector(`[data-glv="${CSS.escape(peer)}"]`);if(!o||!inp)return;const lv=clamp(Math.round(+inp.value||0),1,120);
  if(GMK){if(!GMS.key||!NET.me)return;const n=++NET.glseq;gmSign('rosegm1|'+NET.me+'|'+peer+'|'+lv+'|'+n).then(sg=>{NET.gl.push({n,to:peer,lv,s:sg});if(NET.gl.length>8)NET.gl.shift();NET.sendT=0});log('GM: '+o.rv.name+' adlı oyuncunun seviyesi '+lv+' yapılıyor…','#7fd6ff');return}
  NET.glseq++;NET.gl.push({n:NET.glseq,to:peer,lv});if(NET.gl.length>8)NET.gl.shift();NET.sendT=0;log('GM: '+o.rv.name+' adlı oyuncunun seviyesi '+lv+' yapılıyor…','#7fd6ff')}
@@ -3094,6 +3171,7 @@ function rkSync(force){if(!GD.db||!GD.uid||RK.ro||RK.pend||!running)return;const
 function rkInit(){try{const C=window.claude;if(!C||typeof C.use!=='function')return;
  Promise.all([C.use('db'),C.use('user')]).then(async([db,user])=>{if(user){try{ptOwner=!!(await user.isOwner())}catch(_){}GM=ptOwner||!!GMS.key;gmApply();uiDirty=true;ptDirty=true}if(!db)return;
   try{const ref=db.doc('gm/owner');if(ptOwner&&user){const id=await user.id();GMUID=id;const cur=await ref.get().catch(()=>null);if(!cur||!cur.exists||cur.data().uid!==id)await ref.set({uid:id})}else{const sn=await ref.get();if(sn&&sn.exists&&typeof sn.data().uid==='string')GMUID=sn.data().uid}}catch(_){}
+  BANDB=db;const myId=user?await user.id().catch(()=>null):null;try{db.collection('gm').onSnapshot(sn=>{const d=sn.docs.find(x=>x.id==='bans');banCheck(d?d.data():null,myId)},()=>{})}catch(_){}
   const tm=setTimeout(()=>{if(!RK.ready){RK.err='Sıralamaya şu an ulaşılamıyor.';ptDirty=true}},10000);
   db.collection('players').onSnapshot(sn=>{if(!sn.metadata.fromCache){clearTimeout(tm);RK.ready=true;RK.err=''}const rows=[];
    for(const d of sn.docs){const o=d.data()||{},ch=o.ch&&typeof o.ch==='object'?o.ch:{};for(const k in ch){const r=ch[k];if(!r||typeof r!=='object')continue;
