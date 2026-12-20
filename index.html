@@ -1846,6 +1846,7 @@ function renderGm(){setTimeout(gmPl,0);$('gmbody').innerHTML=(GMK&&GMS.key?'<but
  <div class="gmc"><label class="gmr">Beceri puanı<input id="gmspt" type="number" min="0" max="999"></label><button class="btn" id="gmsptb">Ayarla</button></div></div>
  <div class="gmb"><button class="btn" id="gmheal">Can ve manayı doldur</button><button class="btn" id="gmring">Yüzük beklemesini sıfırla</button></div>
  <h3 class="fh">✦ Becerilerim</h3><p class="gms">Kendi 5 becerini tek dokunuşla istediğin dereceye çıkar.</p><div class="gmb"><button class="btn" data-gsk="17">Hepsi M1</button><button class="btn" data-gsk="27">Hepsi G1</button><button class="btn" data-gsk="36">Hepsi G10</button><button class="btn" data-gsk="37">Hepsi P</button></div>
+ <h3 class="fh">🐾 Binekler</h3><p class="gms">Bineği enerji parçası harcamadan sahiplen ve seç. Binmek için At düğmesini kullan.</p><div id="gmmt" class="gmb">${gmMnt()}</div>
  <h3 class="fh">🌐 Çevrimiçi oyuncular</h3><div id="gmpl" class="gmg"></div>
  <h3 class="fh">✦ Altın Etkinliği</h3><p id="gmg" class="gms"></p><div class="gmg">${gmSel('gold.m','Çarpan')}${gmSel('gold.d','Süre')}</div><div class="gmb"><button class="btn" data-ev="gold" data-on="1">Başlat</button><button class="btn" data-ev="gold">Bitir</button></div>`;gmStatus();gmInv();gmFields()}
 const GMI=(()=>{const L=[];let G='gen',CT='';const g=(n,mk,o)=>L.push(Object.assign({n,mk,grp:G,cat:CT},o||{}));
@@ -1866,6 +1867,7 @@ const GMI=(()=>{const L=[];let G='gen',CT='';const g=(n,mk,o)=>L.push(Object.ass
  CT='Efsun';for(const t of [0,1,2])g(EFN[t],(x,p,n)=>({type:'ench',t,count:n}),{st:1});
  CT='Balıkçılık';ROD.forEach((r,i)=>g('Olta · '+r.n,()=>({type:'rod',t:i})));g('Balık Yemi',(t,p,n)=>({type:'bait',count:n}),{st:1});
  FISH.forEach((f,i)=>{g('Balık · '+f.n,(t,p,n)=>({type:'fish',f:i,count:n}),{st:1});g('Pişmiş · '+f.n,(t,p,n)=>({type:'cfish',f:i,count:n}),{st:1})});return L})();
+function gmMnt(){return Object.keys(MNT).map(k=>{const m=MNT[k],own=mntOwn(k),act=(P.mt||'horse')===k;return `<button class="btn${act?' on':''}" data-gmnt="${k}" title="${own?'Sahipsin':'Sahip değilsin'}">${m.ic||'🐎'} ${m.n}${act?' ✓':own?' •':''}</button>`}).join('')+'<button class="btn" data-gmnt="*">Tümünü ver</button>'+(Array.isArray(P.mnts)&&P.mnts.some(k=>k!=='horse')?'<button class="btn" data-gmnt="-">Tümünü geri al</button>':'')}
 function gmBoxes(){const gr=[...Object.keys(CLS),'gen'];let h='';for(const G of gr){const items=GMI.map((d,i)=>[d,i]).filter(([d])=>d.grp===G);const cats=[...new Set(items.map(([d])=>d.cat))];
  h+=`<details class="gmgr"${G===P.cls?' open':''}><summary>${G==='gen'?'🎒 Genel (tüm sınıflar)':'⚔ '+CLS[G].n}</summary>`+cats.map(ct=>`<div class="gmct"><b>${ct}</b><div class="gmch">${items.filter(([d])=>d.cat===ct).map(([d,i])=>`<button type="button" data-gi="${i}">${d.n}</button>`).join('')}</div></div>`).join('')+'</details>'}return h}
 function gmPick(i){const d=GMI[i];if(!d)return;$('gmit').value=i;for(const b of $('gmbody').querySelectorAll('[data-gi]'))b.classList.toggle('on',+b.dataset.gi===i);const sl=$('gmsel');if(sl)sl.textContent=(d.grp==='gen'?'Genel':CLS[d.grp].n)+' · '+d.cat+' · '+d.n;gmFields()}
@@ -1880,6 +1882,11 @@ $('gmbody').addEventListener('click',e=>{const gi=e.target.closest('[data-gi]');
  if(rq){const k=rq.dataset.rq;const it=k==='w'?weapon:k==='w2'?weapon2:k==='a'?armor:k==='r'?rodEq:eqx[k];if(!it)return;if(k==='w')weapon=null;else if(k==='w2')weapon2=null;else if(k==='a')armor=null;else if(k==='r'){rodEq=null;P.fish=null}else eqx[k]=null;if(sel===k)sel=null;log('GM: '+itemName(it)+' silindi.','#7fd6ff');gmAfter();return}
  if(ri){const i=+ri.dataset.ri,it=inv[i];if(!it)return;inv.splice(i,1);sel=null;log('GM: '+itemName(it)+(it.count>1?' ×'+it.count:'')+' silindi.','#7fd6ff');gmAfter();return}
  const b=e.target.closest('button');if(!b)return;const num2=(id,a,z)=>clamp(Math.round(+$(id).value||0),a,z);
+ if(b.dataset.gmnt){const k=b.dataset.gmnt,own=Array.isArray(P.mnts)?P.mnts:['horse'];
+  if(k==='*'){P.mnts=[...new Set([...own,...Object.keys(MNT)])];log('GM: Tüm binekler verildi.','#7fd6ff')}
+  else if(k==='-'){P.mnts=['horse'];P.mt='horse';log('GM: Binekler geri alındı.','#7fd6ff')}
+  else if(MNT[k]){if(!own.includes(k))P.mnts=[...own,k];P.mt=k;log('GM: Binek seçildi: '+MNT[k].n,'#7fd6ff')}
+  calc();save();const mb=$('gmmt');if(mb)mb.innerHTML=gmMnt();if(typeof renderEnr==='function'&&ENS)renderEnr();return}
  if(b.id==='gmadd'){const d=GMI[+$('gmit').value];const n=num2('gmn',1,999),k=gmAdd(d,+$('gmt').value,+$('gmp').value,n);if(k)log('GM: '+d.n+(n>1?' ×'+(d.st?n:k):'')+' envantere eklendi.','#7fd6ff');gmAfter()}
  else if(b.id==='gmclr'){if(!inv.length)return;if(!gAsk('gmclr','Çantadaki bütün eşyalar silinecek.'))return;inv=[];sel=null;log('GM: Çanta boşaltıldı.','#7fd6ff');gmAfter()}
  else if(b.id==='gmfull'){const t=TMAX,p=9;let k=0;for(const it of [{type:'weapon',t,plus:p,c:P.cls},{type:'armor',t,plus:p},...GK.map(x=>({type:x,t,plus:p}))]){if(inv.length>=INVMAX)break;inv.push(Object.assign({id:++uid},it));k++}log('GM: '+k+' parça '+TIERN[TMAX]+' +9 set eklendi.','#7fd6ff');gmAfter()}
