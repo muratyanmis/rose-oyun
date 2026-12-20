@@ -2249,7 +2249,7 @@ const starPts=(Ro,Ri,n)=>{const a=[];for(let i=0;i<n*2;i++){const r=i%2?Ri:Ro,an
 const shpGeo=(k,pts,d)=>geo(k,()=>{const s=new THREE.Shape();pts.forEach(([x,y],i)=>i?s.lineTo(x,y):s.moveTo(x,y));s.closePath();const g=new THREE.ExtrudeGeometry(s,{depth:d,bevelEnabled:true,bevelThickness:d*.3,bevelSize:d*.3,bevelSegments:1,curveSegments:6});g.translate(0,0,-d/2);return g});
 const AGLOW=['#ffe7a0','#b4f5a0','#a8dcff','#ffb050','#ff7ab0','#c8a8ff','#ffd860','#80ffe8'];
 function wpnModel(kind,t,col,glow){const g=new THREE.Group();t=Math.max(0,Math.min(TMAX,t|0));const W=kind==='gsword'?1.9:1.35;
- const steel=wm('bl'+col+(glow?1:0),()=>std(col,{metalness:.85,roughness:.22,emissive:glow?col:'#000000',emissiveIntensity:glow?.55:0}));
+ const steel=wm('bl'+col+(glow===9?9:glow?1:0),()=>std(col,{metalness:.85,roughness:.22,emissive:glow?col:'#000000',emissiveIntensity:glow===9?1:glow?.55:0}));
  const gold=wm('gold',()=>std('#e3b448',{metalness:.9,roughness:.3})),iron=wm('iron',()=>std('#4a4a52',{metalness:.8,roughness:.4})),wrap=wm('wrap',()=>std('#2a1a12',{roughness:.9})),wood=wm('wood2',()=>std('#6b4524',{roughness:.8}));
  const gem=c=>wm('gem'+c,()=>std(c,{emissive:c,emissiveIntensity:1.2,metalness:.3,roughness:.2})),plain=c=>wm('pl'+c,()=>std(c,{roughness:.7}));
  const add=(gg,m,x=0,y=0,z=0,rx=0,ry=0,rz=0,s)=>{const o=new THREE.Mesh(gg,m);o.position.set(x,y,z);o.rotation.set(rx,ry,rz);if(s)o.scale.set(s[0],s[1],s[2]);o.castShadow=true;g.add(o);return o};
@@ -2301,7 +2301,7 @@ else if(kind==='katar'){const bars=t>=2?gold:iron,grip=t===0?wood:wrap,bm=t===7?
  if(t===5){star('kst5',.06,.026,gem('#c8a8ff'),0,.29,.03,0,.014);spr('#c8a8ff',.22,0,.95)}
  if(t===6){for(const sd of [-1,1])add(geo('kh6',()=>new THREE.ConeGeometry(.018,.16,6)),gold,sd*.1,.33,0,0,0,-sd*.7);add(geo('dgem',()=>new THREE.OctahedronGeometry(.026)),gem('#ff5030'),0,.29,.03);spr('#ffd860',.2,0,.62)}
  if(t===7){for(const sd of [-1,1])add(shpGeo('k7s',[[-.02,0],[.02,0],[0,.32]],.012),crys(col),sd*.07,.3,0,0,0,-sd*.45);petals(.3,.05,8,'#e8fff8');add(geo('dhalo',()=>new THREE.TorusGeometry(.11,.006,6,24)),gold,0,.4,0,Math.PI/2);spr('#80ffe8',.26,0,.6);spr('#ffffff',.12,0,.98)}
- if(glow)spr(col,.3,0,.6)}
+ if(glow)spr(col,glow===9?.45:.3,0,.6)}
  else if(kind==='staff'){const shaft=t===2?plain('#3a2420'):t===5?wm('wviol',()=>std('#3a2e6a',{metalness:.7,roughness:.3})):t===6?gold:t===7?wm('wjade',()=>std('#e8fff8',{metalness:.3,roughness:.25})):t===4?wm('wgold',()=>std('#f3e6c8',{metalness:.7,roughness:.3})):wood;add(geo('sshaft',()=>cyl(.016,.022,.88,8)),shaft,0,.44,0);
   const orb=c=>{add(geo('sorb',()=>new THREE.SphereGeometry(.036,14,10)),gem(c),0,.94,0);const sp=glowSprite(c,.16);sp.position.y=.94;g.add(sp)};
   if(t===0){add(geo('knob',()=>new THREE.SphereGeometry(.038,10,8)),wood,0,.9,0,0,0,0,[1,1.4,1]);add(geo('leaf',()=>new THREE.SphereGeometry(.02,8,6)),plain('#5a8a3a'),.03,.88,0,0,0,0,[1.6,.6,.6])}
@@ -2469,8 +2469,8 @@ gltfL.load('models/anims.json',g=>{KK.clips={};for(const c of g.animations)KK.cl
 function kkReady(){if(KK.clips&&!$('create').hidden&&typeof renderCreate==='function')renderCreate()}
 const CLSM={war:'Knight',asn:'Rogue_Hooded',mag:'Mage',sha:'Rogue'};
 const ATK={war:['1H_Melee_Attack_Chop','1H_Melee_Attack_Slice_Diagonal'],asn:['Dualwield_Melee_Attack_Chop','Dualwield_Melee_Attack_Stab'],mag:['Spellcast_Shoot'],sha:['Spellcast_Shoot'],axe:['1H_Melee_Attack_Chop'],big:['2H_Melee_Attack_Chop']};
-function classSpec(cls,tier,glow,cape,blade,h2,wt,ag,w2,jm){const T=tier||0,cp=/Cape|Cloak/;
- const base={tier:T,glow,cape,blade,at:T,ag:!!ag,wt:wt|0,w2:w2||null,wn:cls==='war'?[[h2?'2H_Sword':'1H_Sword',h2?'gsword':'sword']]:cls==='asn'?[['Knife',jm?'katar':'dagger'],['Knife_Offhand','dagger',2]]:cls==='mag'?[['2H_Staff','staff']]:null,atk:cls==='war'&&h2?['2H_Melee_Attack_Chop']:ATK[cls]};
+function classSpec(cls,tier,glow,cape,blade,h2,wt,ag,w2,jm,wp){const T=tier||0,cp=/Cape|Cloak/;
+ const base={wp:wp|0,tier:T,glow,cape,blade,at:T,ag:!!ag,wt:wt|0,w2:w2||null,wn:cls==='war'?[[h2?'2H_Sword':'1H_Sword',h2?'gsword':'sword']]:cls==='asn'?[['Knife',jm?'katar':'dagger'],['Knife_Offhand','dagger',2]]:cls==='mag'?[['2H_Staff','staff']]:null,atk:cls==='war'&&h2?['2H_Melee_Attack_Chop']:ATK[cls]};
  if(cls==='war'&&h2)return Object.assign(base,{name:'Knight',show:n=>!/Offhand|Badge_Shield|Rectangle_Shield|Spike_Shield|Round_Shield|^1H_Sword/.test(n)&&(T>=1||!/Helmet/.test(n))&&(T>=2&&T<5||!cp.test(n))});
  if(cls==='war')return Object.assign(base,{name:'Knight',show:n=>!/Offhand|Rectangle_Shield|Spike_Shield|Round_Shield|2H_Sword/.test(n)&&(T>=1||!/Helmet/.test(n))&&(T>=2&&T<5||!cp.test(n))});
  if(cls==='asn')return Object.assign(base,{name:'Rogue_Hooded',show:n=>!/Crossbow|Throwable/.test(n)&&(T>=2&&T<5||!cp.test(n))});
@@ -2478,8 +2478,8 @@ function classSpec(cls,tier,glow,cape,blade,h2,wt,ag,w2,jm){const T=tier||0,cp=/
  return Object.assign(base,{name:'Rogue',show:n=>!/Crossbow|Throwable|Knife/.test(n)&&(T>=2&&T<5||!cp.test(n)),extra:'fan'})}
 function rodWrap(sp){if(!rodEq)return sp;const o=sp.show;return Object.assign({},sp,{show:n=>(!o||o(n))&&!/Sword|Shield|Wand|Staff|Axe|Knife|Crossbow|Offhand/.test(n),extra:'rod',extraL:null,wn:null,blade:['#c9a66b','#d8d8e8','#e8664f'][rodEq.t]||'#c9a66b',glow:false})}
 function kkSpec(e){
- if(e===P)return rodWrap(classSpec(P.cls,armor?armor.t:0,weapon&&weapon.plus>=7,KING[P.king].c,weapon?WPN[weapon.t].c:'#ccc',is2h(weapon),weapon?weapon.t:0,!!(armor&&armor.plus>=9),weapon2,!!(weapon&&weapon.jm)));
- if(e.type==='rival')return classSpec(e.rv.cls,e.at!=null?e.at:e.wt,e.plus>=7,KING[e.rv.king].c,WPN[e.wt].c,!!e.wh,e.wt,(e.ap|0)>=9,e.kind==='peer'?e.w2:{t:e.wt,plus:e.plus,jm:e.wj},!!e.wj);
+ if(e===P)return rodWrap(classSpec(P.cls,armor?armor.t:0,weapon&&weapon.plus>=7,KING[P.king].c,weapon?WPN[weapon.t].c:'#ccc',is2h(weapon),weapon?weapon.t:0,!!(armor&&armor.plus>=9),weapon2,!!(weapon&&weapon.jm),weapon?weapon.plus:0));
+ if(e.type==='rival')return classSpec(e.rv.cls,e.at!=null?e.at:e.wt,e.plus>=7,KING[e.rv.king].c,WPN[e.wt].c,!!e.wh,e.wt,(e.ap|0)>=9,e.kind==='peer'?e.w2:{t:e.wt,plus:e.plus,jm:e.wj},!!e.wj,e.plus|0);
  if(e.kind==='npc'){if(e.role==='tele')return {name:'Rogue_Hooded',show:n=>!/Crossbow|Throwable|Knife/.test(n),idle:'Idle',cape:e.robe};if(e.role==='fish')return {name:'Rogue',show:n=>!/Crossbow|Throwable|Knife|Cape|Cloak/.test(n),extra:'rod',blade:'#c9a66b',idle:'Idle'};if(e.role==='shop')return {name:'Mage',show:n=>!/Wand|Staff|Spellbook_open/.test(n),idle:'Idle'};if(e.role==='smith')return {name:'Barbarian',show:n=>!/Axe|Shield/.test(n)};if(e.role==='market')return {name:'Mage',show:n=>!/Wand|Staff|Spellbook_open/.test(n),idle:'Idle'};return {name:'Knight',show:n=>!/Offhand|Rectangle_Shield|Spike_Shield|Badge_Shield|1H_Sword/.test(n)}}
  if(e.m.kk)return Object.assign({},e.m.kk,{atk:ATK[e.m.kk.ak]||ATK.big});
  if(e.m.body==='beast')return null;
@@ -2512,10 +2512,12 @@ function makeKK(o){const S=KK.src[o.name];const root=new THREE.Group();const m=S
     r.mesh.geometry.attributes.position.needsUpdate=true;r.mesh.geometry.attributes.color.needsUpdate=true}};
  const attach=(bone,wk)=>{const b=m.getObjectByName(bone);if(!b)return;const ws=new V3();b.getWorldScale(ws);const w=mkWeaponMesh(wk,o.blade||'#ccc',o.glow,o.wt);if(wk==='fan'){w.rotation.set(0,0,Math.PI);w.scale.setScalar(1.6/ws.x)}else{w.rotation.set(Math.PI,0,0);w.scale.setScalar(1/ws.x)}b.add(w);return w};
  if(o.extra){const fw=attach('handslotr',o.extra);if(o.extra==='fan')trk(fw,-.02,-.36,o.blade||'#ccc',o.wt,o.glow)}if(o.extraL)attach('handslotl',o.extraL);
- if(o.wn)for(const [nn,k,hn] of o.wn){const nd=m.getObjectByName(nn);if(!nd||!nd.isMesh||!nd.parent)continue;nd.visible=false;if(hn===2&&!o.w2)continue;const gg=nd.geometry;if(!gg.boundingBox)gg.computeBoundingBox();const bb=gg.boundingBox,L=(bb.max.y-bb.min.y)*nd.scale.y;if(!(L>0))continue;const w=hn===2?wpnModel(o.w2.jm?'katar':k,o.w2.t,WPN[o.w2.t].c,o.w2.plus>=7):wpnModel(k,o.wt,o.blade||'#ccc',o.glow);w.position.set(nd.position.x,nd.position.y+bb.min.y*nd.scale.y,nd.position.z);w.scale.setScalar(L);if((hn===2&&o.w2.jm)||(hn!==2&&k==='katar'))w.rotation.y=Math.PI/2;nd.parent.add(w);const sf=k==='staff';trk(w,sf?.7:.3,sf?.98:1,hn===2?WPN[o.w2.t].c:(o.blade||'#ccc'),hn===2?o.w2.t:o.wt,hn===2?o.w2.plus>=7:o.glow)}
+ if(o.wn)for(const [nn,k,hn] of o.wn){const nd=m.getObjectByName(nn);if(!nd||!nd.isMesh||!nd.parent)continue;nd.visible=false;if(hn===2&&!o.w2)continue;const gg=nd.geometry;if(!gg.boundingBox)gg.computeBoundingBox();const bb=gg.boundingBox,L=(bb.max.y-bb.min.y)*nd.scale.y;if(!(L>0))continue;const w=hn===2?wpnModel(o.w2.jm?'katar':k,o.w2.t,WPN[o.w2.t].c,o.w2.plus>=9?9:o.w2.plus>=7):wpnModel(k,o.wt,o.blade||'#ccc',o.glow?((o.wp|0)>=9?9:true):false);w.position.set(nd.position.x,nd.position.y+bb.min.y*nd.scale.y,nd.position.z);w.scale.setScalar(L);if((hn===2&&o.w2.jm)||(hn!==2&&k==='katar'))w.rotation.y=Math.PI/2;nd.parent.add(w);const sf=k==='staff';trk(w,sf?.7:.3,sf?.98:1,hn===2?WPN[o.w2.t].c:(o.blade||'#ccc'),hn===2?o.w2.t:o.wt,hn===2?o.w2.plus>=7:o.glow)}
  const AU=o.at!=null?addArmor(m,o.at,o.ag,flash):null;if(AU)root.add(AU.g);
  if(o.at!=null&&o.at>0){const tc=['#ffffff','#cfe0a8','#b8cce8','#f4b46a','#f0a0b8','#c8b8ff','#ffe0a0','#a8f0e0'][Math.min(TMAX,o.at)];const tm=new Map();m.traverse(n=>{if(n.isMesh&&/_(Body|ArmLeft|ArmRight|LegLeft|LegRight)$/.test(n.name)){if(!tm.has(n.material)){const c=n.material.clone();c.color.multiply(new THREE.Color(tc));tm.set(n.material,c);flash.push(c)}n.material=tm.get(n.material)}})}
- if(o.glow){const b=m.getObjectByName('handslotr');if(b){const ws=new V3();b.getWorldScale(ws);const sp=glowSprite(o.blade||'#fff',1.4/ws.x);sp.position.y=.4/ws.x;b.add(sp)}}
+ const GL=[];const hg=(bone,col,pl)=>{const b=m.getObjectByName(bone);if(!b)return;const ws=new V3();b.getWorldScale(ws);const sp=glowSprite(col,(pl>=9?1.75:1.4)/ws.x);sp.position.y=.4/ws.x;b.add(sp);if(pl>=9){const s2=glowSprite('#ffffff',.55/ws.x);s2.position.y=.55/ws.x;b.add(s2);GL.push(sp,s2)}};
+ if(o.glow)hg('handslotr',o.blade||'#fff',o.wp||7);
+ if(o.w2&&o.w2.plus>=7&&o.wn&&o.wn.some(x=>x[2]===2))hg('handslotl',WPN[o.w2.t].c,o.w2.plus);
  {const pl=o.at!=null,rc=pl?(o.at>=4?TIERC[Math.min(TMAX,o.at)]:'#ffe6c8'):'#cfd8ff',rs=pl?.2+Math.min(TMAX,o.at|0)*.03:.14;for(const mt of new Set(flash))if(mt.isMeshStandardMaterial||mt.isMeshPhysicalMaterial)addRim(mt,rc,rs)}
  const mixer=new THREE.AnimationMixer(m),acts={};
  const A=n=>acts[n]||(KK.clips&&KK.clips[n]?(acts[n]=mixer.clipAction(KK.clips[n])):null);
@@ -2527,7 +2529,7 @@ function makeKK(o){const S=KK.src[o.name];const root=new THREE.Group();const m=S
   if(st.sw>prev+.2&&o.atk){const cn=st.sw>1.3?'2H_Melee_Attack_Spin':o.atk[(Math.random()*o.atk.length)|0];const a=A(cn);if(a){a.reset();a.setLoop(THREE.LoopOnce,1);a.clampWhenFinished=false;const dur=st.sw>1.3?.55:.5;a.setEffectiveTimeScale(a.getClip().duration/dur);a.setEffectiveWeight(1);a.fadeIn(.05).play();if(base&&base!==a)base.fadeOut(.08);base=a;oneT=dur*.92;atkT=dur*.95}}
   prev=st.sw;oneT-=dt;
   if(oneT<=0){const n=st.mv>.55?'Running_A':st.mv>.08?'Walking_A':(o.idle||'Idle');setBase(n);if(base&&n!=='Idle')base.setEffectiveTimeScale(n==='Running_A'?clamp(st.mv*1.15,.8,1.4):clamp(st.mv*3,.6,1.2))}
-  mixer.update(dt);if(TR.length)trTick(dt);
+  mixer.update(dt);if(TR.length)trTick(dt);if(GL.length){const ph=(st.t||0)*5;for(let i=0;i<GL.length;i++)GL[i].material.opacity=.7+.3*Math.sin(ph+i)}
   if(m.userData.afx)armFxTick(m.userData.afx,dt,st.mv);
   if(AU){const tt=st.t||0;AU.g.rotation.y=tt*.9;AU.sp.material.opacity=.4+.2*Math.sin(tt*4);AU.orb.forEach((s,i)=>{const a=tt*2.2+i*2.094;s.position.set(Math.cos(a)*.55,.5+.45*Math.sin(tt*1.6+i*2),Math.sin(a)*.55)})}
   const f=st.hit?.22:0;for(const mt of flash)mt.emissive.setRGB(f,f*.12,f*.08)}}}
@@ -3125,7 +3127,7 @@ function detail(it,eq){const mkv=eq==='mk';if(mkv)eq=false;const g=isGear(it);co
 const INVMAX=50,IPG=25;let ipg=0,figKey='';
 function eqSlot(id,lab,it){if(id==='shld'&&P.cls==='mag')return `<button class="slot eqs lk2" disabled title="Büyücü kalkan kullanamaz" aria-label="Kalkan (büyücü kullanamaz)"><span class="lb">Kalkan yok</span></button>`;if(id==='shld'&&!it&&rodEq)return `<button class="slot eqs lk2" disabled title="Olta kuşanılı: kalkan kullanılamaz" aria-label="Kalkan (olta nedeniyle kapalı)"><span class="lb">Kapalı</span></button>`;if(id==='shld'&&!it&&is2h(weapon))return `<button class="slot eqs lk2" disabled title="Çift el silah kuşanılı: kalkan kullanılamaz" aria-label="Kalkan (çift el silah nedeniyle kapalı)"><span class="lb">Çift el</span></button>`;return `<button class="slot eqs${it?' has':''}${sel===id?' on':''}" data-eq="${id}" aria-label="${lab}${it?': '+itemName(it):''}">${it?slotInner(it):''}<span class="lb">${lab}</span></button>`}
 function drawFig(){const k=[P.cls,P.king,weapon?weapon.t+'.'+weapon.plus+(weapon.h2?'h':''):'-',weapon2?'L'+weapon2.t+'.'+weapon2.plus:'',armor?armor.t+'.'+(armor.plus>=9):'-',KK.clips?1:0,rodEq?'R'+rodEq.t:''].join('|');if(k===figKey)return;figKey=k;
- try{const pr=prv(),K=KING[P.king]||KING.red;const sp=rodWrap(classSpec(P.cls,armor?armor.t:0,!!(weapon&&weapon.plus>=7),K.c,weapon?WPN[weapon.t].c:'#ccc',is2h(weapon),weapon?weapon.t:0,!!(armor&&armor.plus>=9),weapon2,!!(weapon&&weapon.jm)));
+ try{const pr=prv(),K=KING[P.king]||KING.red;const sp=rodWrap(classSpec(P.cls,armor?armor.t:0,!!(weapon&&weapon.plus>=7),K.c,weapon?WPN[weapon.t].c:'#ccc',is2h(weapon),weapon?weapon.t:0,!!(armor&&armor.plus>=9),weapon2,!!(weapon&&weapon.jm),weapon?weapon.plus:0));
   const M=(KK.src[sp.name]&&KK.clips)?makeKK(sp):makeHuman(playerLook(P.cls,armor||{t:0},weapon||{t:0,plus:0},{}));for(let j=0;j<2;j++)M.upd({ph:0,mv:0,sw:0,t:0,hit:false,dt:.4});
   M.root.rotation.y=-.35;pr.sc.add(M.root);pr.r.render(pr.sc,pr.cam);pr.sc.remove(M.root);const c=$('ifig'),g=c.getContext('2d');g.clearRect(0,0,200,200);
   const bg=g.createRadialGradient(100,120,8,100,120,95);bg.addColorStop(0,K.c+'55');bg.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=bg;g.fillRect(0,0,200,200);g.drawImage(pr.r.domElement,0,0,200,200)}catch(e){figKey=''}}
