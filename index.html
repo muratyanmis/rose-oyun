@@ -591,6 +591,7 @@ body.touch .help .kb{display:none}
 <div id="setw" class="win panel" hidden>
   <h2><span>Ayarlar</span> <button class="x" data-close aria-label="Kapat">×</button></h2>
   <label class="setr"><input type="checkbox" id="sMus"> Müzik</label>
+  <label class="setr">Şarkı <select id="sSong" style="flex:1;background:#140c09;color:#f0e2c0;border:1px solid #6a4a22;border-radius:4px;padding:7px;font-size:14px"></select></label>
   <label class="setr">Müzik sesi <input type="range" id="sVol" min="0" max="100" step="5"><b id="sVolv"></b></label>
   <label class="setr"><input type="checkbox" id="sChat"> Sohbeti gizle</label>
   <p class="dim" style="font-size:12px;margin:10px 0 0">Sohbet gizliyken oyuncu mesajları ve konuşma balonları görünmez; sen yine mesaj gönderebilirsin. Ayarlar bu cihazda saklanır.</p>
@@ -1126,7 +1127,7 @@ const segD=(px,py,ax,ay,bx,by)=>{const vx=bx-ax,vy=by-ay,l=vx*vx+vy*vy||1;const 
 const hostileTo=m=>!m.friendly||P.pk||m.aggro;
 const enemies=()=>mobs.filter(hostileTo).concat(stones,typeof NET!=='undefined'?pvpTargets():[]);
 const float=(x,y,txt,c,big,h)=>floats.push({x,y,txt,c,big,h,t:0});
-const SET=Object.assign({mus:1,vol:55,chatOff:0},(()=>{try{return JSON.parse(localStorage.getItem('rose-ayar')||'{}')}catch(_){return {}}})());
+const SET=Object.assign({mus:1,vol:55,chatOff:0,song:0},(()=>{try{return JSON.parse(localStorage.getItem('rose-ayar')||'{}')}catch(_){return {}}})());
 function setSave(){try{localStorage.setItem('rose-ayar',JSON.stringify(SET))}catch(_){}}
 function chatLog(t,c){if(!SET.chatOff)log(t,c)}
 function plog(t,c){const d=document.createElement('div');d.textContent=t;if(c)d.style.color=c;const L=$('plog');L.appendChild(d);while(L.children.length>4)L.firstChild.remove();setTimeout(()=>d.remove(),5200)}
@@ -1144,18 +1145,37 @@ function pluck(t,m,v,d){const c=MUS.ctx,o=c.createOscillator(),o2=c.createOscill
 function pad(t,m,d){const c=MUS.ctx,g=c.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05,t+1.6);g.gain.setValueAtTime(.05,t+d-1.4);g.gain.linearRampToValueAtTime(0,t+d);g.connect(MUS.g);
  for(const k of [0,7,12]){const o=c.createOscillator();o.type='sine';o.frequency.value=hz(m+k);o.detune.value=(k-6)*1.5;o.connect(g);o.start(t);o.stop(t+d+.1)}}
 function drum(t,v){const c=MUS.ctx,o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(120,t);o.frequency.exponentialRampToValueAtTime(45,t+.35);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+.5);o.connect(g);g.connect(MUS.g);o.start(t);o.stop(t+.55)}
-function musTick(){const c=MUS.ctx;if(!c||c.state!=='running')return;const E=60/74/2;if(MUS.nt<c.currentTime)MUS.nt=c.currentTime+.05;
- while(MUS.nt<c.currentTime+.4){const t=MUS.nt,st=MUS.step,r=musRoot();
-  if(st%32===0){MUS.ch=PROG[(st/32|0)%4];pad(t,r-12+MUS.ch,32*E)}
-  if(st%8===0)drum(t,st%32===0?.32:.18);else if(st%8===6&&Math.random()<.3)drum(t,.1);
-  const end=st%16===14;if(Math.random()<(end?.9:st%2?.35:.6)){MUS.deg=clamp(MUS.deg+[-2,-1,-1,1,1,2,0][(Math.random()*7)|0],0,9);const m=r+12+Math.floor(MUS.deg/5)*12+PENTA[MUS.deg%5];pluck(t,m,end?.16:.11,end?2.4:1.1);if(Math.random()<.12)pluck(t+E/2,m+(Math.random()<.5?12:7),.05,.8)}
+/* şarkılar: hepsi oyuna özel, tarayıcıda üretilir */
+const SONGS=[
+ {n:'Bölgeye göre',d:'Her bölgenin kendi tonu',auto:1,bpm:74,sc:[0,3,5,7,10],pr:[0,5,3,7],ins:'pluck',dr:'soft',den:.6},
+ {n:'Lotus Bahçesi',d:'Sakin koto ezgisi',bpm:68,sc:[0,3,5,7,10],pr:[0,5,3,7],ins:'pluck',dr:'soft',den:.5,root:52},
+ {n:'Bambu Rüzgârı',d:'Ferah flüt, neşeli',bpm:86,sc:[0,2,4,7,9],pr:[0,7,9,5],ins:'flute',dr:'light',den:.55,root:55},
+ {n:'Savaş Davulları',d:'Hızlı ve güçlü',bpm:112,sc:[0,3,5,7,10],pr:[0,3,5,3],ins:'pluck',dr:'war',den:.7,root:45,bass:1},
+ {n:'Ay Işığı Tapınağı',d:'Yavaş çan sesleri',bpm:54,sc:[0,1,5,7,8],pr:[0,5,1,7],ins:'bell',dr:'none',den:.4,root:50},
+ {n:'Ejder Dağı',d:'Gizemli, bas eşlikli',bpm:94,sc:[0,2,3,7,8],pr:[0,8,3,7],ins:'pluck',dr:'light',den:.6,root:47,bass:1},
+ {n:'Kar Vadisi',d:'Soğuk, uzak flüt',bpm:62,sc:[0,2,3,7,9],pr:[0,3,7,2],ins:'flute',dr:'none',den:.45,root:50}];
+const song=()=>SONGS[SET.song|0]||SONGS[0];
+function flute(t,m,v,d){const c=MUS.ctx,o=c.createOscillator(),lf=c.createOscillator(),lg=c.createGain(),g=c.createGain(),f=c.createBiquadFilter();o.type='sine';o.frequency.value=hz(m);lf.frequency.value=5.2;lg.gain.value=hz(m)*.008;lf.connect(lg);lg.connect(o.frequency);
+ f.type='lowpass';f.frequency.value=2600;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*1.1,t+.09);g.gain.setValueAtTime(v,t+d*.6);g.gain.exponentialRampToValueAtTime(.0004,t+d);o.connect(f);f.connect(g);musOut(g);o.start(t);lf.start(t);o.stop(t+d+.05);lf.stop(t+d+.05)}
+function bell(t,m,v,d){const c=MUS.ctx,g=c.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.004);g.gain.exponentialRampToValueAtTime(.0003,t+d*1.6);musOut(g);
+ for(const [r,a] of [[1,1],[2.76,.35],[5.4,.12]]){const o=c.createOscillator(),og=c.createGain();o.type='sine';o.frequency.value=hz(m)*r;og.gain.value=a;o.connect(og);og.connect(g);o.start(t);o.stop(t+d*1.6+.05)}}
+function musTick(){const c=MUS.ctx;if(!c||c.state!=='running')return;const S0=song(),E=60/S0.bpm/2,SC=S0.sc;if(MUS.nt<c.currentTime)MUS.nt=c.currentTime+.05;
+ while(MUS.nt<c.currentTime+.4){const t=MUS.nt,st=MUS.step,r=S0.auto?musRoot():S0.root;
+  if(st%32===0){MUS.ch=S0.pr[(st/32|0)%S0.pr.length];pad(t,r-12+MUS.ch,32*E)}
+  const D=S0.dr;if(D==='soft'){if(st%8===0)drum(t,st%32===0?.32:.18);else if(st%8===6&&Math.random()<.3)drum(t,.1)}
+  else if(D==='light'){if(st%8===0)drum(t,.2);else if(st%4===2&&Math.random()<.35)drum(t,.08)}
+  else if(D==='war'){if(st%4===0)drum(t,st%16===0?.42:.3);else if(st%2===1&&Math.random()<.45)drum(t,.14);if(st%16===14)drum(t+E/2,.24)}
+  if(S0.bass&&st%4===0)pluck(t,r-12+MUS.ch+(st%8?7:0),.1,E*3.5);
+  const end=st%16===14;if(Math.random()<(end?.9:st%2?S0.den*.6:S0.den)){MUS.deg=clamp(MUS.deg+[-2,-1,-1,1,1,2,0][(Math.random()*7)|0],0,9);const m=r+12+Math.floor(MUS.deg/5)*12+SC[MUS.deg%5];
+   if(S0.ins==='flute')flute(t,m+12,end?.045:.032,end?2.2:E*2.2);else if(S0.ins==='bell')bell(t,m+12,end?.09:.06,end?3:1.8);else{pluck(t,m,end?.16:.11,end?2.4:1.1);if(Math.random()<.12)pluck(t+E/2,m+(Math.random()<.5?12:7),.05,.8)}}
   if(st%16===15)MUS.deg=Math.max(0,MUS.deg-1);MUS.step++;MUS.nt+=E}}
+function musSong(i){SET.song=i;setSave();MUS.step=0;MUS.deg=0;if(MUS.ctx){MUS.g.gain.cancelScheduledValues(MUS.ctx.currentTime);MUS.g.gain.setValueAtTime(0,MUS.ctx.currentTime);MUS.nt=MUS.ctx.currentTime+.15;musApply()}}
 function musApply(){if(!MUS.ctx)return;const v=SET.mus?(SET.vol/100)*.55:0;MUS.g.gain.setTargetAtTime(v,MUS.ctx.currentTime,.25);
  if(SET.mus&&!document.hidden){if(MUS.ctx.state!=='running')MUS.ctx.resume().catch(()=>{})}else setTimeout(()=>{if(MUS.ctx&&(!SET.mus||document.hidden))MUS.ctx.suspend().catch(()=>{})},900)}
 function musKick(){if(!SET.mus)return;if(musInit())musApply()}
 for(const ev of ['pointerdown','keydown','touchend'])document.addEventListener(ev,musKick,{capture:true,passive:true});
 document.addEventListener('visibilitychange',()=>{if(MUS.ctx)musApply()});
-function renderSet(){$('sMus').checked=!!SET.mus;$('sVol').value=SET.vol;$('sVolv').textContent=SET.vol+'%';$('sVol').disabled=!SET.mus;$('sChat').checked=!!SET.chatOff}
+function renderSet(){$('sMus').checked=!!SET.mus;$('sVol').value=SET.vol;$('sVolv').textContent=SET.vol+'%';$('sVol').disabled=!SET.mus;$('sChat').checked=!!SET.chatOff;const ss=$('sSong');if(!ss.options.length)ss.innerHTML=SONGS.map((x,i)=>`<option value="${i}">${x.n} — ${x.d}</option>`).join('');ss.value=SET.song|0;ss.disabled=!SET.mus}
 function log(t,c){const d=document.createElement('div');d.textContent=t;if(c)d.style.color=c;const L=$('log');L.appendChild(d);while(L.children.length>8)L.firstChild.remove()}
 
 /* ---------- canavarlar & taşlar ---------- */
@@ -2601,7 +2621,7 @@ function hud(){calc();
 function toggle(id){const el=$(id);if(id==='gm'&&!GM){el.hidden=true;return}el.hidden=!el.hidden;if(!el.hidden){if(id==='gm')renderGm();if(id==='setw')renderSet();if(id==='inv')renderInv();if(id==='char')renderChar();if(id==='skw')renderSkw();if(id==='rank')renderRank();if(id==='war')renderWar();if(id==='party'){PT.sig='';renderParty()}if(id==='guild')renderGuild(true)}}
 function closeAll(){for(const id of ['setw','inv','char','shop','smith','rank','arena','skw','war','fish','camp','gm','tele','party','guild','market'])$(id).hidden=true}
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('.win').hidden=true);
-$('bSet').onclick=()=>toggle('setw');$('sMus').onchange=e=>{SET.mus=e.target.checked?1:0;setSave();renderSet();if(SET.mus)musKick();else musApply()};$('sVol').oninput=e=>{SET.vol=+e.target.value;setSave();$('sVolv').textContent=SET.vol+'%';musApply()};$('sChat').onchange=e=>{SET.chatOff=e.target.checked?1:0;setSave()};
+$('bSet').onclick=()=>toggle('setw');$('sMus').onchange=e=>{SET.mus=e.target.checked?1:0;setSave();renderSet();if(SET.mus)musKick();else musApply()};$('sVol').oninput=e=>{SET.vol=+e.target.value;setSave();$('sVolv').textContent=SET.vol+'%';musApply()};$('sSong').onchange=e=>{musSong(+e.target.value);musKick()};$('sChat').onchange=e=>{SET.chatOff=e.target.checked?1:0;setSave()};
 $('bInv').onclick=()=>toggle('inv');$('bChar').onclick=()=>toggle('char');$('bRank').onclick=()=>toggle('rank');$('bSk').onclick=()=>toggle('skw');$('bPk').onclick=()=>togglePk();
 function togglePk(){P.pk=!P.pk;const b=$('bPk');b.classList.toggle('on',P.pk);b.setAttribute('aria-pressed',P.pk);b.querySelector('em').textContent=P.pk?'PK: Açık':'PK: Kapalı';log(P.pk?'PK modu açık: kendi krallığından oyunculara da saldırabilirsin (ceza: -20 PvP).':'PK modu kapalı.',P.pk?'#ff6b6b':'#ccc')}
 function renderRank(){const rows=roster.map(r=>({n:r.name,c:r.cls,k:r.king,l:r.lvl,ki:r.k,d:r.d})).concat([{n:P.name,c:P.cls,k:P.king,l:P.lvl,ki:P.kills,d:P.deaths,me:1}]).sort((a,b)=>b.ki-a.ki||a.d-b.d);
