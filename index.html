@@ -1127,7 +1127,7 @@ function efRoll(it,skip){const ks=efPool(it).filter(k=>!skip.includes(k));if(!ks
 function efSan(o,i){if(o&&Array.isArray(i.ef)){const ef=[];for(const x of i.ef.slice(0,EFMAX+1))if(Array.isArray(x)&&EFK.hasOwnProperty(x[0])&&!(o.type==='weapon'&&EFNOW.includes(x[0]))&&!ef.some(y=>y[0]===x[0])){const v=Math.round(num(x[1],1,efCap(x[0],o.t),0));if(v)ef.push([x[0],v])}if(ef.length)o.ef=ef}return o}
 function efTot(){const o={};for(const it of [weapon,P.cls==='asn'?weapon2:null,armor,eqx.helm,eqx.shld,eqx.neck,eqx.boot,eqx.brc])if(it&&Array.isArray(it.ef))for(const [k,v] of it.ef)if(!(it.type==='weapon'&&EFNOW.includes(k)))o[k]=(o[k]||0)+v;return o}
 const efLine=([k,v])=>EFK[k].n+' +'+v+EFK[k].u;/* bot rakip karakterler kapalı *//* tüm karakterlerin hasar çarpanı (oransal) */
-const HORSE_SPD=1.6,RIDE_Y=1.38,HORSE_SC=1.6;
+const HORSE_SPD=1.6,HORSE_SC=1.6,SEAT_D=-.25,RIDE_Y=1.5*HORSE_SC+SEAT_D;
 const FBV={hp:.10,def:.15,dr:.10,aspd:.12,crit:.08,pierce:.08},FBN={hp:'Can',def:'Savunma',dr:'Defans',aspd:'Saldırı hızı',crit:'Kritik',pierce:'Delici'};
 function calcFish(){const f=P.fb||{};if(f.hp>0)S.mhp=Math.round(S.mhp*(1+FBV.hp));if(f.def>0)S.def=Math.round(S.def*(1+FBV.def));S.dr=f.dr>0?FBV.dr:0;if(f.aspd>0)S.aspd/=1+FBV.aspd;if(f.crit>0)S.crit+=FBV.crit;S.pierce=f.pierce>0?FBV.pierce:0}
 function calc(){S.mhp=Math.round(100+P.vit*22+P.lvl*18);S.mmp=Math.round(50+P.int*12+P.lvl*5);const C=CLS[P.cls]||CLS.war;S.atk=Math.round((6+P[C.main]*2.2+P.lvl*1.5+wAtk(weapon)+(P.cls==='asn'?Math.round(wAtk(weapon2)*.6):0))*(1+(P.bless>0?P.blessV:0)+(P.rage>0?P.rageV:0)));S.atk=Math.round(S.atk*(P.vicT>0?1.1:1)*DMGK);S.range=C.range||(isBow(weapon)?BKM[weapon.bk|0].r:0);if(isBow(weapon)&&weapon.bk)S.atk=Math.round(S.atk*BKM[weapon.bk].a);S.afm=hasAf(weapon)&&P.br!=null&&weapon.af===(P.br|0)?AFM:1;S.mhp+=gSec(eqx.helm)+gPri(eqx.neck);S.mmp+=gSec(eqx.neck)+gSec(eqx.brc);S.atk+=Math.round(gPri(eqx.brc)*DMGK);S.def=Math.round(P.vit+aDef(armor)+P.lvl*.6+gPri(eqx.helm)+gPri(eqx.shld)+gSec(eqx.boot));S.aspd=.8/(1+P.dex*.015)*(is2h(weapon)?H2SPD:1)*(isBow(weapon)?BKM[weapon.bk|0].s:1);S.crit=.05+P.dex*.004+(P.evade>0?.25:0)+(weapon&&weapon.jm?JMCRIT:0)+(P.cls==='asn'&&weapon2&&weapon2.jm?JMCRIT:0);S.spd=135+P.dex*.6+gPri(eqx.boot);S.mag=1+P.int*.025;calcFish();S.od=isSp(weapon)&&weapon.od?weapon.od[0]:0;S.os=isSp(weapon)&&weapon.od?weapon.od[1]:0;{const E=S.ef=efTot();S.mhp+=E.hp||0;S.mmp+=E.mp||0;S.atk=Math.round(S.atk*(1+(E.atk||0)/100));S.def+=E.def||0;S.crit+=(E.crit||0)/100;S.pierce=(S.pierce||0)+(E.prc||0)/100;S.aspd/=1+(E.aspd||0)/100;S.spd=Math.round(S.spd*(1+(E.spd||0)/100)*(P.pspd>0?1+BPOT.spdp.v:1));if(P.pasp>0)S.aspd/=1+BPOT.aspp.v;if(P.pcrm>0)S.crit+=BPOT.crm.v;if(P.pprm>0)S.pierce=(S.pierce||0)+BPOT.prm.v;if(P.phpm>0)S.mhp=Math.round(S.mhp*(1+BPOT.hpm.v));if(P.pdfm>0)S.def=Math.round(S.def*(1+BPOT.dfm.v));if(P.pspm>0)S.mmp=Math.round(S.mmp*(1+BPOT.spm.v));if(P.pdmm>0)S.atk=Math.round(S.atk*(1+BPOT.dmm.v));S.dr=Math.min(.6,(S.dr||0)+(E.dr||0)/100)}if(P.mount)S.spd=Math.round(S.spd*((MNT[P.mt]&&mntOwn(P.mt))?MNT[P.mt].spd:HORSE_SPD))}
@@ -1318,12 +1318,12 @@ function uzTick(dt){uzT-=dt;if(uzT>0)return;uzT=1;const U=UZ[MAPID];if(!U||!runn
  const m=mkMob(U.t,q.x,q.y,U.lv,true);m.uz=1;m.r=24;m.hp=m.maxhp=m.hp*2;m.xp*=3;m.atk*=1.15;mobs.push(m);log('⚔ '+m.m.n+' '+U.w+' bölgesinde belirdi! Yenersen %'+Math.round(UZDROP*100)+' şansla Sv.30 özel silah düşürür.','#ffb36a')}
 function uzKill(t){try{localStorage.setItem(uzKey(),String(Date.now()+UZRESP))}catch(_){}
  if(R()<UZDROP){const ar=isArch(),it=Object.assign({id:++uid},spItem(30,P.cls,0,ar,ar?(R()*3)|0:0));drop(t.x,t.y-20,{item:it});log('✦ '+t.m.n+' bir '+itemName(it)+' düşürdü!','#ffd34d')}else log(t.m.n+' alt edildi ama silah düşürmedi.','#cbbfa6');log('Yeni uzman 10 dakika sonra çıkacak.','#cbbfa6')}
-const MNT={horse:{n:'At',spd:1.6,cost:0,d:'Başlangıç bineği.'},manul:{n:'Manul Bineği',spd:1.7,cost:120,d:'Kalın kürklü, iri bir bozkır kedisi. Sessiz ve çevik.'},lion:{n:'Aslan Bineği',spd:1.8,cost:200,d:'Sivri çelik yeleli, eklemli dev bir mekanik aslan. En hızlı binek.'}};
+const MNT={horse:{n:'At',spd:1.6,cost:0,d:'Başlangıç bineği.'},manul:{n:'Savaş Mamutu',spd:1.7,cost:120,ic:'🦣',d:'Kalın beyaz kürklü, zırh örtülü, mor kristal dişli bir savaş mamutu. Sırtında kırmızı camlı bir fener taşır.'},lion:{n:'Aslan Bineği',spd:1.8,cost:200,ic:'🦁',d:'Gür turuncu yeleli, iri gözlü sevimli bir aslan.'},lw:{n:'Ak Yele Aslanı',spd:1.85,cost:280,ic:'🤍',d:'Gümüş yeleli, yüzünde turkuaz parlayan çizgiler olan beyaz bir güç aslanı.'},lg:{n:'Demir Yele Aslanı',spd:1.85,cost:320,ic:'⚙️',d:'Çivili çelik omuzluklu, kızıl çizgili gri bir güç aslanı.'},lr:{n:'Kızıl Maske Aslanı',spd:1.9,cost:380,ic:'👑',d:'Kara-kızıl yeleli, altın savaş maskeli, iri dişli bir güç aslanı.'},lb:{n:'Kor Zırh Aslanı',spd:1.95,cost:450,ic:'🔥',d:'Kömür karası, közleri parlayan zırhlı en hızlı güç aslanı.'}};
 const MARKK=['crm','prm','hpm','dfm','spm','dmm'],MARKC=20,ENRDROP=()=>1+((R()*3)|0);
 const mntOwn=k=>k==='horse'||(Array.isArray(P.mnts)&&P.mnts.includes(k));
 const ENS={open:{mnt:1,mrk:1},sel:'m:crm',q:1,f:''};
 const ENCAT=[{id:'mnt',n:'Binekler',it:()=>Object.keys(MNT).filter(k=>k!=='horse').map(k=>'b:'+k)},{id:'mrk',n:'Markalar',it:()=>MARKK.map(k=>'m:'+k)}];
-const enrInfo=id=>{const [t,k]=id.split(':');if(t==='b'){const m=MNT[k];return {n:m.n,d:m.d+' Binerken hareket hızı ×'+m.spd+'.',cost:m.cost,ico:`<span style="font-size:30px;line-height:1">${k==='lion'?'🦁':'🐈'}</span>`,mnt:k}}return {n:itemName({type:k}),d:BPOT[k].d.replace(/<\/?b>/g,'')+' Envanterden kullanılır.',cost:MARKC,ico:`<img src="${ICON[k]}" alt="">`,mk:k}};
+const enrInfo=id=>{const [t,k]=id.split(':');if(t==='b'){const m=MNT[k];return {n:m.n,d:m.d+' Binerken hareket hızı ×'+m.spd+'.',cost:m.cost,ico:`<span style="font-size:30px;line-height:1">${m.ic||'🐾'}</span>`,mnt:k}}return {n:itemName({type:k}),d:BPOT[k].d.replace(/<\/?b>/g,'')+' Envanterden kullanılır.',cost:MARKC,ico:`<img src="${ICON[k]}" alt="">`,mk:k}};
 function renderEnr(){const n=fgCount('enr'),f=ENS.f.trim().toLocaleLowerCase('tr');
  let L=`<div class="ens"><span>🔍</span><input id="enq" placeholder="Eşya ara…" value="${ENS.f.replace(/"/g,'&quot;')}"><button type="button" data-ex="1" aria-label="Temizle">×</button></div>`;
  for(const c of ENCAT){const ids=c.it().filter(id=>!f||enrInfo(id).n.toLocaleLowerCase('tr').includes(f));if(f&&!ids.length)continue;const op=ENS.open[c.id]||f;
@@ -2801,12 +2801,12 @@ const H2SC=1.3,_ik={a:new V3(),e:new V3(),t:new V3(),v1:new V3(),v2:new V3(),q:n
 /* çift el silah: iki eli kabzaya getiren basit CCD IK (bekleme/yürümede önde korunma duruşu) */
 function ikCCD(ch,ef,T,n){const I=_ik;for(let it=0;it<n;it++)for(const b of ch){b.getWorldPosition(I.a);ef.getWorldPosition(I.e);I.v1.subVectors(I.e,I.a);I.v2.subVectors(T,I.a);if(I.v1.lengthSq()<1e-9||I.v2.lengthSq()<1e-9)continue;I.v1.normalize();I.v2.normalize();
  I.q.setFromUnitVectors(I.v1,I.v2);b.getWorldQuaternion(I.bq);b.parent.getWorldQuaternion(I.pq);b.quaternion.copy(I.pq.invert().multiply(I.q.multiply(I.bq)));b.updateMatrixWorld(true)}}
-const _ikv={sL:new V3(),sR:new V3(),f:new V3(),u:new V3(0,1,0),G:new V3(),A:new V3(),D:new V3(),o:new V3(),r:new V3(),wq:new THREE.Quaternion(),q:new THREE.Quaternion(),pq:new THREE.Quaternion(),hq:new THREE.Quaternion(),t:new V3()};
+const _ikv={sL:new V3(),sR:new V3(),f:new V3(),u:new V3(0,1,0),G:new V3(),A:new V3(),D:new V3(),o:new V3(),r:new V3(),wq:new THREE.Quaternion(),q:new THREE.Quaternion(),pq:new THREE.Quaternion(),hq:new THREE.Quaternion(),t:new V3(),R:new V3()};
 function ik2Tick(K,atk){const v=_ikv;K.m.updateMatrixWorld(true);
  K.chL[1].getWorldPosition(v.sL);K.chR[1].getWorldPosition(v.sR);K.chR[0].getWorldPosition(v.o);K.efR.getWorldPosition(v.r);const arm=v.sR.distanceTo(v.o)+v.o.distanceTo(v.r);
  K.m.getWorldQuaternion(v.wq);v.f.set(0,0,1).applyQuaternion(v.wq);v.f.y=0;v.f.normalize();
- if(!atk){v.G.addVectors(v.sL,v.sR).multiplyScalar(.5).addScaledVector(v.u,-.7*arm).addScaledVector(v.f,.62*arm).addScaledVector(v.r.subVectors(v.sR,v.sL),.12);ikCCD(K.chR,K.efR,v.G,5);
-  v.o.set(0,0,0);K.w.localToWorld(v.o);v.A.set(0,1,0);K.w.localToWorld(v.A).sub(v.o).normalize();v.D.copy(v.f).multiplyScalar(.55).addScaledVector(v.u,.85).normalize();
+ if(!atk){v.R.subVectors(v.sR,v.sL);v.R.y=0;v.R.normalize();v.G.addVectors(v.sL,v.sR).multiplyScalar(.5).addScaledVector(v.u,-.95*arm).addScaledVector(v.f,.55*arm).addScaledVector(v.R,.12*arm);ikCCD(K.chR,K.efR,v.G,5);
+  v.o.set(0,0,0);K.w.localToWorld(v.o);v.A.set(0,1,0);K.w.localToWorld(v.A).sub(v.o).normalize();v.D.copy(v.f).multiplyScalar(.45).addScaledVector(v.u,-.36).addScaledVector(v.R,.85).normalize();
   v.q.setFromUnitVectors(v.A,v.D);K.hand.getWorldQuaternion(v.hq);K.hand.parent.getWorldQuaternion(v.pq);K.hand.quaternion.copy(v.pq.invert().multiply(v.q.multiply(v.hq)));K.hand.updateMatrixWorld(true)}
  K.efR.getWorldPosition(v.r);v.o.set(0,0,0);K.w.localToWorld(v.o);v.A.set(0,1,0);K.w.localToWorld(v.A).sub(v.o);const ws=v.A.length();v.A.normalize();
  const pom=v.r.distanceTo(v.o),gap=.2*arm;v.t.copy(v.r).addScaledVector(v.A,pom>gap*1.3?-gap:gap);ikCCD(K.chL,K.efL,v.t,6)}
@@ -2929,34 +2929,122 @@ function mkHorse(king,at,gl){const g=new THREE.Group(),coat=std('#7a4a2a'),dark=
  g.scale.setScalar(HORSE_SC);const tg=new THREE.Group();scene.add(tg);
  return Object.assign({g,legs,hd,tail,body,blanket,king,key:king+at+(gl?'g':''),gl,gc,tg,tr:[],tt:0,T:0},B)}
 /* kedi binekler (kendi tasarımımız): aslan ve manul */
-function mkMechLion(king){const g=new THREE.Group(),F={flatShading:true};const mt=std('#7a7c84',Object.assign({metalness:.22,roughness:.55},F)),dk=std('#55575f',Object.assign({metalness:.2,roughness:.6},F)),mn=std('#686a72',Object.assign({metalness:.18,roughness:.6},F)),ey=std('#ffb030',{emissive:'#ff8a10',emissiveIntensity:2}),gold=std('#d9b45a',{metalness:.5,roughness:.4});
+function mkMechLion(king){const g=new THREE.Group();const fur=std('#f4b23a',{roughness:.7}),lt=std('#ffe4a6',{roughness:.75}),mn=std('#ec6a2a',{roughness:.8}),mn2=std('#cf4e1e',{roughness:.85}),ein=std('#f6a27a',{roughness:.8}),nose=std('#7a3a26',{roughness:.5}),eyeM=std('#141012',{roughness:.25}),hl=std('#ffffff',{emissive:'#ffffff',emissiveIntensity:.8}),brow=std('#c8642a'),mouth=std('#a83a3a'),gold=std('#d9b45a',{metalness:.5,roughness:.4});
  const add=(par,ge,m,x,y,z,rx=0,ry=0,rz=0,sx=1,sy=1,sz=1)=>{const o=new THREE.Mesh(ge,m);o.position.set(x,y,z);o.rotation.set(rx,ry,rz);o.scale.set(sx,sy,sz);o.castShadow=true;par.add(o);return o};
- const BX=(a,b,c)=>new THREE.BoxGeometry(a,b,c),disc=(par,x,y,z,r)=>{add(par,new THREE.CylinderGeometry(r,r,.07,14),dk,x,y,z,0,0,Math.PI/2);add(par,new THREE.TorusGeometry(r*.62,r*.12,6,14),mt,x+Math.sign(x||1)*.04,y,z,0,Math.PI/2,0)};
- /* gövde blokları */
- const body=add(g,BX(.74,.62,.62),mt,0,1.06,-.04);add(g,BX(.8,.7,.56),mt,0,1.1,.46,-.1);add(g,BX(.76,.64,.5),mt,0,1.06,-.56,.08);
- for(const sd of [-1,1]){for(const [z,h] of [[.46,.5],[-.04,.44],[-.56,.46]])add(g,BX(.04,h,.44),dk,sd*.41,1.06,z);disc(g,sd*.43,1.0,.5,.2);disc(g,sd*.42,1.0,-.58,.2)}
- add(g,BX(.5,.06,1.4),dk,0,1.4,-.05);
+ const SP=(r)=>new THREE.SphereGeometry(r,18,14);
+ /* gövde */
+ const body=add(g,new THREE.CapsuleGeometry(.4,.72,8,16),fur,0,1.0,-.1,Math.PI/2,0,0,.95,1,1);add(g,SP(.36),lt,0,.84,-.05,0,0,0,.85,.6,1.5);add(g,SP(.44),fur,0,1.1,.36,0,0,0,1,1,1);add(g,SP(.38),fur,0,1.02,-.5,0,0,0,1.05,.95,1);
  /* baş */
- const hd=new THREE.Group();hd.position.set(0,1.45,.95);hd.scale.setScalar(1.2);g.add(hd);
- add(hd,BX(.44,.38,.4),mt,0,0,0);add(hd,BX(.32,.22,.3),mt,0,-.06,.3,.1);add(hd,BX(.34,.06,.12),dk,0,.12,.2,.35);add(hd,BX(.26,.08,.28),dk,0,-.2,.24,.15);add(hd,BX(.12,.08,.08),dk,0,.0,.46);
- for(const sd of [-1,1]){add(hd,BX(.08,.03,.06),ey,sd*.12,.06,.21);add(hd,new THREE.ConeGeometry(.08,.16,4),mn,sd*.16,.24,-.05,0,Math.PI/4,sd*-.3);add(hd,new THREE.ConeGeometry(.02,.08,4),std('#e8e0d0'),sd*.07,-.17,.36,Math.PI)}
- /* sivri parçalı yele */
- for(const [rr,zz,n,ln] of [[.25,-.1,12,.3],[.3,-.24,13,.36],[.28,-.38,11,.32]])for(let i=0;i<n;i++){const a=i/n*Math.PI*2+zz*3;const sh=add(hd,new THREE.ConeGeometry(.13,ln,4),mn,Math.cos(a)*rr,Math.sin(a)*rr+.02,zz);sh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),new THREE.Vector3(Math.cos(a),Math.sin(a)+.25,-.75).normalize());sh.position.addScaledVector(new THREE.Vector3(Math.cos(a),Math.sin(a),0),ln*.35);sh.scale.set(1,1,.45)}
- for(let i=0;i<5;i++){const sh=add(g,new THREE.ConeGeometry(.12,.42,4),mn,(i%2?-1:1)*.14,1.0-i*.05,.78-i*.02,.6+i*.1,0,0,1,1,.5)}
- /* bacaklar: üst blok, eklem diski, alt blok, pençe */
- const legs=[];for(const [x,z,f] of [[-.27,.5,1],[.27,.5,1],[-.27,-.56,0],[.27,-.56,0]]){const pv=new THREE.Group();pv.position.set(x,.92,z);g.add(pv);
-  add(pv,BX(.22,.44,.26),mt,0,-.2,0);add(pv,BX(.18,.36,.2),mt,0,-.62,f?.02:-.02);disc(pv,Math.sign(x)*.12,-.44,0,.11);
-  add(pv,BX(.28,.12,.3),dk,0,-.86,.06);for(const t of [-1,0,1])add(pv,BX(.08,.09,.1),mt,t*.09,-.86,.24);legs.push(pv)}
- /* kuyruk: yukarı kıvrılan bölümler + dikenli topuz */
- const tail=new THREE.Group();tail.position.set(0,1.2,-.82);g.add(tail);let par=tail;
- for(let i=0;i<7;i++){const sg=new THREE.Group();sg.position.set(0,i?.13:0,i?-.02:0);sg.rotation.x=i?-.2:-.95;par.add(sg);add(sg,new THREE.CylinderGeometry(.05,.055,.14,8),i%2?dk:mt,0,.07,0);par=sg}
- const ball=new THREE.Group();ball.position.y=.2;par.add(ball);add(ball,new THREE.IcosahedronGeometry(.13,0),mt,0,0,0);
- const D=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1],[.7,.7,0],[-.7,.7,0],[.7,0,.7],[-.7,0,-.7],[0,.7,.7],[0,.7,-.7]];for(const d of D){const v=new THREE.Vector3(...d).normalize(),c=add(ball,new THREE.ConeGeometry(.045,.16,4),dk,v.x*.15,v.y*.15,v.z*.15);c.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),v)}
+ const hd=new THREE.Group();hd.position.set(0,1.62,.78);g.add(hd);
+ /* yele: arkada iki halka iri tutam + göğüs önlüğü + tepede kıvrık perçem */
+ for(const [rr,zz,n,m,sc] of [[.44,-.16,15,mn2,1.1],[.4,-.06,14,mn,1]])for(let i=0;i<n;i++){const a=i/n*Math.PI*2;add(hd,SP(.19*sc),m,Math.cos(a)*rr,Math.sin(a)*rr*1.02-.02,zz,0,0,a-Math.PI/2,1,1.55,.75)}
+ for(let i=0;i<5;i++)add(hd,SP(.2),i%2?mn2:mn,(i-2)*.16,-.5-Math.abs(i-2)*.04,-.08,0,0,(i-2)*.25,1,1.5,.8);
+ for(const [x,rz] of [[-.12,.5],[0,0],[.13,-.45]])add(hd,SP(.13),mn,x,.4,.1,-.4,0,rz,.8,1.5,.8);
+ add(hd,SP(.38),fur,0,0,.02,0,0,0,1,.95,.92);
+ for(const sd of [-1,1]){add(hd,SP(.12),fur,sd*.28,.3,.02,0,0,0,1,1,.5);add(hd,SP(.075),ein,sd*.28,.3,.06,0,0,0,1,1,.4);
+  add(hd,SP(.075),eyeM,sd*.14,.07,.31,0,0,0,1,1.15,.6);add(hd,SP(.024),hl,sd*.14+.025,.11,.355);add(hd,SP(.012),hl,sd*.14-.02,.04,.355);
+  add(hd,new THREE.CapsuleGeometry(.02,.09,4,8),brow,sd*.15,.2,.32,0,0,sd*(Math.PI/2+.25));
+  add(hd,SP(.13),lt,sd*.075,-.12,.3,0,0,0,1,.85,.8)}
+ add(hd,SP(.1),lt,0,-.22,.27,0,0,0,1,.7,.8);add(hd,SP(.065),nose,0,-.03,.4,0,0,0,1.35,.85,.8);add(hd,SP(.04),mouth,0,-.2,.36,0,0,0,1.4,.6,.6);
+ /* bacaklar: tombul, krem patili */
+ const legs=[];for(const [x,z,f] of [[-.24,.42,1],[.24,.42,1],[-.25,-.5,0],[.25,-.5,0]]){const pv=new THREE.Group();pv.position.set(x,.95,z);g.add(pv);
+  add(pv,new THREE.CapsuleGeometry(f?.13:.15,.48,6,12),fur,0,-.38,0);const pw=add(pv,SP(.16),lt,0,-.82,.05,0,0,0,1.05,.62,1.3);
+  for(const t of [-1,0,1])add(pv,SP(.055),lt,t*.08,-.84,.22,0,0,0,1,.9,1);if(!f)add(pv,SP(.2),fur,0,-.08,-.02,0,0,0,1,1.2,1.1);legs.push(pv)}
+ /* kuyruk */
+ const tail=new THREE.Group();tail.position.set(0,1.08,-.88);g.add(tail);let par=tail;
+ for(let i=0;i<8;i++){const sg=new THREE.Group();sg.position.set(0,i?.11:0,i?-.02:0);sg.rotation.x=i?-.16:-1.15;par.add(sg);add(sg,new THREE.CylinderGeometry(.035,.04,.12,8),fur,0,.06,0);par=sg}
+ add(par,SP(.09),mn2,0,.17,0,0,0,0,1,1.25,1);
  /* eyer */
- add(g,BX(.78,.05,.66),std(KING[king]?KING[king].c:'#a22'),0,1.44,-.02);add(g,BX(.5,.12,.46),std('#4a2a18'),0,1.5,-.02);add(g,new THREE.CylinderGeometry(.04,.05,.14,6),gold,0,1.61,.18);
+ add(g,new THREE.BoxGeometry(.7,.05,.6),std(KING[king]?KING[king].c:'#a22'),0,1.42,-.12);add(g,new THREE.BoxGeometry(.46,.12,.42),std('#4a2a18'),0,1.48,-.12);add(g,new THREE.CylinderGeometry(.04,.05,.14,6),gold,0,1.59,.06);
  g.scale.setScalar(HORSE_SC);const tg=new THREE.Group();scene.add(tg);
- return {g,legs,hd,tail,body,king,key:'lion'+king,gl:false,gc:'#ffffff',tg,tr:[],tt:0,T:0}}
-function mkCatMount(mt,king){if(mt==='lion')return mkMechLion(king);const g=new THREE.Group(),L=mt==='lion';const coat=std(L?'#c8923a':'#9a9086',{roughness:.9}),bel=std(L?'#ecc98e':'#d6cec2',{roughness:.95}),dk=std('#1c1410'),ey=std(L?'#ffcf4a':'#e8d040',{emissive:L?'#a06a10':'#8a7a10',emissiveIntensity:.5}),mn=std(L?'#6a3a14':'#7a7068',{roughness:1}),gold=std('#d9b45a',{metalness:.5,roughness:.4});
+ return {g,legs,hd,tail,body,king,key:'lion'+king,gl:false,gc:'#ffffff',tg,tr:[],tt:0,T:0,ry:1.54*HORSE_SC+SEAT_D}}
+/* güç aslanları (kendi tasarımımız): ortak gövde, varyanta göre kürk/yele/zırh/maske */
+const WLV={lw:{fur:'#e9e6df',fur2:'#c9c4ba',mn:'#f4f2ec',mn2:'#bdb7ad',st:'#3fe0d0',arm:'#cfd6dc',trim:'#e8c860',eye:'#5ff8ff',mask:0},
+ lg:{fur:'#8d8f94',fur2:'#5c5e64',mn:'#3c3e44',mn2:'#6c6e74',st:'#d8322a',arm:'#6f767e',trim:'#c9ced4',eye:'#ffb040',mask:0,spk:1},
+ lr:{fur:'#4a4448',fur2:'#2c282b',mn:'#2a2629',mn2:'#c0182a',st:'#d01a2a',arm:'#3a3236',trim:'#e0b440',eye:'#ffcf3a',mask:1},
+ lb:{fur:'#2e2624',fur2:'#1a1514',mn:'#1e1816',mn2:'#3a2c28',st:'#ff3a1a',arm:'#2a2224',trim:'#8a1a14',eye:'#ff3010',mask:0,spk:1,cr:1}};
+function mkWarLion(mt,king){const V=WLV[mt],g=new THREE.Group();
+ const fur=std(V.fur,{roughness:.85}),fur2=std(V.fur2,{roughness:.9}),mn=std(V.mn,{roughness:.95}),mn2=std(V.mn2,{roughness:.95}),arm=std(V.arm,{metalness:.6,roughness:.4}),trim=std(V.trim,{metalness:.7,roughness:.35}),
+  stM=std(V.st,{emissive:V.st,emissiveIntensity:V.cr?1.2:.5}),eyM=std(V.eye,{emissive:V.eye,emissiveIntensity:1.4}),fang=std('#f4efe0',{roughness:.4}),dk=std('#141012'),nose=std('#2a1a18');
+ const add=(par,ge,m,x,y,z,rx=0,ry=0,rz=0,sx=1,sy=1,sz=1)=>{const o=new THREE.Mesh(ge,m);o.position.set(x,y,z);o.rotation.set(rx,ry,rz);o.scale.set(sx,sy,sz);o.castShadow=true;par.add(o);return o};
+ const SP=r=>new THREE.SphereGeometry(r,16,12),CN=(r,h)=>new THREE.ConeGeometry(r,h,8);
+ /* gövde: geniş göğüs, ince bel */
+ const body=add(g,new THREE.CapsuleGeometry(.42,.95,8,16),fur,0,1.15,-.05,Math.PI/2,0,0,1,1,.95);add(g,SP(.5),fur,0,1.22,.45,0,0,0,1,1.05,1);add(g,SP(.42),fur2,0,1.12,-.6,0,0,0,1,.95,1);add(g,SP(.34),fur2,0,.86,0,0,0,0,.9,.5,1.8);
+ /* zırh: omuz plakaları, sırt örtüsü, göğüs plakası */
+ for(const sd of [-1,1]){const sh=add(g,new THREE.SphereGeometry(.34,14,10,0,Math.PI*2,0,Math.PI/2),arm,sd*.36,1.36,.42,0,0,sd*-.9,1,.7,1.15);add(g,new THREE.TorusGeometry(.3,.03,6,16,Math.PI),trim,sd*.4,1.34,.42,Math.PI/2,0,sd*-.9+Math.PI/2);
+  if(V.spk)for(let i=0;i<3;i++)add(g,CN(.05,.26),trim,sd*(.5+i*.02),1.5-i*.05,.3+i*.12,0,0,sd*-1.1);
+  for(let i=0;i<3;i++)add(g,new THREE.BoxGeometry(.04,.36-i*.06,.07),stM,sd*.43,1.0,-.2-i*.22,0,0,sd*.12)}
+ add(g,new THREE.BoxGeometry(.86,.06,.9),arm,0,1.58,-.12);add(g,new THREE.BoxGeometry(.9,.035,.94),trim,0,1.55,-.12);
+ for(const sd of [-1,1])add(g,new THREE.BoxGeometry(.04,.42,.78),arm,sd*.45,1.36,-.12,0,0,sd*.18);
+ add(g,new THREE.BoxGeometry(.5,.12,.42),std('#3a2216'),0,1.66,-.12);add(g,new THREE.BoxGeometry(.72,.04,.6),std(KING[king]?KING[king].c:'#a22'),0,1.62,-.12);
+ add(g,new THREE.CylinderGeometry(.04,.05,.16,6),trim,0,1.74,.08);
+ /* baş */
+ const hd=new THREE.Group();hd.position.set(0,1.62,1.0);g.add(hd);
+ add(hd,SP(.3),fur,0,0,0,0,0,0,1,.95,1.1);add(hd,new THREE.BoxGeometry(.3,.22,.34),fur,0,-.08,.26);add(hd,SP(.14),fur2,0,-.06,.42,0,0,0,1.2,.8,.9);add(hd,SP(.07),nose,0,0,.52,0,0,0,1.3,.8,.8);
+ const jaw=add(hd,new THREE.BoxGeometry(.24,.08,.3),fur2,0,-.24,.28,.15);add(hd,new THREE.BoxGeometry(.2,.04,.2),std('#6a1a1a'),0,-.19,.3);
+ for(const sd of [-1,1]){add(hd,CN(.025,.16),fang,sd*.08,-.24,.44,Math.PI,0,0);add(hd,CN(.018,.08),fang,sd*.08,-.18,.42,0,0,0);
+  add(hd,SP(.045),eyM,sd*.13,.08,.3,0,0,0,1.3,.7,.6);add(hd,new THREE.BoxGeometry(.14,.035,.06),dk,sd*.13,.13,.3,0,0,sd*-.3);
+  add(hd,SP(.07),fur2,sd*.2,.26,-.02,0,0,0,1,1.1,.5);
+  add(hd,new THREE.BoxGeometry(.03,.14,.02),stM,sd*.17,-.02,.34,0,0,sd*.35)}
+ if(V.mask){add(hd,new THREE.BoxGeometry(.38,.1,.26),trim,0,.18,.18,-.35);add(hd,new THREE.BoxGeometry(.1,.1,.34),trim,0,.08,.36,-.2);
+  for(const sd of [-1,1]){add(hd,new THREE.BoxGeometry(.06,.24,.2),trim,sd*.2,.04,.24,0,sd*.3,0);add(hd,CN(.04,.3),trim,sd*.18,.32,.04,-.6,0,sd*-.4)}
+  add(hd,CN(.05,.22),trim,0,.3,.2,-.9)}
+ /* yele: başın arkası, boyun ve göğse dökülen kalın tutamlar */
+ for(const [rr,zz,n,m] of [[.42,-.12,16,mn],[.36,-.02,13,mn2],[.48,-.28,18,mn]])for(let i=0;i<n;i++){const a=i/n*Math.PI*2;add(hd,CN(.11,.5),(i%4===0&&V.mn2)?mn2:m,Math.cos(a)*rr*.75,Math.sin(a)*rr*.8+.02,zz,Math.PI/2*-.3,0,a-Math.PI/2,1,1,1)}
+ for(let i=0;i<9;i++){const x=(i-4)*.09;add(g,CN(.12,.62),i%3===1?mn2:mn,x,1.22-Math.abs(i-4)*.02,.86-Math.abs(i-4)*.03,.25,0,Math.PI+x*.6)}
+ for(let i=0;i<7;i++)add(g,CN(.13,.5),i%2?mn2:mn,(i-3)*.11,1.62,.62-Math.abs(i-3)*.02,-1.9,0,(i-3)*.15);
+ /* bacaklar: kalın, pençeli, zırhlı bilekler */
+ const legs=[];for(const [x,z,f] of [[-.28,.48,1],[.28,.48,1],[-.28,-.62,0],[.28,-.62,0]]){const pv=new THREE.Group();pv.position.set(x,1.02,z);g.add(pv);
+  add(pv,new THREE.CapsuleGeometry(f?.15:.17,.55,6,12),fur,0,-.42,0);if(!f)add(pv,SP(.24),fur,0,-.06,-.04,0,0,0,1,1.25,1.15);else add(pv,SP(.2),fur,0,-.04,.02,0,0,0,1,1.2,1);
+  add(pv,new THREE.CylinderGeometry(.15,.17,.16,10),arm,0,-.66,0);add(pv,new THREE.TorusGeometry(.16,.02,6,14),trim,0,-.6,0,Math.PI/2);
+  add(pv,SP(.16),fur2,0,-.92,.06,0,0,0,1.05,.55,1.3);for(const t of [-1,0,1])add(pv,CN(.025,.1),fang,t*.07,-.96,.24,Math.PI/2);legs.push(pv)}
+ /* kuyruk */
+ const tail=new THREE.Group();tail.position.set(0,1.22,-.95);g.add(tail);let par=tail;
+ for(let i=0;i<7;i++){const sg=new THREE.Group();sg.position.set(0,i?.13:0,0);sg.rotation.x=i?.14:-2.2;par.add(sg);add(sg,new THREE.CylinderGeometry(.035,.045,.14,8),fur,0,.07,0);par=sg}
+ add(par,CN(.09,.26),mn2,0,.2,0);
+ g.scale.setScalar(HORSE_SC*.95);const tg=new THREE.Group();scene.add(tg);
+ const o={g,legs,hd,tail,body,king,key:mt+king,gl:false,gc:'#ffffff',tg,tr:[],tt:0,T:0,ry:1.72*HORSE_SC*.95+SEAT_D};
+ if(V.cr){const sp=glowSprite(V.st,.9);sp.position.set(0,1.62,1.3);g.add(sp)}
+ return o}
+/* savaş mamutu (kendi tasarımımız): beyaz kürk, zırh örtüsü, kristal dişler, fener */
+function mkMammoth(king){const g=new THREE.Group();
+ const fur=std('#d8d4cc',{roughness:1}),fur2=std('#a9a39a',{roughness:1}),skin=std('#6e5a52',{roughness:.9}),arm=std('#2a2e3a',{metalness:.6,roughness:.4}),cap=std('#1f7a3a',{roughness:.6}),capd=std('#11502a',{roughness:.7}),
+  red=std('#a8202a',{roughness:.6}),trim=std('#c9a24a',{metalness:.7,roughness:.35}),tusk=std('#b04aff',{emissive:'#7a20c8',emissiveIntensity:.7,roughness:.3}),gem=std('#d070ff',{emissive:'#b040ff',emissiveIntensity:1.3}),eyM=std('#ffcf40',{emissive:'#c08010',emissiveIntensity:1}),lamp=std('#ff3a2a',{emissive:'#ff2a10',emissiveIntensity:1.6});
+ const add=(par,ge,m,x,y,z,rx=0,ry=0,rz=0,sx=1,sy=1,sz=1)=>{const o=new THREE.Mesh(ge,m);o.position.set(x,y,z);o.rotation.set(rx,ry,rz);o.scale.set(sx,sy,sz);o.castShadow=true;par.add(o);return o};
+ const SP=r=>new THREE.SphereGeometry(r,16,12),CN=(r,h,n=8)=>new THREE.ConeGeometry(r,h,n);
+ /* gövde + sarkık kürk */
+ const body=add(g,SP(.8),fur,0,1.55,0,0,0,0,1,.9,1.35);add(g,SP(.6),fur,0,1.75,.55,0,0,0,1.1,1,1);
+ for(let i=0;i<22;i++){const a=i/22*Math.PI*2;add(g,CN(.17,.6),i%2?fur:fur2,Math.cos(a)*.72,1.0,Math.sin(a)*1.0,Math.PI,0,0,1,1,1)}
+ /* zırh örtüsü: sırt, yan paneller, desen şeritleri */
+ add(g,new THREE.SphereGeometry(.84,18,10,0,Math.PI*2,0,Math.PI*.42),cap,0,1.6,0,0,0,0,1.02,1,1.38);
+ for(const sd of [-1,1]){const pn=add(g,new THREE.BoxGeometry(.05,.62,1.5),capd,sd*.8,1.45,0,0,0,sd*.12);
+  for(let i=0;i<5;i++)add(g,new THREE.BoxGeometry(.03,.07,1.4),i%2?trim:red,sd*.83,1.22+i*.12,0,0,0,sd*.12);
+  add(g,new THREE.BoxGeometry(.04,.62,.05),trim,sd*.82,1.45,.76,0,0,sd*.12);add(g,new THREE.BoxGeometry(.04,.62,.05),trim,sd*.82,1.45,-.76,0,0,sd*.12)}
+ add(g,new THREE.BoxGeometry(.9,.05,.08),trim,0,2.14,.2);add(g,new THREE.BoxGeometry(.9,.05,.08),trim,0,2.14,-.45);
+ /* eyer ve sırttaki boynuzlu muska */
+ add(g,new THREE.BoxGeometry(.78,.05,.62),std(KING[king]?KING[king].c:'#a22'),0,2.2,-.12);add(g,new THREE.BoxGeometry(.5,.12,.42),std('#3a2216'),0,2.26,-.12);
+ add(g,new THREE.BoxGeometry(.3,.36,.12),arm,0,2.38,-.5);add(g,SP(.06),gem,0,2.42,-.43);for(const sd of [-1,1])add(g,CN(.04,.24),trim,sd*.13,2.62,-.5,0,0,sd*-.35);
+ /* fener: sol önden uzanan direk + zincir + kırmızı camlı fener */
+ add(g,new THREE.CylinderGeometry(.035,.035,1.2,6),skin,-.55,2.4,.35,.75,0,.55);const ln=new THREE.Group();ln.position.set(-.95,2.55,.85);g.add(ln);
+ add(ln,new THREE.CylinderGeometry(.01,.01,.25,4),arm,0,-.12,0);add(ln,CN(.13,.12,6),arm,0,-.3,0);add(ln,new THREE.CylinderGeometry(.1,.08,.26,6),lamp,0,-.48,0);add(ln,CN(.1,.1,6),arm,0,-.66,0,Math.PI);
+ for(let i=0;i<6;i++){const a=i/6*Math.PI*2;add(ln,new THREE.BoxGeometry(.02,.28,.02),arm,Math.cos(a)*.1,-.48,Math.sin(a)*.1)}const lg=glowSprite('#ff4020',.7);lg.position.set(0,-.48,0);ln.add(lg);
+ /* baş: kubbe, küçük kulaklar, alın zırhı, hortum, kristal dişler */
+ const hd=new THREE.Group();hd.position.set(0,1.85,1.05);g.add(hd);
+ add(hd,SP(.42),fur,0,0,0,0,0,0,1,1.05,.95);add(hd,SP(.3),fur,0,.3,-.05);for(const sd of [-1,1]){add(hd,SP(.18),skin,sd*.36,.02,-.12,0,0,0,.4,1,1);add(hd,SP(.04),eyM,sd*.22,.06,.34)}
+ add(hd,new THREE.BoxGeometry(.44,.36,.08),arm,0,.18,.38,-.25);add(hd,new THREE.TorusGeometry(.1,.02,6,12),trim,0,.2,.43,-.25);add(hd,SP(.05),gem,0,.2,.44);
+ let tr=new THREE.Group();tr.position.set(0,-.15,.36);hd.add(tr);for(let i=0;i<9;i++){const sg=new THREE.Group();sg.position.y=i?-.15:0;sg.rotation.x=i?(i<6?.12:-.28):.2;tr.add(sg);add(sg,new THREE.CylinderGeometry(.11-i*.008,.12-i*.008,.17,10),i%2?skin:std('#5e4c46'),0,-.07,0);tr=sg}
+ for(const sd of [-1,1]){let tp=new THREE.Group();tp.position.set(sd*.2,-.22,.28);tp.rotation.set(.9,0,sd*.25);hd.add(tp);
+  for(let i=0;i<8;i++){const sg=new THREE.Group();sg.position.y=i?.17:0;sg.rotation.set(i?-.2:0,0,sd*(i?.1:0));tp.add(sg);add(sg,new THREE.CylinderGeometry(.07-i*.008,.08-i*.008,.18,8),tusk,0,.09,0);if(i===3||i===5)add(sg,CN(.03,.14),tusk,sd*.07,.08,0,0,0,sd*-1.3);tp=sg}
+  add(tp,CN(.025,.18),tusk,0,.24,0)}
+ /* bacaklar: sütun gibi, zırhlı bilekler, mor taşlar */
+ const legs=[];for(const [x,z] of [[-.45,.6],[.45,.6],[-.45,-.65],[.45,-.65]]){const pv=new THREE.Group();pv.position.set(x,1.25,z);g.add(pv);
+  add(pv,new THREE.CapsuleGeometry(.24,.7,6,12),fur,0,-.55,0);add(pv,new THREE.CylinderGeometry(.27,.3,.34,10),arm,0,-.95,0);add(pv,new THREE.CylinderGeometry(.24,.27,.22,10),capd,0,-.7,0);
+  add(pv,new THREE.OctahedronGeometry(.07),gem,0,-.92,.29);add(pv,new THREE.CylinderGeometry(.28,.28,.08,10),skin,0,-1.21,0);legs.push(pv)}
+ /* kuyruk */
+ const tail=new THREE.Group();tail.position.set(0,1.75,-1.05);g.add(tail);add(tail,new THREE.CylinderGeometry(.04,.05,.5,6),skin,0,-.2,-.06,.3);add(tail,CN(.08,.2),fur2,0,-.48,-.12,Math.PI);
+ const SC=HORSE_SC*.92;g.scale.setScalar(SC);const tgr=new THREE.Group();scene.add(tgr);
+ return {g,legs,hd,tail,body,king,key:'manul'+king,gl:false,gc:'#ffffff',tg:tgr,tr:[],tt:0,T:0,ry:2.32*SC+SEAT_D}}
+function mkCatMount(mt,king){if(WLV[mt])return mkWarLion(mt,king);if(mt==='manul')return mkMammoth(king);if(mt==='lion')return mkMechLion(king);const g=new THREE.Group(),L=mt==='lion';const coat=std(L?'#c8923a':'#9a9086',{roughness:.9}),bel=std(L?'#ecc98e':'#d6cec2',{roughness:.95}),dk=std('#1c1410'),ey=std(L?'#ffcf4a':'#e8d040',{emissive:L?'#a06a10':'#8a7a10',emissiveIntensity:.5}),mn=std(L?'#6a3a14':'#7a7068',{roughness:1}),gold=std('#d9b45a',{metalness:.5,roughness:.4});
  const add=(par,ge,mt2,x,y,z,rx=0,ry=0,rz=0,sx=1,sy=1,sz=1)=>{const o=new THREE.Mesh(ge,mt2);o.position.set(x,y,z);o.rotation.set(rx,ry,rz);o.scale.set(sx,sy,sz);o.castShadow=true;par.add(o);return o};
  const W=L?1:1.12;
  const body=add(g,new THREE.CapsuleGeometry(.36,.9,6,12),coat,0,1.02,0,Math.PI/2,0,0,W,1,1);add(g,new THREE.SphereGeometry(.36,12,10),bel,0,.86,.05,0,0,0,W*.9,.6,1.4);add(g,new THREE.SphereGeometry(.42,12,10),coat,0,1.08,.5,0,0,0,W,1,1);
@@ -3020,7 +3108,7 @@ function horseSync(M,dt,e){const me=e===P,on=rides(e);let H=me?HORSE:PH.get(e);
  H.g.visible=true;H.g.position.copy(M.root.position);H.g.rotation.set(0,M.hd,0);const ph=M.ph*.7,a=.75*M.mv;
  H.legs[0].rotation.x=Math.sin(ph)*a;H.legs[3].rotation.x=Math.sin(ph)*a;H.legs[1].rotation.x=Math.sin(ph+Math.PI)*a;H.legs[2].rotation.x=Math.sin(ph+Math.PI)*a;
  const bob=Math.abs(Math.sin(ph))*.08*M.mv;H.g.position.y+=bob;H.hd.rotation.x=Math.sin(ph*2)*.08*M.mv+Math.sin(T*1.5)*.03;H.tail.rotation.x=.2+Math.sin(T*2+ph)*.15;H.tail.rotation.z=Math.sin(T*1.3)*.15;
- M.root.position.y+=RIDE_Y+bob}
+ M.root.position.y+=(H.ry||RIDE_Y)+bob}
 const _hv=new V3();
 function horseFx(H,M,dt,on){H.T+=dt;const T2=H.T;on=on&&H.g.visible;
  if(H.sp){H.sp.material.opacity=.35+.15*Math.sin(T2*4);H.ring.rotation.y=T2*.5;H.ring.material.opacity=.6+.25*Math.sin(T2*2.5);H.hf.forEach((s,i)=>s.material.opacity=.6+.4*Math.sin(T2*6+i));
