@@ -922,16 +922,24 @@ const RDEF=[
   sky:{top:[.1,.09,.18],hor:[.36,.33,.46],fog:'#4a4658',fogN:30,fogF:150,hemi:['#b0a8d8','#1a1a2a'],sun:1.3}}];
 for(const R0 of RDEF){const D=(R0.lv[1]-R0.lv[0])/(1250*WS);MAPS[R0.id]=Object.assign({},R0,{lvl:d=>clamp(Math.round(R0.lv[0]+(d-380)*D),R0.lv[0],R0.lv[1]),
  houses:()=>HOUSE4(R0.houses[0],R0.houses[1]),npcs:[{x:CX-120,y:CY+20,n:R0.np[0],role:'shop',robe:'#2f6b5a',trim:'#d9b45a',hair:'#1b1210',dir:1},{x:CX,y:CY-110,n:R0.np[1],role:'tele',robe:R0.embC,trim:'#d9b45a',hair:'#d8d8d8',dir:1}]})}
-const DWALLS=()=>{const L=[],t=40,dh=110,add=(x,y,w,h,k)=>L.push({x,y,w,h,c:'#3a3230',wall:k||1});
- for(const s of [380,800,1200]){const len=s+t/2-dh,c=(dh+s+t/2)/2;for(const g of [-1,1]){add(CX+g*c,CY-s,len,t);add(CX+g*c,CY+s,len,t);add(CX-s,CY+g*c,t,len);add(CX+s,CY+g*c,t,len)}}
- /* odalar: halkalar arasındaki bantları ara duvarlarla 8 odaya böl, her ara duvarda kapı */
- for(const [si,so] of [[380,800],[800,1200],[1200,1580]]){const g2=90,pl=(so-si)/2-g2,m1=si+pl/2,m2=so-pl/2;for(const a of [-1,1])for(const b of [-1,1])for(const m of [m1,m2]){add(CX+a*si,CY+b*m,t,pl);add(CX+b*m,CY+a*si,pl,t)}}
- const seen=new Set();for(const [a,b] of [[590,300],[590,590],[1000,500],[1000,1000],[1390,700],[1390,1390]])for(const [x,y] of [[a,b],[b,a]])for(const sx of [-1,1])for(const sy of [-1,1]){const X=x*sx,Y=y*sy,k=X+','+Y;if(seen.has(k))continue;seen.add(k);add(CX+X,CY+Y,56,56,2)}
+const DWALLS=()=>{const L=[],t=40,add=(x,y,w,h,k)=>L.push({x,y,w,h,c:'#3a3230',wall:k||1});L.tor=[];
+ /* labirent: 10x10 hücre, tohumlu derinlik-öncelikli oyma + birkaç ek geçit */
+ let sd=((typeof MAP!=='undefined'&&MAP&&MAP.seed)||70707)>>>0;const rnd=()=>{sd=(sd+0x6D2B79F5)>>>0;let q=sd;q=Math.imul(q^q>>>15,q|1);q^=q+Math.imul(q^q>>>7,q|61);return ((q^q>>>14)>>>0)/4294967296};
+ const N=10,C=316,X0=CX-1580,Y0=CY-1580,id=(i,j)=>j*N+i;
+ const E=new Set(),ek=(a,b)=>a<b?a+'_'+b:b+'_'+a,open=(a,b)=>E.add(ek(a,b));
+ const merge=[[4,4,5,4],[4,5,5,5],[4,4,4,5],[5,4,5,5],[4,0,5,0],[4,5,4,6],[5,5,5,6],[4,6,5,6]];
+ for(const [a,b,c,d] of merge)open(id(a,b),id(c,d));
+ const vis=new Uint8Array(N*N),st=[id(4,4)];vis[id(4,4)]=1;
+ while(st.length){const cur=st[st.length-1],ci=cur%N,cj=(cur/N)|0,nb=[];for(const [di,dj] of [[1,0],[-1,0],[0,1],[0,-1]]){const ni=ci+di,nj=cj+dj;if(ni<0||nj<0||ni>=N||nj>=N)continue;const k=id(ni,nj);if(!vis[k])nb.push(k)}
+  if(!nb.length){st.pop();continue}const k=nb[(rnd()*nb.length)|0];open(cur,k);vis[k]=1;st.push(k)}
+ for(let j=0;j<N;j++)for(let i=0;i<N;i++){for(const [di,dj] of [[1,0],[0,1]]){const ni=i+di,nj=j+dj;if(ni>=N||nj>=N)continue;const a=id(i,j),b=id(ni,nj);if(E.has(ek(a,b)))continue;if(rnd()<.1){open(a,b);continue}
+   if(di){const x=X0+(i+1)*C,y=Y0+j*C+C/2;add(x,y,t,C+t);if(rnd()<.35)L.tor.push([x+(rnd()<.5?-30:30),y+(rnd()-.5)*120])}
+   else{const x=X0+i*C+C/2,y=Y0+(j+1)*C;add(x,y,C+t,t);if(rnd()<.35)L.tor.push([x+(rnd()-.5)*120,y+(rnd()<.5?-30:30)])}}}
  const DB=1600;for(const [x,y,w,h] of [[CX,CY-DB+20,2*DB,40],[CX,CY+DB-20,2*DB,40],[CX-DB+20,CY,40,2*DB],[CX+DB-20,CY,40,2*DB]])add(x,y,w,h,3);return L};
 MAPS.dungeon={n:'Unutulmuş Zindan',seed:70707,lv:[50,90],wm:[80,22],sq:1,noRival:1,boss:{t:'dboss',x:CX,y:CY-1420,w:'Taht Odası'},
  zn:['Zindan Girişi','Kat 1 · Kemik Salonları','Kat 2 · Zincir Odaları','Kat 3 · Taht Odası'],zm:[[],['iskel','mummy','swolf'],['ghost','wraith','fimp','iskel'],['fogre','glord','wraith','fmage']],
  lvl:d=>clamp(Math.round(50+(d-380)*40/1120),50,90),
- d:'Dağların altına gömülmüş eski bir zindan. Kapılarla birbirine bağlanan taş odalardan oluşan üç kat vardır; en dipteki Taht Odası’nda Kara Taht Efendisi bekler. Sv. 50–90.',
+ d:'Dağların altına gömülmüş eski bir zindan. Dolambaçlı taş koridorlardan oluşan bir labirenttir; derinleştikçe yaratıklar güçlenir; en dipteki Taht Odası’nda Kara Taht Efendisi bekler. Sv. 50–90.',
  houses:DWALLS,plaster:'#4a4440',gate:'#3a3434',emb:'Z',embC:'#7a1a1a',
  npcs:[{x:CX-120,y:CY+20,n:'Zindan Tüccarı Oboro',role:'shop',robe:'#3a2a2a',trim:'#d9b45a',hair:'#1b1210',dir:1},{x:CX,y:CY-110,n:'Zindan Bekçisi Kuro',role:'tele',robe:'#5a1a1a',trim:'#d9b45a',hair:'#d8d8d8',dir:1}],
  ponds:[],tree:()=>'dead',edge:()=>'dead',treeN:0,
@@ -944,7 +952,7 @@ MAPS.lair=Object.assign({},MAPS.dungeon,{n:'Kızıl Ejderha İni',seed:80808,lv:
  npcs:[{x:CX,y:CY-110,n:'Mühür Bekçisi Enma',role:'lairx',robe:'#6a1010',trim:'#ffb040',hair:'#d8d8d8',dir:1}],
  pal:{g1:'#3a2420',g2:'#4a2c24',r2:'#5a2018',a2:.5,r3:'#3a120c',a3:.55,dirt:'#4a2a20',plaza:'#5e3a2c',mud:'#2a1410',rock:'#3a201a'},mm:['#6a3a2c','#4a2418','#3a1610','#2a0c08'],
  sky:{top:[.08,.02,.02],hor:[.35,.12,.06],fog:'#3a1208',fogN:45,fogF:180,hemi:['#ffd0a0','#3a1008'],sun:1.6}});
-MAPS.dungeon.npcs=MAPS.dungeon.npcs.concat([{x:CX-1470,y:CY-1300,n:'Mühürlü Oda Bekçisi Enma',role:'lairg',robe:'#6a1010',trim:'#ffb040',hair:'#d8d8d8',dir:1}]);
+MAPS.dungeon.npcs=MAPS.dungeon.npcs.concat([{x:CX-1422,y:CY-1330,n:'Mühürlü Oda Bekçisi Enma',role:'lairg',robe:'#6a1010',trim:'#ffb040',hair:'#d8d8d8',dir:1}]);
 const MKW=900,MKN=[{n:'Silahçı Gin',k:'w',robe:'#6a2a1a',d:'Sınıfına uygun silahlar'},{n:'Zırhçı Ayu',k:'a',robe:'#3a4a6a',d:'Zırh, kask ve kalkan'},{n:'Kuyumcu Ren',k:'j',robe:'#6a4a8a',d:'Kolye ve ayakkabı'},{n:'Malzemeci Doku',k:'m',robe:'#4a6a3a',d:'Cevher, mühür, kitap ve kristal'}];
 const MKPOS=[[-300,-300],[300,-300],[-300,300],[300,300]];
 MAPS.market={n:'Pazar Meydanı',seed:55501,lv:[1,120],wm:[31,70],safe:1,noRival:1,mk:1,zn:['Pazar Meydanı','Pazar Meydanı','Pazar Meydanı','Pazar Meydanı'],zm:[[],[],[],[]],lvl:()=>1,
@@ -1007,7 +1015,7 @@ const WFC={x:CX+Math.cos(-.75)*1170*WS,y:CY+Math.sin(-.75)*1170*WS};
 function genMapData(){sd=MAP.seed;trees.length=lanterns.length=lotus.length=PONDS.length=houses.length=NPCS.length=FIRES.length=solids.length=paths.length=0;
  if(MAP.arena){AR.x=420;AR.y=420}else{AR.x=-99999;AR.y=-99999}
  for(const o of MAP.ponds)PONDS.push(Object.assign({},o));POND=PONDS.find(o=>o.bonus)||null;
- houses.push(...MAP.houses());PORTALS.length=0;PORTALS.push(...portalsFor(MAPID));
+ {const hl=MAP.houses();houses.push(...hl);houses.tor=hl.tor||null}PORTALS.length=0;PORTALS.push(...portalsFor(MAPID));
  for(const n of MAP.npcs)NPCS.push(Object.assign({kind:'npc'},n));
  for(const O of PONDS){const F=O.fisher;if(!F)continue;let x=F.x,y=F.y;if(x==null){let dx=CX-O.x,dy=CY-O.y;const l=Math.hypot(dx,dy)||1;dx/=l;dy/=l;const k=1/Math.sqrt((dx/O.rx)**2+(dy/O.ry)**2);x=Math.round(O.x+dx*(k+55));y=Math.round(O.y+dy*(k+55))}
   NPCS.push({kind:'npc',x,y,n:F.n,role:'fish',robe:F.robe||'#3d5a6a',trim:'#c9a66b',hair:F.hair||'#2a1a10',dir:F.dir||1})}
@@ -2328,7 +2336,7 @@ function mkStatics(){statics=new THREE.Group();mapRoot.add(statics);{const wood=
    const H=h.wall===3?6:5.4;P2.push(part(new THREE.BoxGeometry(w+.3,.5,d+.3),'#2a2624',M4(x,.25,z)),part(new THREE.BoxGeometry(w,H,d),wc[wi++%3],M4(x,H/2,z)));
    const L=Math.max(w,d),n=Math.floor(L/2.4),hx=w>d;for(let i=0;i<n;i++){const o=-L/2+1.2+i*2.4;if(i%2)continue;P2.push(part(new THREE.BoxGeometry(hx?1.1:w+.1,.6,hx?d+.1:1.1),'#3a3432',M4(x+(hx?o:0),H+.3,z+(hx?0:o))))}}
   if(P2.length){const mg=mergeGeometries(P2),mm=new THREE.Mesh(mg,seeThrough(new THREE.MeshStandardMaterial({vertexColors:true,flatShading:true,roughness:.95})));mm.castShadow=true;mm.receiveShadow=true;statics.add(mm)}
-  if(MAP.sq){const fl=std('#ffb347',{emissive:'#ff7a1a',emissiveIntensity:2.2}),ir=std('#2a2626');for(const s of [380,800,1200])for(const [ax,ay] of [[1,0],[-1,0],[0,1],[0,-1]])for(const o of [-1,1]){const px=CX+ax*s+(ay?o*130:0),py=CY+ay*s+(ax?o*130:0);const g=new THREE.Group();g.position.set(px*S3,0,py*S3);statics.add(g);box(g,.25,1.2,.25,ir,0,3.2,0);box(g,.4,.35,.4,fl,0,3.95,0);const sp=glowSprite('#ff9a40',3.2);sp.position.y=4.1;g.add(sp)}}}
+  if(MAP.sq){const fl=std('#ffb347',{emissive:'#ff7a1a',emissiveIntensity:2.2}),ir=std('#2a2626');const TP=houses.tor||MAP._tor||[];for(const [px,py] of TP){const g=new THREE.Group();g.position.set(px*S3,0,py*S3);statics.add(g);box(g,.25,1.2,.25,ir,0,3.2,0);box(g,.4,.35,.4,fl,0,3.95,0);const sp=glowSprite('#ff9a40',3.2);sp.position.y=4.1;g.add(sp)}}}
  for(const h of houses){if(h.wall)continue;const g=new THREE.Group(),w=h.w*S3,d=h.h*S3;g.position.set(h.x*S3,0,h.y*S3);statics.add(g);
   box(g,w+.6,.5,d+.6,stoneM,0,.25,0);box(g,w,2.8,d,plaster,0,1.9,0);
   for(const x of [-w/2,-w/6,w/6,w/2])for(const z of [-d/2,d/2])box(g,.24,2.9,.24,wood,x,1.95,z);
@@ -3435,7 +3443,7 @@ function mkMarket3D(){for(const n of NPCS){if(n.role!=='market')continue;const d
   const g=mkStallMesh(MKN[n.mi].robe,false);g.position.set(x*S3,hgt(x,y),y*S3);g.rotation.y=Math.atan2(dx,dy);statics.add(g);solids.push({x,y,r:20})}
  const rug=std('#8a2a2a',{roughness:1}),r2=std('#d9b45a',{roughness:1});
  for(const [x,y] of [[CX-560,CY],[CX+560,CY],[CX,CY+560],[CX,CY-560]]){const m=box(statics,6,.04,4,rug,x*S3,hgt(x,y)+.03,y*S3);m.castShadow=false;const m2=box(statics,5,.05,3,r2,x*S3,hgt(x,y)+.04,y*S3);m2.castShadow=false}}
-function openNpc(n){if(n.role==='pstall'){MK.tab='list';MK.sel='d'+n.u;MK.sig='';$('market').hidden=false;renderMarket(true);return}if(n.role==='market'){MK.tab='list';MK.sel='n'+n.mi;MK.sig='';renderMarket(true);$('market').hidden=false;return}const W0=$(n.role),h2=W0&&W0.querySelector('h2');if(h2&&h2.firstChild&&h2.firstChild.nodeType===3&&n.role!=='fish')h2.firstChild.nodeValue=n.n+' ';if(n.role==='tele'){teleNpc=n;renderTele();W0.hidden=false;return}if(n.role==='lairg'){if(P.lvl<75){log(n.n+': “Mühürlü Oda yalnızca 75. seviye ve üstüne açılır.”','#ff8a8a');return}log(n.n+': “Kor Kanatlı Ejderha’nın inine iniyorsun. Dikkatli ol!”','#ffb36a');setMap('lair',CX,CY+90);return}if(n.role==='lairx'){log(n.n+': “Zindanın Mühürlü Odası’na dönüyorsun.”','#ffb36a');setMap('dungeon',CX-1470,CY-1240);return}if(n.role==='forge'){$('forge').hidden=false;renderForge();return}$(n.role).hidden=false;if(n.role==='fish'){fishNpc=n;renderFish()}else if(n.role==='shop')renderShop();else if(n.role==='smith')renderSmith();else renderArena()}
+function openNpc(n){if(n.role==='pstall'){MK.tab='list';MK.sel='d'+n.u;MK.sig='';$('market').hidden=false;renderMarket(true);return}if(n.role==='market'){MK.tab='list';MK.sel='n'+n.mi;MK.sig='';renderMarket(true);$('market').hidden=false;return}const W0=$(n.role),h2=W0&&W0.querySelector('h2');if(h2&&h2.firstChild&&h2.firstChild.nodeType===3&&n.role!=='fish')h2.firstChild.nodeValue=n.n+' ';if(n.role==='tele'){teleNpc=n;renderTele();W0.hidden=false;return}if(n.role==='lairg'){if(P.lvl<75){log(n.n+': “Mühürlü Oda yalnızca 75. seviye ve üstüne açılır.”','#ff8a8a');return}log(n.n+': “Kor Kanatlı Ejderha’nın inine iniyorsun. Dikkatli ol!”','#ffb36a');setMap('lair',CX,CY+90);return}if(n.role==='lairx'){log(n.n+': “Zindanın Mühürlü Odası’na dönüyorsun.”','#ffb36a');setMap('dungeon',CX-1422,CY-1460);return}if(n.role==='forge'){$('forge').hidden=false;renderForge();return}$(n.role).hidden=false;if(n.role==='fish'){fishNpc=n;renderFish()}else if(n.role==='shop')renderShop();else if(n.role==='smith')renderSmith();else renderArena()}
 
 const slotInner=it=>it?`<img src="${iconOf(it)}" alt="" style="--tc:${isGear(it)?TIERC[it.t]+'88':'transparent'}">${it.plus?`<b class="pl">+${it.plus}</b>`:''}${it.count>1?`<i class="ct">${it.count}</i>`:''}`:'';
 let sel=null;
