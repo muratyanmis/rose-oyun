@@ -2851,8 +2851,8 @@ const _ikv={sL:new V3(),sR:new V3(),f:new V3(),u:new V3(0,1,0),G:new V3(),A:new 
 function ik2Tick(K,atk){const v=_ikv;K.m.updateMatrixWorld(true);
  K.chL[1].getWorldPosition(v.sL);K.chR[1].getWorldPosition(v.sR);K.chR[0].getWorldPosition(v.o);K.efR.getWorldPosition(v.r);const arm=v.sR.distanceTo(v.o)+v.o.distanceTo(v.r);
  K.m.getWorldQuaternion(v.wq);v.f.set(0,0,1).applyQuaternion(v.wq);v.f.y=0;v.f.normalize();
- if(!atk){v.R.subVectors(v.sR,v.sL);v.R.y=0;v.R.normalize();v.G.addVectors(v.sL,v.sR).multiplyScalar(.5).addScaledVector(v.u,-.95*arm).addScaledVector(v.f,.55*arm).addScaledVector(v.R,.12*arm);ikCCD(K.chR,K.efR,v.G,5);
-  v.o.set(0,0,0);K.w.localToWorld(v.o);v.A.set(0,1,0);K.w.localToWorld(v.A).sub(v.o).normalize();if(K.sp)v.D.copy(v.f).multiplyScalar(.8).addScaledVector(v.u,.35).addScaledVector(v.R,-.35).normalize();else v.D.copy(v.f).multiplyScalar(.45).addScaledVector(v.u,-.36).addScaledVector(v.R,.85).normalize();
+ if(!atk){v.R.subVectors(v.sR,v.sL);v.R.y=0;v.R.normalize();v.G.addVectors(v.sL,v.sR).multiplyScalar(.5).addScaledVector(v.u,(K.sp?-.95:-.78)*arm).addScaledVector(v.f,.55*arm).addScaledVector(v.R,.12*arm);ikCCD(K.chR,K.efR,v.G,5);
+  v.o.set(0,0,0);K.w.localToWorld(v.o);v.A.set(0,1,0);K.w.localToWorld(v.A).sub(v.o).normalize();if(K.sp)v.D.copy(v.f).multiplyScalar(.8).addScaledVector(v.u,.35).addScaledVector(v.R,-.35).normalize();else v.D.copy(v.f).multiplyScalar(.6).addScaledVector(v.u,.32).addScaledVector(v.R,.72).normalize();
   v.q.setFromUnitVectors(v.A,v.D);K.hand.getWorldQuaternion(v.hq);K.hand.parent.getWorldQuaternion(v.pq);K.hand.quaternion.copy(v.pq.invert().multiply(v.q.multiply(v.hq)));K.hand.updateMatrixWorld(true)}
  K.efR.getWorldPosition(v.r);v.o.set(0,0,0);K.w.localToWorld(v.o);v.A.set(0,1,0);K.w.localToWorld(v.A).sub(v.o);const ws=v.A.length();v.A.normalize();
  const pom=v.r.distanceTo(v.o),gap=.2*arm;v.t.copy(v.r).addScaledVector(v.A,pom>gap*1.3?-gap:gap);ikCCD(K.chL,K.efL,v.t,6)}
