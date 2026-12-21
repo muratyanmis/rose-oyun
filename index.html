@@ -1118,7 +1118,7 @@ const noShld=c=>c==='mag'||c==='asn';
 const wAtk=it=>it?Math.round(((isSp(it)?SPW[it.sp].a:WPN[it.t].a)*(1+.12*it.plus)+it.plus*2)*(it.h2?H2ATK:it.jm?JMATK:1)):0;
 const aDef=it=>it?Math.round(ARM[it.t].d*(1+.12*it.plus)+it.plus*2):0;
 const S={};
-const DMGK=.55,NOBOTS=true;
+const SKDK=.65,DMGK=.55,NOBOTS=true;
 /* efsun (eşya bonusları) — kendi tasarımımız */
 const EFK={hp:{n:'Maks. HP',b:120,u:''},mp:{n:'Maks. MP',b:60,u:''},atk:{n:'Saldırı gücü',b:6,u:'%'},def:{n:'Savunma',b:18,u:''},crit:{n:'Kritik vuruş şansı',b:4,u:'%'},prc:{n:'Delici vuruş şansı',b:4,u:'%'},aspd:{n:'Saldırı hızı',b:6,u:'%'},spd:{n:'Hareket hızı',b:5,u:'%'},mob:{n:'Canavarlara karşı güç',b:8,u:'%'},pvp:{n:'Oyunculara karşı güç',b:6,u:'%'},dr:{n:'Alınan hasarı azaltma',b:4,u:'%'},skl:{n:'Beceri hasarı',b:8,u:'%'}};
 const EFDEF=['hp','mp','def','dr','mob','pvp','spd','aspd'],EFP={brc:['atk','crit','prc','mob','pvp','aspd','mp'],weapon:['atk','crit','prc','mob','def'],armor:EFDEF,helm:EFDEF,shld:EFDEF};
@@ -1669,7 +1669,7 @@ function hurt(t,v,c){if(t.gone)return;sfx(c?'crit':'hit');if(t.kind==='peer'){if
  if(t.kind==='mob'){t.aggro=true;if(t.state!=='return')t.state='chase'}
  if(t.kind==='stone'&&t.hp>0)stoneWaves(t);
  if(t.hp<=0)kill(t)}
-function dmg(mult,t,skill){const E=S.ef||{};let v=(1+(skill?(S.os||0):(S.od||0))/100)*S.atk*mult*(skill?S.mag*(1+(E.skl||0)/100)*(S.afm||1):1)*(.9+R()*.2)*(1+((t&&(t.kind==='peer'||t.type==='rival'))?(E.pvp||0):(E.mob||0))/100);const c=R()<S.crit;if(c)v*=1.8;const pc=!c&&S.pierce>0&&R()<S.pierce;if(pc){v*=1.2;float(t.x,t.y,'Delici!','#9ad8ff',false,3.3)}return [Math.max(1,Math.round(v-(pc?0:(t.def||0)*.5))),c]}
+function dmg(mult,t,skill){const E=S.ef||{};let v=(1+(skill?(S.os||0):(S.od||0))/100)*S.atk*mult*(skill?SKDK*S.mag*(1+(E.skl||0)/100)*(S.afm||1):1)*(.9+R()*.2)*(1+((t&&(t.kind==='peer'||t.type==='rival'))?(E.pvp||0):(E.mob||0))/100);const c=R()<S.crit;if(c)v*=1.8;const pc=!c&&S.pierce>0&&R()<S.pierce;if(pc){v*=1.2;float(t.x,t.y,'Delici!','#9ad8ff',false,3.3)}return [Math.max(1,Math.round(v-(pc?0:(t.def||0)*.5))),c]}
 const hurtD=(e,m)=>{const [v,c]=dmg(m,e,true);hurt(e,v,c)};
 function gainXP(n){const diff=n.lvl-P.lvl;const f=diff<-10?.1:diff<-5?.5:Math.min(1.5,1+Math.max(0,diff)*.05);const x=Math.round(n.xp*f*(P.rate||1)*(P.vicT>0?1.2:1)*evMul('xp')*(1+gBonus()));P.xp+=x;float(P.x,P.y,'+'+x+' TP','#b9f07a',false,3.1);
  while(P.xp>=need(P.lvl)){P.xp-=need(P.lvl);P.lvl++;if(P.lvl===5&&P.br==null)setTimeout(brOpen,900);P.pts+=3;P.spt=(P.spt||0)+1;calc();P.hp=S.mhp;P.mp=S.mmp;float(P.x,P.y,'SEVİYE ATLADIN!','#f3d98b',true,3.7);sfx('lvl');fx.push({k:'ring',x:P.x,y:P.y-20,t:0,d:.9,c:'243,217,139'});log('Seviye '+P.lvl+'! 3 statü puanı kazandın (C).','#f3d98b');save()}}
@@ -2558,7 +2558,7 @@ else if(kind==='katar'){/* jamadar: eli saran süslü kabuk + üstten çıkan in
  if(t===7){petals(.32,.05,8,'#e8fff8');add(geo('dhalo',()=>new THREE.TorusGeometry(.1,.006,6,24)),gold,0,.4,0,Math.PI/2);spr('#80ffe8',.26,0,.7);spr('#ffffff',.12,0,1.0)}
  if(glow)spr(col,glow===9?.45:.3,0,.6)}
  else if(kind==='spear'){/* mızrak: kendi tasarımımız (kabza 0 civarı, sap -0.5, uç 1) */
-  const shaft=t===0?wood:t===7?wm('wjade',()=>std('#e8fff8',{metalness:.3,roughness:.25})):t===5?wm('wviol',()=>std('#3a2e6a',{metalness:.7,roughness:.3})):t>=2?plain('#3a2420'):wood;
+  const shaft=t8?wm('mz8sh',()=>std('#140606',{metalness:.6,roughness:.4,emissive:'#3a0400',emissiveIntensity:.3})):t===0?wood:t===7?wm('wjade',()=>std('#e8fff8',{metalness:.3,roughness:.25})):t===5?wm('wviol',()=>std('#3a2e6a',{metalness:.7,roughness:.3})):t>=2?plain('#3a2420'):wood;
   const met=t<2?iron:gold;
   add(geo('mzsh',()=>cyl(.017,.019,1.36,8)),shaft,0,.2,0);add(geo('mzbt',()=>new THREE.ConeGeometry(.026,.09,8)),met,0,-.52,0,Math.PI);
   add(geo('mzgr',()=>cyl(.022,.022,.22,8)),wrap,0,.08,0);
@@ -2572,6 +2572,12 @@ else if(kind==='katar'){/* jamadar: eli saran süslü kabuk + üstten çıkan in
   if(t===4)petals(.66,.045,5,'#c8162a');
   if(t===5){star('mzst',.075,.032,gem('#c8a8ff'),0,.73,0,Math.PI/2,.014);for(const sd of [-1,1])add(geo('mzsd',()=>new THREE.OctahedronGeometry(.016)),gem('#efe6ff'),sd*.08,.78,0);spr('#c8a8ff',.2,0,.9)}
   if(t===6){for(const sd of [-1,1]){add(geo('mzhn6',()=>new THREE.ConeGeometry(.016,.16,6)),gold,sd*.07,.78,0,0,0,-sd*.5);add(geo('mzhn6b',()=>new THREE.ConeGeometry(.012,.1,6)),gold,sd*.05,.66,0,0,0,-sd*2.3)}spr('#ffd860',.2,0,.86)}
+  if(t8){const dk=wm('mz8dk',()=>std('#1a0504',{metalness:.85,roughness:.3,emissive:'#c01800',emissiveIntensity:.45}));
+   for(const sd of [-1,1]){const w=add(shpGeo('mz8w',[[0,0],[.07,.05],[.16,.16],[.2,.3],[.13,.2],[.12,.26],[.07,.15],[.05,.2],[.02,.09]],.012),dk,sd*.02,.66,0,0,sd<0?Math.PI:0,0);
+    add(geo('mz8sp',()=>new THREE.ConeGeometry(.012,.09,5)),dk,sd*.035,.92,0,0,0,-sd*.9);add(geo('mz8sp',()=>new THREE.ConeGeometry(.012,.09,5)),dk,sd*.03,.82,0,0,0,-sd*1.1);
+    add(geo('mz8rb',()=>new THREE.ConeGeometry(.02,.22,6)),plain('#6a0806'),sd*.025,.52,0,Math.PI,0,sd*.25)}
+   add(geo('mz8ey',()=>new THREE.OctahedronGeometry(.036)),gem('#ff4a10'),0,.72,.03,0,0,0,[1,1.4,.6]);
+   for(const y of [.86,.98,1.1])spr('#ff4a10',.2,0,y,.01);spr('#ffb040',.14,0,1.14)}
   if(t===7){petals(.7,.06,8,'#e8fff8');petals(.71,.035,6,'#6affe0');add(geo('mzhalo',()=>new THREE.TorusGeometry(.085,.005,6,28)),gold,0,.75,0,Math.PI/2);spr('#80ffe8',.26,0,.88);spr('#ffffff',.12,0,1.0)}}
  else if(kind==='staff'){const shaft=t===2?plain('#3a2420'):t===5?wm('wviol',()=>std('#3a2e6a',{metalness:.7,roughness:.3})):t===6?gold:t===7?wm('wjade',()=>std('#e8fff8',{metalness:.3,roughness:.25})):t===4?wm('wgold',()=>std('#f3e6c8',{metalness:.7,roughness:.3})):wood;add(geo('sshaft',()=>cyl(.016,.022,.88,8)),shaft,0,.44,0);
   const orb=c=>{add(geo('sorb',()=>new THREE.SphereGeometry(.036,14,10)),gem(c),0,.94,0);const sp=glowSprite(c,.16);sp.position.y=.94;g.add(sp)};
@@ -2586,7 +2592,7 @@ else if(kind==='katar'){/* jamadar: eli saran süslü kabuk + üstten çıkan in
    for(let i=0;i<4;i++){const a=i/4*Math.PI*2+.4;add(geo('sclaw6',()=>new THREE.ConeGeometry(.014,.13,5)),gold,Math.cos(a)*.055,.97,Math.sin(a)*.055,Math.sin(a)*-.6,0,Math.cos(a)*.6)}for(const sd of [-1,1])add(geo('shorn',()=>new THREE.ConeGeometry(.012,.1,5)),gold,sd*.04,.88,0,0,0,sd*2.4);orb('#ff5030');spr('#ffd860',.26,0,.94)}
   else{petals(.9,.06,8,'#e8fff8',1.3);petals(.92,.035,6,'#6affe0');add(geo('scr7',()=>new THREE.OctahedronGeometry(.04)),crys(col),0,1.0,0,0,0,0,[1,2,1]);for(const rx of [Math.PI/2,0])add(geo('hring7',()=>new THREE.TorusGeometry(.1,.005,6,30)),gold,0,1.0,0,rx);spr('#80ffe8',.34,0,1.0);spr('#ffffff',.12,0,1.0)}}
  if(t8){const dg=wm('dg8',()=>std('#5a0c08',{metalness:.9,roughness:.28,emissive:'#7a1000',emissiveIntensity:.35}));g.traverse(o=>{if(o.isMesh&&o.material===gold)o.material=dg;if(o.isSprite)o.material.color.set('#ff5020')});
-  const fl=gem('#ff6a20');for(const y of [.4,.62,.84])spr('#ff4a10',.16,0,y,.01);add(geo('d8eye',()=>new THREE.OctahedronGeometry(.03)),fl,0,kind==='staff'?.8:.18,.035,0,0,0,[1,1.5,.6]);spr('#ffb040',.12,0,.98)}
+  if(kind!=='spear'){const fl=gem('#ff6a20');for(const y of [.4,.62,.84])spr('#ff4a10',.16,0,y,.01);add(geo('d8eye',()=>new THREE.OctahedronGeometry(.03)),fl,0,kind==='staff'?.8:.18,.035,0,0,0,[1,1.5,.6]);spr('#ffb040',.12,0,.98)}}
  return g}
 /* yeni zırhlar: kanat + pelerin efektleri (5 Yıldız, 6 Ejder Kral, 7 Göksel Lotus) */
 const CAPET={};
