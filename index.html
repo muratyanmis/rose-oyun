@@ -2388,7 +2388,7 @@ function make3DIcons(){let r;const cv=document.createElement('canvas');cv.width=
  try{
   const wm3=(k,sz,rz,x=0)=>(g,col,t)=>{const w=wpnModel(k,t,col,false);w.scale.setScalar(sz);w.position.set(x,-sz*.45,0);const h=new THREE.Group();h.add(w);h.rotation.z=rz;g.add(h)};
   const sword2=(g,col,t,big)=>wm3(big?'gsword':'sword',big?2.9:2.5,-Math.PI/4)(g,col,t),daggers2=(g,col,t)=>{for(const sd of [-1,1]){const h=new THREE.Group();wm3('dagger',1.3,sd*Math.PI/5)(h,col,t);h.position.x=sd*.3;g.add(h)}},staff2=wm3('staff',2.8,-Math.PI/4);
-  const W={war:sword2,asn:daggers2,mag:staff2,sha:fan};for(const c in WN)WPN.forEach((w,i)=>shot('weapon'+c+i,g=>W[c](g,w.c,i),{glow:TIERC[i]}));
+  const fan3=(g,col,t)=>{const w=mkWeaponMesh('fan',col,t>=6,t);w.rotation.set(0,0,Math.PI);w.scale.setScalar(2.6);w.position.y=-.45;g.add(w)};const W={war:sword2,asn:daggers2,mag:staff2,sha:fan3};for(const c in WN)WPN.forEach((w,i)=>shot('weapon'+c+i,g=>W[c](g,w.c,i),{glow:TIERC[i]}));
   BKK.forEach(bk=>WPN.forEach((w,i)=>shot(bk+i,g=>{const h=new THREE.Group();wm3(bk,bk==='bowL'?1.8:1.6,-Math.PI/5,-.15)(h,w.c,i);g.add(h)},{glow:TIERC[i]})));
   WPN.forEach((w,i)=>shot('jam'+i,g=>{for(const sd of [-1,1]){const h=new THREE.Group();wm3('katar',1.85,sd*Math.PI/9)(h,w.c,i);h.position.set(sd*.4,0,sd*-.1);g.add(h)}},{glow:TIERC[i]}));
   WPN.forEach((w,i)=>shot('w2h'+i,g=>sword2(g,w.c,i,true),{glow:TIERC[i]}));
@@ -2490,11 +2490,19 @@ function mkWeaponMesh(wk,col,glow,t){t=t|0;const g=new THREE.Group();if(!wk)retu
  if(wk==='sword'){add(geo('grip',()=>cyl(.025,.025,.24,6)),wood,0,.04,0);add(geo('guard',()=>new THREE.BoxGeometry(.18,.035,.06)),gold,0,-.09,0);add(geo('blade',()=>new THREE.BoxGeometry(.055,1,.014)),bm,0,-.6,0);add(geo('tip',()=>new THREE.ConeGeometry(.039,.1,4)),bm,0,-1.14,0).rotation.x=Math.PI;g.rotation.x=-1.35}
  else if(wk==='dagger'){add(geo('guard',()=>new THREE.BoxGeometry(.18,.035,.06)),gold,0,-.06,0);add(geo('dblade',()=>new THREE.BoxGeometry(.045,.38,.012)),bm,0,-.27,0);g.rotation.x=-1.4}
  else if(wk==='staff'){add(geo('shaft',()=>cyl(.025,.032,1.85,6)),wood,0,.35,.05);const o=add(geo('orb',()=>new THREE.SphereGeometry(.1,12,10)),std(col,{emissive:col,emissiveIntensity:1.4}),0,1.32,.05);const r=add(geo('oring',()=>new THREE.TorusGeometry(.13,.015,6,16)),gold,0,1.32,.05);r.rotation.y=Math.PI/2;const sp=glowSprite(col,.9);sp.position.set(0,1.32,.05);g.add(sp);g.rotation.x=.15}
- else if(wk==='fan'){const f=add(geo('fan',()=>new THREE.CircleGeometry(.34,12,-Math.PI/2-.95,1.9)),std(col,{side:THREE.DoubleSide,roughness:.6,emissive:glow?col:'#000000',emissiveIntensity:glow?.4:0}),0,-.02,0);const rm=t>=2?gold:wood,n=3+t;for(let i=0;i<=n;i++){const a=-Math.PI/2-.95+i*1.9/n;const r=add(geo('frib',()=>new THREE.BoxGeometry(.016,.34,.014)),rm,Math.cos(a)*.17,-.02+Math.sin(a)*.17,.006);r.rotation.z=a+Math.PI/2}
-  if(t>=1){const e=add(geo('fedge',()=>new THREE.TorusGeometry(.34,.009,5,20,1.9)),t>=3?gold:std('#2a1a12'),0,-.02,.004);e.rotation.z=-Math.PI/2-.95}if(t>=3){add(geo('fgem',()=>new THREE.OctahedronGeometry(.035)),std(col,{emissive:col,emissiveIntensity:1.2}),0,-.02,.02);add(geo('ftass',()=>new THREE.ConeGeometry(.02,.14,8)),std(t>=4?'#e8507a':'#c0282a'),0,.06,0)}
-  if(t>=4){const dc=['#c8162a','#c8162a','#c8162a','#c8162a','#c8162a','#efe6ff','#ff5030','#e8fff8'][Math.min(7,t)];for(let i=0;i<4;i++){const a=-Math.PI/2-.6+i*.4;add(geo('fdot',()=>new THREE.CircleGeometry(.03,10)),std(dc,{side:THREE.DoubleSide,emissive:t>=5?dc:'#000000',emissiveIntensity:t>=5?.6:0}),Math.cos(a)*.26,-.02+Math.sin(a)*.26,.008)}}
-  if(t>=5){const ac=TIERC[Math.min(7,t)];const e2=add(geo('fedge2',()=>new THREE.TorusGeometry(.38,.007,5,20,1.9)),std(t===6?'#e3b448':ac,{emissive:ac,emissiveIntensity:.5,metalness:.6}),0,-.02,.004);e2.rotation.z=-Math.PI/2-.95;const sp=glowSprite(ac,.45);sp.position.set(0,.18,.02);g.add(sp);
-   if(t>=7){const h=add(geo('fhalo',()=>new THREE.TorusGeometry(.12,.006,6,24)),std('#e3b448',{metalness:.9,roughness:.3}),0,-.02,.01)}}g.rotation.x=-1.25}
+ else if(wk==='fan'){/* yelpaze: her kademe ayrı şekil (kendi tasarımımız) */const T=Math.min(8,t),FA=[1.4,1.9,2.5,2.2,2.4,2.2,2.6,2.8,2.4][T],FR=[.3,.34,.34,.36,.36,.38,.38,.4,.4][T],a0=-Math.PI/2-FA/2;
+  const pm=std(T===8?'#2a0604':col,{side:THREE.DoubleSide,roughness:.6,transparent:T===7,opacity:T===7?.8:1,emissive:T===8?'#c01800':glow?col:'#000000',emissiveIntensity:T===8?.45:glow?.4:0}),rm=T>=2?(T===8?std('#3a0806',{metalness:.8}):gold):wood,n=[5,6,9,7,8,9,10,11,8][T];
+  if(T!==3)add(geo('fan'+T,()=>new THREE.CircleGeometry(FR,24,a0,FA)),pm,0,-.02,0);
+  if(T===4||T===7)add(geo('fanin'+T,()=>new THREE.CircleGeometry(FR*.62,18,a0,FA)),std(T===7?'#e8fff8':'#8a1426',{side:THREE.DoubleSide,roughness:.5,emissive:T===7?'#80ffe8':'#000000',emissiveIntensity:T===7?.5:0}),0,-.02,.004);
+  for(let i=0;i<=n;i++){const a=a0+i*FA/n,ca=Math.cos(a),sa=Math.sin(a);
+   if(T===3){const fe=add(geo('ffeat',()=>new THREE.SphereGeometry(1,10,6)),pm,ca*FR*.55,-.02+sa*FR*.55,0);fe.scale.set(.05,FR*.48,.01);fe.rotation.z=a+Math.PI/2}
+   const r=add(geo('frib'+FR,()=>new THREE.BoxGeometry(.014,FR,.012)),rm,ca*FR/2,-.02+sa*FR/2,.006);r.rotation.z=a+Math.PI/2;
+   if(T===2||T===4){add(geo('fscl'+T,()=>new THREE.CircleGeometry(T===4?.05:.035,10)),T===4?std('#c8162a',{side:THREE.DoubleSide}):pm,ca*FR,-.02+sa*FR,.002)}
+   if(T===5||T===6||T===8){const c=add(geo('fspk',()=>new THREE.ConeGeometry(.02,.09,5)),T===5?std('#efe6ff',{emissive:'#c8a8ff',emissiveIntensity:.8}):rm,ca*(FR+.04),-.02+sa*(FR+.04),.006);c.rotation.z=a-Math.PI/2}}
+  if(T>=1&&T!==3){const e=add(geo('fedge'+T,()=>new THREE.TorusGeometry(FR,.009,5,24,FA)),T>=3?rm:std('#2a1a12'),0,-.02,.004);e.rotation.z=a0}
+  if(T>=3){add(geo('fgem',()=>new THREE.OctahedronGeometry(.035)),std(T===8?'#ff3010':col,{emissive:T===8?'#ff3010':col,emissiveIntensity:1.2}),0,-.02,.02);add(geo('ftass',()=>new THREE.ConeGeometry(.02,.14,8)),std(T>=4?'#e8507a':'#c0282a'),0,.06,0)}
+  if(T>=5){const ac=T===8?'#ff4010':TIERC[Math.min(7,T)];const sp=glowSprite(ac,.45);sp.position.set(0,.18,.02);g.add(sp)}
+  if(T===7){add(geo('fhalo',()=>new THREE.TorusGeometry(.12,.006,6,24)),std('#e3b448',{metalness:.9,roughness:.3}),0,-.02,.01)}g.rotation.x=-1.25}
  else if(wk==='rod'){add(geo('rodp',()=>cyl(.012,.028,1.9,6)),wood,0,.75,0);add(geo('rodr',()=>new THREE.TorusGeometry(.05,.012,6,10)),gold,0,-.05,.04);g.rotation.x=.55}
  else if(wk==='club'){add(geo('club',()=>cyl(.13,.06,.95,8)),std('#4a2e1a'),0,-.5,0);g.rotation.x=-1.3}
  return g}
@@ -2574,10 +2582,10 @@ else if(kind==='katar'){/* jamadar: eli saran süslü kabuk + üstten çıkan in
  add(shpGeo('khs'+(t<2?0:1),HP,.03),hm,0,0,-.012,0,0,0,[1.35,1,1.3]);
  add(shpGeo('khi'+(t<2?0:1),HP.map(([x,y])=>[x*.95,y*.78+.03]),.012),t<2?steel:plain(t===7?'#2a9a8a':t===5?'#6a4ac8':t===4?'#8a1426':t===6?'#7a1a10':'#5a4a3a'),0,0,.012);
  add(geo('kbar2',()=>new THREE.BoxGeometry(.26,.04,.06)),hm,0,.33,0);
- const n=t>=5?4:3,sp=n===4?.05:.06;
+ const n=[2,3,3,3,4,4,5,3][t],sp=n===5?.042:n===4?.05:n===2?.08:.06,fa=n===5?2.2:1.2;
  for(let i=0;i<n;i++){const x=(i-(n-1)/2)*sp,mid=n===3?i===1:(i===1||i===2),L=mid?1:.86;
-  const BP=t===2||t===6?[[-.012,0],[.012,0],[.016,.3],[.008,.55],[0,.66],[-.005,.5],[-.016,.28]]:t===3?[[-.012,0],[.012,0],[.012,.5],[.02,.56],[0,.68],[-.012,.56]]:[[-.012,0],[.012,0],[.011,.56],[0,.68],[-.01,.56]];
-  add(shpGeo('kbl'+t,BP,.01),bm,x,.33,0,0,0,-x*1.2,[1,L,1])}
+  const BP=t===2?(()=>{const P=[];for(let k=0;k<=6;k++)P.push([.012+.012*Math.sin(k*1.6),k*.09]);P.push([0,.66]);for(let k=6;k>=0;k--)P.push([-.012+.012*Math.sin(k*1.6),k*.09]);return P})():t===3?[[-.012,0],[.012,0],[.016,.3],[.03,.52],[.05,.62],[.02,.6],[-.008,.42]]:t===4?[[-.01,0],[.01,0],[.026,.3],[.02,.5],[0,.66],[-.02,.5],[-.026,.3]]:t===5?[[-.012,0],[.012,0],[.03,.35],[.06,.58],[.03,.56],[-.004,.36]]:t===6?[[-.014,0],[.014,0],[.022,.36],[.01,.56],[0,.62],[-.022,.4]]:t===7?[[-.012,0],[.012,0],[.02,.5],[0,.8],[-.02,.5]]:[[-.012,0],[.012,0],[.011,.56],[0,.68],[-.01,.56]];
+  const mir=(t===3||t===5)&&x<0;add(shpGeo('kbl'+t,BP,.01),bm,x,.33,0,0,mir?Math.PI:0,(mir?1:-1)*x*fa,[1,L,1])}
  if(t>=1)add(geo('kcgem',()=>new THREE.OctahedronGeometry(.03)),gem(t>=4?TIERC[t]:t===3?'#6fd6f2':'#c0282a'),0,.14,.03,0,0,0,[1,1.3,.6]);
  if(t===2)add(geo('tass',()=>new THREE.ConeGeometry(.022,.12,8)),plain('#c0282a'),0,-.2,0,Math.PI);
  if(t>=3)for(const sd of [-1,1])add(geo('kfin',()=>new THREE.ConeGeometry(.022,.18,5)),hm,sd*.15,.22,0,0,0,-sd*.9);
@@ -2593,10 +2601,17 @@ else if(kind==='katar'){/* jamadar: eli saran süslü kabuk + üstten çıkan in
   add(geo('mzgr',()=>cyl(.022,.022,.22,8)),wrap,0,.08,0);
   for(const y of t>=3?[-.2,.3,.5]:[.3])add(geo('mzri',()=>cyl(.025,.025,.02,10)),met,0,y,0);
   add(geo('mzso',()=>cyl(.022,.03,.08,10)),met,0,.7,0);
-  const HB=t===2||t===6?[[-.03,.73],[.03,.73],[.06,.84],[.03,.92],[0,1],[-.04,.9],[-.06,.82]]:t===3?[[-.028,.73],[.028,.73],[.045,.86],[.02,.9],[0,1],[-.02,.9],[-.045,.86]]:t===7?[[-.03,.73],[.03,.73],[.055,.85],[0,1.02],[-.055,.85]]:[[-.03,.73],[.03,.73],[.048,.83],[0,1],[-.048,.83]];
-  const HB2=HB.map(([x,y])=>[x*1.9,.73+(y-.73)*1.35]),hm=t===7?crys(col):steel;add(shpGeo('mzh'+t,HB2,.014),hm);add(shpGeo('mzh'+t,HB2,.014),hm,0,0,0,0,Math.PI/2,0);
-  if(t===1||t===2)add(geo('mztas',()=>new THREE.ConeGeometry(.035,.12,8)),plain('#c0282a'),0,.63,0,Math.PI);
-  if(t>=2&&t!==5){const big=t>=4?1.8:1.4;for(const sd of [-1,1])add(shpGeo('mzw'+(t>=4?1:0),[[0,0],[.05*big,.02],[.11*big,.09*big],[.06*big,.04],[.015,.06]],.01),t===7?crys(col):steel,sd*.02,.72,0,0,sd<0?Math.PI:0,0)}
+  const hm=t===7?crys(col):steel,two=(k,P,x=0,y=0)=>{add(shpGeo(k,P,.014),hm,x,y,0);add(shpGeo(k,P,.014),hm,x,y,0,0,Math.PI/2,0)};
+  if(t===0)two('mzh0',[[-.03,.73],[.03,.73],[.06,.84],[0,.98],[-.06,.84]]);
+  else if(t===1){two('mzh1',[[-.02,.73],[.02,.73],[.03,.8],[.014,1.08],[0,1.14],[-.014,1.08],[-.03,.8]]);add(geo('mztas',()=>new THREE.ConeGeometry(.035,.12,8)),plain('#c0282a'),0,.63,0,Math.PI)}
+  else if(t===2){add(shpGeo('mzh2',[[-.02,.72],[.03,.72],[.09,.8],[.13,.92],[.12,1.04],[.06,1.14],[.02,1.16],[.05,1.06],[.06,.94],[.03,.86],[-.02,.84]],.016),hm);add(geo('mzbk',()=>new THREE.ConeGeometry(.016,.09,5)),hm,-.035,.8,0,0,0,.9);add(geo('mztas',()=>new THREE.ConeGeometry(.035,.12,8)),plain('#c0282a'),0,.63,0,Math.PI)}
+  else if(t===3){add(geo('mztb',()=>new THREE.BoxGeometry(.2,.03,.03)),hm,0,.76,0);for(const x of [-.09,0,.09]){const L=x?.2:.28;add(geo('mztp'+L,()=>cyl(.009,.012,L,6)),hm,x,.77+L/2,0);add(geo('mztt',()=>new THREE.ConeGeometry(.018,.07,6)),hm,x,.77+L+.03,0);if(x)add(geo('mztbarb',()=>new THREE.ConeGeometry(.01,.05,5)),hm,x+Math.sign(x)*.012,.77+L-.02,0,0,0,Math.sign(x)*2.6)}}
+  else if(t===4){two('mzh4',[[-.022,.73],[.022,.73],[.035,.86],[0,1.12],[-.035,.86]]);add(shpGeo('mzax',[[.02,.74],[.08,.72],[.15,.66],[.17,.8],[.16,.94],[.09,.88],[.02,.86]],.014),hm);add(shpGeo('mzhk',[[-.02,.76],[-.08,.8],[-.12,.9],[-.09,.86],[-.02,.84]],.012),hm)}
+  else if(t===5){two('mzh5',[[-.024,.73],[.024,.73],[.04,.88],[0,1.1],[-.04,.88]]);add(geo('mzmoon',()=>new THREE.TorusGeometry(.11,.016,6,22,Math.PI)),hm,0,.76,0,0,0,Math.PI)}
+  else if(t===6){const P=[];for(let i=0;i<=8;i++){const y=.73+i*.05;P.push([.03+.022*Math.sin(i*1.4),y])}P.push([0,1.2]);for(let i=8;i>=0;i--){const y=.73+i*.05;P.push([-.03+.022*Math.sin(i*1.4),y])}add(shpGeo('mzh6s',P,.016),hm)}
+  else if(t===7)two('mzh7',[[-.03,.73],[.03,.73],[.075,.88],[.05,1.0],[0,1.16],[-.05,1.0],[-.075,.88]]);
+  else two('mzh8',[[-.03,.73],[.03,.73],[.06,.86],[0,1.08],[-.06,.86]]);
+  if(t===6||t===7){const big=1.8;for(const sd of [-1,1])add(shpGeo('mzw1',[[0,0],[.05*big,.02],[.11*big,.09*big],[.06*big,.04],[.015,.06]],.01),t===7?crys(col):steel,sd*.02,.72,0,0,sd<0?Math.PI:0,0)}
   if(t>=1)add(geo('mzgem',()=>new THREE.OctahedronGeometry(.032)),gem(t>=4?TIERC[t]:t===3?'#6fd6f2':'#c0282a'),0,.72,.025);
   if(t===4)petals(.66,.045,5,'#c8162a');
   if(t===5){star('mzst',.075,.032,gem('#c8a8ff'),0,.73,0,Math.PI/2,.014);for(const sd of [-1,1])add(geo('mzsd',()=>new THREE.OctahedronGeometry(.016)),gem('#efe6ff'),sd*.08,.78,0);spr('#c8a8ff',.2,0,.9)}
