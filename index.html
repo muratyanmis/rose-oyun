@@ -927,7 +927,7 @@ for(const k in VDEF){const V=VDEF[k],K=KING[k];MAPS['v_'+k]={n:K.n+' Köyü',kin
  zm:[[],['wolf','wolf','boar'],['boar','bandit','fox','wolf'],['bandit','fox','ninja']],lvl:d=>clamp(Math.round(1+(d-380)/(50*WS)),1,25),emb:k,
  d:K.n+' krallığının yurdu. Yeni savaşçılar burada başlar; tarlalar ve ormanlar Sv. 1–25 arası canavarlarla doludur.',wm:{red:[16,84],blue:[50,92],gold:[84,84]}[k],
  houses:()=>HOUSE4(K.c==='#e0474f'?'#8a1c22':k==='blue'?'#1f4f8a':'#9a7a1a',V.h2).concat([{x:CX-135,y:CY-300,w:110,h:60,c:V.h2},{x:CX+135,y:CY-300,w:110,h:60,c:V.h2}]),
- npcs:[{x:CX-120,y:CY+20,n:V.np[0],role:'shop',robe:'#2f6b5a',trim:'#d9b45a',hair:'#1b1210',dir:1},{x:CX+120,y:CY+20,n:V.np[1],role:'smith',robe:'#5b3a29',trim:'#2b1a10',hair:'#3a3a3a',dir:-1},{x:CX,y:CY-110,n:V.np[2],role:'tele',robe:K.c,trim:'#d9b45a',hair:'#d8d8d8',dir:1},{x:CX-150,y:CY-120,n:'Ejder Ocağı Ustası Tora',role:'forge',robe:'#7a1a10',trim:'#ffb040',hair:'#2a1a10',dir:1}],
+ npcs:[{x:CX-120,y:CY+20,n:V.np[0],role:'shop',robe:'#2f6b5a',trim:'#d9b45a',hair:'#1b1210',dir:1},{x:CX+120,y:CY+20,n:V.np[1],role:'smith',sc:k==='red'?1.4:1,robe:'#5b3a29',trim:'#2b1a10',hair:'#3a3a3a',dir:-1},{x:CX,y:CY-110,n:V.np[2],role:'tele',robe:K.c,trim:'#d9b45a',hair:'#d8d8d8',dir:1},{x:CX-150,y:CY-120,n:'Ejder Ocağı Ustası Tora',role:'forge',robe:'#7a1a10',trim:'#ffb040',hair:'#2a1a10',dir:1}],
  ponds:[{x:CX+V.pond[0],y:CY+V.pond[1],rx:210,ry:120,n:V.pond[2],t:'water',lotus:8,fisher:{n:V.np[3],robe:'#3d5a6a',hair:'#2a1a10'}},{x:CX+V.pond2[0],y:CY+V.pond2[1],rx:190,ry:115,n:V.pond2[2],t:'water',lotus:6,fisher:{n:V.pond2[3],robe:'#4a5a3d',hair:'#3a2a1a'}}],
  tree:V.tree,edge:q=>q<.7?'pine':'oak',pal:V.pal,mm:V.mm,gc:(z,c,r)=>c.setHSL(V.hue[Math.min(z,2)]+r()*.04,z===2?.3:.45+r()*.15,.4+r()*.12),gd:1,flowers:1,mtn:V.mtn,sky:V.sky,amp:[1,1]}}
 const RDEF=[
@@ -1063,7 +1063,7 @@ function genMapData(){sd=MAP.seed;trees.length=lanterns.length=lotus.length=POND
  for(const O of PONDS){const F=O.fisher;if(!F)continue;let x=F.x,y=F.y;if(x==null){let dx=CX-O.x,dy=CY-O.y;const l=Math.hypot(dx,dy)||1;dx/=l;dy/=l;const k=1/Math.sqrt((dx/O.rx)**2+(dy/O.ry)**2);x=Math.round(O.x+dx*(k+55));y=Math.round(O.y+dy*(k+55))}
   NPCS.push({kind:'npc',x,y,n:F.n,role:'fish',robe:F.robe||'#3d5a6a',trim:'#c9a66b',hair:F.hair||'#2a1a10',dir:F.dir||1})}
  for(const n of NPCS){if(n.role!=='fish')continue;const O=PONDS.reduce((a,o)=>Math.hypot(n.x-o.x,n.y-o.y)<Math.hypot(n.x-a.x,n.y-a.y)?o:a);let dx=n.x-O.x,dy=n.y-O.y;const l=Math.hypot(dx,dy)||1;dx/=l;dy/=l;FIRES.push({x:Math.round(n.x+dx*95-dy*45),y:Math.round(n.y+dy*95+dx*45)})}
- for(const f of FIRES)solids.push({x:f.x,y:f.y,r:15});for(const n of NPCS)solids.push({x:n.x,y:n.y,r:14});solids.push({x:CX-55,y:CY+345,r:9},{x:CX+55,y:CY+345,r:9});
+ for(const f of FIRES)solids.push({x:f.x,y:f.y,r:15});for(const n of NPCS)solids.push({x:n.x,y:n.y,r:14*(n.sc||1)});solids.push({x:CX-55,y:CY+345,r:9},{x:CX+55,y:CY+345,r:9});
  const sm=NPCS.find(n=>n.role==='smith');if(sm)houses.push({x:sm.x+97,y:sm.y-14,w:118,h:86,c:'#6a4428',stall:1});
  for(let i=0;i<3200&&trees.length<Math.round((MAP.treeN??270)*AF);i++){
   const x=60+rnd()*(WORLD-120),y=60+rnd()*(WORLD-120);
@@ -2198,7 +2198,7 @@ function pick(x,y){let best=null;
  for(const e of mobs){const s=e.sc||1;if(!hostileTo(e))continue;if(Math.abs(x-e.x)<24*s&&y<e.y+10&&y>e.y-56*s&&(!best||e.y>best.y))best=e}
  for(const e of pvpTargets()){if(Math.abs(x-e.x)<24&&y<e.y+10&&y>e.y-56&&(!best||e.y>best.y))best=e}
  for(const e of stones){if(Math.abs(x-e.x)<32&&y<e.y+12&&y>e.y-100&&(!best||e.y>best.y))best=e}
- for(const e of NPCS){if(Math.abs(x-e.x)<20&&y<e.y+8&&y>e.y-56)best=e}
+ for(const e of NPCS){const s=e.sc||1;if(Math.abs(x-e.x)<20*s&&y<e.y+8&&y>e.y-56*s)best=e}
  return best}
 const joy={on:false,x:0,y:0,id:null};
 {const J=$('joy'),K=$('knob');
@@ -3403,7 +3403,7 @@ function groundAt(sx,sy){_n.set(sx/W*2-1,-(sy/H)*2+1);ray.setFromCamera(_n,camer
 function pickScreen(sx,sy){let best=null,bd=1e9;
  const test=(e,h)=>{const q=proj(e.x,e.y,h);if(!q)return;const d=Math.hypot(q.x-sx,q.y-sy),thr=Math.max(30,q.s*30*(e.sc||1));if(d<thr&&d<bd){bd=d;best=e}};
  for(const e of mobs)if(hostileTo(e)&&!!e.ina===!!P.ina)test(e,1*(e.sc||1));
- for(const o of pvpTargets())test(o,1);for(const s of stones)test(s,2.4);for(const n of NPCS)test(n,1);if(MAPID==='market')for(const v of MKS.vis)test(v,1.4);
+ for(const o of pvpTargets())test(o,1);for(const s of stones)test(s,2.4);for(const n of NPCS)test(n,n.sc||1);if(MAPID==='market')for(const v of MKS.vis)test(v,1.4);
  return best}
 
 /* yardımcılar (2D katman) */
@@ -3420,7 +3420,7 @@ function draw(dt){dt=dt||0;
  ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,W,H);
  for(const f of fx)if(f.t>=0)drawFxS(f);if(AIM.on)drawAim();
  const tg=P.target;
- for(const n of NPCS)lab3(n,2.35,n.n,'#f3d98b');
+ for(const n of NPCS)lab3(n,2.35*(n.sc||1),n.n,'#f3d98b');
  if(!P.dead&&running){lab3(P,P.mount?3.8:2.35,(GM?'[GM] ':'')+P.name,KING[P.king]?KING[P.king].c:'#fff');const mg2=myGuild();if(mg2)lab3(P,P.mount?4.13:2.68,'«'+mg2.n+'»','#9ad0ff')}
  for(const s of stones)lab3(s,4.3,'Sv.'+s.lvl+' '+stSty().n,dcol(s.lvl),s.hp/s.maxhp);
  for(const o of PORT3){o.ring.rotation.z+=.02;o.sw.material.opacity=.32+Math.sin(T*3)*.14}
