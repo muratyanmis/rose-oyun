@@ -2536,9 +2536,11 @@ function make3DIcons(){let r;const cv=document.createElement('canvas');cv.width=
 function glowSprite(col,s){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:col,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true}));sp.scale.set(s,s,1);return sp}
 /* ---------- Rose'a özel 3D modeller (models/rose/*.glb) ----------
    İlk gerektiğinde yüklenir. Yüklenene kadar (ya da yüklenemezse) eski çizim kullanılır. */
+/* dosya özetleri: bir model değişince buradaki değeri de değiştir, yoksa tarayıcılar önbellekteki eskisini gösterir */
+const G3V={blacksmith_npc:'f1a8c46f',blacksmith_stall:'bd92d9bc',crescent_moon_broadsword:'e88cf23d',crimson_iron_greatsword:'70f6eb6b',iron_red_warrior:'f473f09a',lava_monolith:'45b86f3d',obsidian_meteor:'a2296644',village_house:'41d95fba',white_hair_sorcerer:'267e0574'};
 const G3={src:{},busy:{},miss:[],slots:[]};
 function g3(k){if(G3.src[k])return G3.src[k];if(!G3.miss.includes(k))G3.miss.push(k);if(!G3.busy[k]){G3.busy[k]=1;
-  fetch('models/rose/'+k+'.glb').then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).then(b=>new GLTFLoader().parseAsync(b,'')).then(g=>{
+  fetch('models/rose/'+k+'.glb?v='+G3V[k]).then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).then(b=>new GLTFLoader().parseAsync(b,'')).then(g=>{
    g.scene.traverse(o=>{if(!o.isMesh)return;o.castShadow=o.receiveShadow=true;o.geometry.userData.keep=true;const m=o.material;m.userData.keep=true;m.metalness*=.55;envIt(m,.7);for(const t of [m.map,m.emissiveMap])if(t)t.anisotropy=4});
    G3.src[k]=g.scene;G3.slots=G3.slots.filter(s=>{if(s.k!==k)return true;s.fill();return false})}).catch(e=>console.warn('model yüklenemedi',k,e))}return null}
 const g3Clone=k=>{const s=g3(k);return s?s.clone():null};
