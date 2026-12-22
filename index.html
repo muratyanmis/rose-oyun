@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Rose">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="claude:search" content="Rose, Uzak Doğu efsanelerinde geçen, tarayıcıda oynanan 3D açık dünya aksiyon RPG. Oyuncu dört sınıftan birini ve üç krallıktan birini seçer, çimenli tepeler ve ormanlarda canavarlar ve rakip krallık oyuncularıyla savaşır, Ruh Taşlarını kırar, arenada düello yapar. Arkadan takip eden döndürülebilir kamera, telefonda joystick, pagoda çatılı köy, kiraz ağaçları. MMORPG ve PvP tarzı oyun.">
+<meta name="claude:search" content="Rose, Uzak Doğu efsanelerinde geçen, tarayıcıda oynanan 3D açık dünya aksiyon RPG. Oyuncu dört sınıftan birini ve üç krallıktan birini seçer, çimenli tepeler ve ormanlarda canavarlar ve rakip krallık oyuncularıyla savaşır, Metin Taşlarını kırar, arenada düello yapar. Arkadan takip eden döndürülebilir kamera, telefonda joystick, pagoda çatılı köy, kiraz ağaçları. MMORPG ve PvP tarzı oyun.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -773,7 +773,7 @@ body.touch .help .kb{display:none}
     <p id="tsinfo" style="color:#cbbfa6;font-size:13px;margin:10px 0 0"></p>
     <div class="help">
       <b>Hareket</b><span>Telefonda sol alttaki joystick · bilgisayarda WASD ya da yere tıkla</span>
-      <b>Saldırı</b><span>Canavara veya Ruh Taşı’na dokun · büyük kılıç düğmesi en yakını seçer</span>
+      <b>Saldırı</b><span>Canavara veya Metin Taşı’na dokun · büyük kılıç düğmesi en yakını seçer</span>
       <b>Beceriler</b><span>5 beceri (1–5), seviye 5’te açılır · İksirler 6·7 · B: beceriler, kitap ve kristal okuma</span>
       <b>PvP</b><span>Rakip krallık oyuncuları sana saldırır · K ile PK modu · köydeki Arena Ustası ile düello</span>
       <b class="kb">Menüler</b><span class="kb">I Envanter · C Karakter · P Sıralama · Köydeki tüccar, demirci ve arena ustasına tıkla</span>
@@ -833,7 +833,7 @@ const AFN={mag:['Ateş','Buz','Yıldırım']},AFC={mag:['#ff6a2a','#8ad8ff','#ff
 const hasAf=it=>!!(it&&it.type==='weapon'&&it.af!=null&&AFN[wcls(it)]&&AFN[wcls(it)][it.af]);
 const wCol=it=>hasAf(it)?AFC[wcls(it)][it.af]:WPN[it.t].c;
 /* 30 ve 75. seviye özel silahlar: ortalama zarar + , beceri hasarı − (kendi tasarımımız) */
-const SPW={30:{lv:30,a:72,t:3,od:[10,59],os:[5,29],nb:'Fırtına Yayı',n:{war:'Fırtına Kılıcı',asn:'Fırtına Hançeri',mag:'Fırtına Asası',sha:'Fırtına Yelpazesi'}},75:{lv:75,a:200,t:6,od:[25,59],os:[10,29],nb:'Kızıl Ay Yayı',n:{war:'Kızıl Ay Kılıcı',asn:'Kızıl Ay Hançeri',mag:'Kızıl Ay Asası',sha:'Kızıl Ay Yelpazesi'}}};
+const SPW={30:{lv:30,a:72,t:3,od:[10,59],os:[5,29],nb:'Fırtına Yayı',n:{war:'Dolunay Kılıcı',asn:'Fırtına Hançeri',mag:'Fırtına Asası',sha:'Fırtına Yelpazesi'}},75:{lv:75,a:200,t:6,od:[25,59],os:[10,29],nb:'Kızıl Ay Yayı',n:{war:'Muharebe Kılıcı',asn:'Kızıl Ay Hançeri',mag:'Kızıl Ay Asası',sha:'Kızıl Ay Yelpazesi'}}};
 const isSp=it=>!!(it&&it.type==='weapon'&&it.sp&&SPW[it.sp]);
 const reqLv=it=>isSp(it)?SPW[it.sp].lv:(it.type==='weapon'?WPN:ARM)[it.t].lv;
 const SPMAXP=.002;function spRoll([a,b]){if(R()<SPMAXP)return b;return a+Math.min(b-1-a,Math.floor(Math.pow(R(),6)*(b-a)))}
@@ -849,7 +849,7 @@ const is2h=it=>it&&it.type==='weapon'&&it.h2?(it.mz?2:true):false;
 const KING={red:{n:'Kızıl Lotus',c:'#e0474f'},blue:{n:'Mavi Turna',c:'#4a8ff0'},gold:{n:'Altın Ejder',c:'#e8b83a'}};
 const AR={x:-99999,y:-99999,r:210};
 const RNAMES=['KaraKurt','SessizOk','KizilRuh','Ejderhan','GolgeAvci','BuzKalbi','TanSavas','SimsekKiz','Kilicbaz','GeceKusu','AtesYumruk','DemirPence','SisLordu','Gokboru','AyYaprak','KumFirtina','Yildirim','SonSamuray'];
-const SHOUTS=['{K} toplanın, vadide av var!','Arenada beni yenen çıkmadı daha.','{E} oyuncuları neredesiniz?','+7 silah çıktı, kimse bakmasın :)','Kızıl Orman benim bölgem.','Düello isteyen arenaya gelsin.','Ruh Taşı kırıyorum, yardım lazım.','{E} krallığı bu gece düşecek!'];
+const SHOUTS=['{K} toplanın, vadide av var!','Arenada beni yenen çıkmadı daha.','{E} oyuncuları neredesiniz?','+7 silah çıktı, kimse bakmasın :)','Kızıl Orman benim bölgem.','Düello isteyen arenaya gelsin.','Metin Taşı kırıyorum, yardım lazım.','{E} krallığı bu gece düşecek!'];
 let roster=[],duel=null,shoutT=20,rivalT=2;
 function genRoster(){const ks=Object.keys(KING),cs=Object.keys(CLS),nm=RNAMES.slice().sort(()=>R()-.5);roster=nm.slice(0,15).map((n,i)=>({name:n,cls:cs[(R()*4)|0],king:ks[i%3],lvl:clamp(P.lvl+((R()*8)|0)-3,1,60),k:(R()*12)|0,d:(R()*10)|0,alive:false,cdT:0}))}
 const GEAR={helm:{n:'Kask',nm:['Deri Başlık','Bambu Miğfer','Demir Miğfer','Kaplan Miğferi','Gül Muhafızı Miğferi','Yıldız Miğferi','Ejder Kral Miğferi','Göksel Taç','Ejderha Ruhu Miğferi'],p:[3,7,12,19,28,40,54,70,88],pk:2,pn:'Savunma',s:[20,40,70,110,160,220,300,400,510],sn:'Maks. can'},
@@ -902,6 +902,11 @@ Object.assign(MT,{
  gboss:{n:'Ruh İmparatoru',hp:6.5,atk:2.2,spd:95,ag:1,body:'oni',c:'#5a3a8a',c2:'#c8a0ff',sc:2,kk:{name:'Skeleton_Warrior',extra:'club',blade:'#8a6ad0',tint:'#9a7ae0',ak:'big'}},
  dboss:{n:'Kara Taht Efendisi',hp:7,atk:2.3,spd:95,ag:1,body:'oni',c:'#3a1a1a',c2:'#ff4a3a',sc:2,kk:{name:'Skeleton_Warrior',extra:'club',blade:'#2a0a0a',tint:'#8a2a2a',ak:'big'}},
  glord:{n:'Ruh Lordu',hp:2.8,atk:1.9,spd:90,ag:1,body:'oni',c:'#5a3a8a',c2:'#c8a0ff',sc:1.45,kk:{name:'Skeleton_Warrior',extra:'club',blade:'#3a2a4a',tint:'#7a5ab0',ak:'big'}}});
+/* metin taşlarının slotları */
+Object.assign(MT,{
+ ykopek:{n:'Yabani Köpek',hp:1,atk:1,spd:125,ag:1,body:'beast',c:'#7a5a3a',c2:'#c8a880'},
+ sruzgar:{n:'Siyah Rüzgar',hp:1.15,atk:1.35,spd:130,ag:1,body:'man',c:'#1a1a22',c2:'#e74c3c',mask:1,kk:{name:'Skeleton_Rogue',extra:'dagger',extraL:'dagger',blade:'#e0e4ea',tint:'#5a5a68',ak:'asn'}},
+ ahayalet:{n:'Alev Hayaleti',hp:1.2,atk:1.5,spd:115,ag:1,body:'man',c:'#ff6a20',c2:'#5a1408',kk:{name:'Skeleton_Mage',extra:'staff',blade:'#ff7a30',tint:'#ff7a40',ak:'mag'}}});
 /* ---------- haritalar ---------- */
 const HOUSE4=(c1,c2)=>[{x:CX-230,y:CY-170,w:160,h:80,c:c1},{x:CX+230,y:CY-170,w:160,h:80,c:c1},{x:CX-265,y:CY+125,w:120,h:66,c:c2},{x:CX+265,y:CY+125,w:120,h:66,c:c2}];
 const SKYD={top:[.30,.55,.84],hor:[.79,.87,.92],fog:'#c4d9e6',hemi:['#dfeeff','#55652f'],sun:2.7};
@@ -999,7 +1004,7 @@ MAPS.dungeon.npcs=MAPS.dungeon.npcs.concat([{x:CX-1422,y:CY-1330,n:'Mühürlü O
 const MKW=900,MKN=[{n:'Silahçı Gin',k:'w',robe:'#6a2a1a',d:'Sınıfına uygun silahlar'},{n:'Zırhçı Ayu',k:'a',robe:'#3a4a6a',d:'Zırh, kask ve kalkan'},{n:'Kuyumcu Ren',k:'j',robe:'#6a4a8a',d:'Kolye ve ayakkabı'},{n:'Malzemeci Doku',k:'m',robe:'#4a6a3a',d:'Cevher, mühür, kitap ve kristal'}];
 const MKPOS=[[-300,-300],[300,-300],[-300,300],[300,300]];
 MAPS.market={n:'Pazar Meydanı',seed:55501,lv:[1,120],wm:[31,70],safe:1,noRival:1,mk:1,zn:['Pazar Meydanı','Pazar Meydanı','Pazar Meydanı','Pazar Meydanı'],zm:[[],[],[],[]],lvl:()=>1,
- d:'Yalnızca ticarete ayrılmış, duvarlarla çevrili güvenli meydan. Canavar, Ruh Taşı ve PvP yoktur. Kendi tezgâhını kurup eşya satabilir, diğer oyuncuların ve tüccarların tezgâhlarından alışveriş yapabilirsin.',
+ d:'Yalnızca ticarete ayrılmış, duvarlarla çevrili güvenli meydan. Canavar, Metin Taşı ve PvP yoktur. Kendi tezgâhını kurup eşya satabilir, diğer oyuncuların ve tüccarların tezgâhlarından alışveriş yapabilirsin.',
  houses:()=>{const L=[],t=40,add=(x,y,w,h)=>L.push({x,y,w,h,c:'#5a4a3a',wall:3});add(CX,CY-MKW,2*MKW+t,t);add(CX,CY+MKW,2*MKW+t,t);add(CX-MKW,CY,t,2*MKW);add(CX+MKW,CY,t,2*MKW);
   for(const g of [-1,1]){for(const k of [-1,0,1]){L.push({x:CX+g*(MKW-110),y:CY+k*420,w:120,h:150,c:k?'#8a1c22':'#1f4f8a'});L.push({x:CX+k*420,y:CY+g*(MKW-100),w:150,h:110,c:k?'#9a7a1a':'#2f4a3e'})}}return L},
  plaster:'#efe2c8',gate:'#8a1c22',emb:'P',embC:'#d9b45a',
@@ -1008,7 +1013,7 @@ MAPS.market={n:'Pazar Meydanı',seed:55501,lv:[1,120],wm:[31,70],safe:1,noRival:
  ponds:[],tree:(z,q)=>q<.5?'sakura':'maple',edge:q=>q<.6?'pine':'oak',treeN:70,
  pal:{g1:'#6a8a3a',g2:'#8ab24a',r2:'#8a8034',a2:.3,r3:'#5e5c55',a3:.4,dirt:'#b09a72',plaza:'#c2b294',mud:'#7d8455',rock:'#857f72'},mm:['#b8a888','#5a6a32','#4a5a2a','#3a4a22'],
  gc:(z,c,r)=>c.setHSL(.22+r()*.04,.4+r()*.1,.42+r()*.1),gd:.6,flowers:1,mtn:['#8ea3b2','#9eb3c2'],sky:SKYD,amp:[.15,.15]};
-/* ---------- Taş Diyarları: yalnızca Ruh Taşı olan seviye haritaları ---------- */
+/* ---------- Taş Diyarları: yalnızca Metin Taşı olan seviye haritaları ---------- */
 const SDEF=[
  {id:'s1',src:'home',n:'Çiçekli Taş Ovası',lv:[1,20],wm:[11,67],seed:80101,zn:['Taş Kampı','Çiçekli Çayır','Yosunlu Kayalar','Eski Taş Halkası'],zm:[[],['wolf','boar','fox'],['boar','fox','bandit'],['bandit','fox','ninja']],c:'#6aa04a'},
  {id:'s2',src:'v_blue',n:'Bambu Taş Korusu',lv:[20,40],wm:[89,67],seed:80202,zn:['Koru Kampı','Bambu Patikası','Sisli Taşlık','Kayıp Sunak'],zm:[[],['bandit','fox','ninja'],['ninja','jackal','sbandit'],['sbandit','mummy','ninja']],c:'#4a8a6a'},
@@ -1019,7 +1024,7 @@ const SDEF=[
 for(const S0 of SDEF){const B=MAPS[S0.src],D=(S0.lv[1]-S0.lv[0])/(1250*WS),o={};for(const k of ['tree','edge','treeN','pal','mm','part','gc','gd','flowers','mtn','mtnH','amp','sky','dune','plaster'])if(B[k]!==undefined)o[k]=B[k];
  MAPS[S0.id]=Object.assign(o,{n:S0.n,seed:S0.seed,lv:S0.lv,wm:S0.wm,zn:S0.zn,zm:S0.zm,stoneOnly:1,noRival:1,stN:44,emb:'T',embC:S0.c,gate:S0.c,
   treeN:Math.round((B.treeN??270)*.75),lvl:d=>clamp(Math.round(S0.lv[0]+(d-380)*D),S0.lv[0],S0.lv[1]),
-  d:'Taş Diyarı · Sv. '+S0.lv[0]+'–'+S0.lv[1]+'. Burada başıboş canavar, rakip savaşçı ya da boss yoktur; yalnızca Ruh Taşları ve onlardan çıkan yaratıklar bulunur. Taşlardan karışık sınıf eşyaları, beceri kitapları, Ruh Kristalleri ve Arınma Fasulyesi düşer.',
+  d:'Taş Diyarı · Sv. '+S0.lv[0]+'–'+S0.lv[1]+'. Burada başıboş canavar, rakip savaşçı ya da boss yoktur; yalnızca Metin Taşları ve onlardan çıkan yaratıklar bulunur. Taşlardan karışık sınıf eşyaları, beceri kitapları, Ruh Kristalleri ve Arınma Fasulyesi düşer.',
   houses:()=>[],ponds:[],
   npcs:[{x:CX-120,y:CY+20,n:'Taş Tüccarı '+['Ishi','Take','Suna','Hyo','Kazan','Haka'][SDEF.indexOf(S0)],role:'shop',robe:'#2f6b5a',trim:'#d9b45a',hair:'#1b1210',dir:1},{x:CX,y:CY-110,n:'Taş Bekçisi '+['Iwa','Gan','Seki','Tama','Rai','Mui'][SDEF.indexOf(S0)],role:'tele',robe:S0.c,trim:'#d9b45a',hair:'#d8d8d8',dir:1}]})}
 /* kenar portalları: [harita, kenar, hedef] — ters yön otomatik */
@@ -1274,7 +1279,7 @@ const bookCount=i=>{const x=inv.find(it=>isBook(it,P.cls,i));return x?x.count:0}
 function useOne(x){x.count--;if(x.count<=0)inv.splice(inv.indexOf(x),1)}
 /* M1–M9: her okuma 1/8 ilerleme, 8 okumada bir M seviyesi */
 function readBook(i){const s=CLS[P.cls].sk[i],L=skLv(i);const x=inv.find(it=>isBook(it,P.cls,i));
- if(!x){log(s.n+' Kitabı yok. Ruh Taşlarından düşer.','#ff8a8a');return false}
+ if(!x){log(s.n+' Kitabı yok. Metin Taşlarından düşer.','#ff8a8a');return false}
  if(L<SK_M){log(s.n+' önce 17. beceri puanıyla M1 olmalı (şu an '+skLab(L)+').','#ff8a8a');return false}
  if(L>=SK_M+9){log(s.n+' M10’a ulaştı. Artık Ruh Kristali ile G seviyesine geçer.','#ff8a8a');return false}
  useOne(x);P.bk[i]=(P.bk[i]||0)+1;
@@ -1283,7 +1288,7 @@ function readBook(i){const s=CLS[P.cls].sk[i],L=skLv(i);const x=inv.find(it=>isB
  buildSK();if(!$('skw').hidden)renderSkw();save();return true}
 /* M10–G10: her G seviyesi için 3, G10→P için 5 Ruh Kristali; her okumada derece eksiye düşer (P yolunda daha çok) */
 function readCrystal(i){const s=CLS[P.cls].sk[i],L=skLv(i);
- if(!countOf('crystal')){log('Ruh Kristalin yok. Ruh Taşlarından ve liderlerden düşer.','#ff8a8a');return false}
+ if(!countOf('crystal')){log('Ruh Kristalin yok. Metin Taşlarından ve liderlerden düşer.','#ff8a8a');return false}
  if(L<SK_M+9){log(s.n+' önce M10 olmalı (şu an '+skLab(L)+').','#ff8a8a');return false}
  if(L>=SKMAX){log(s.n+' zaten P (Kusursuz Usta).','#ff8a8a');return false}
  const toP=L+1===SK_P,need=toP?CRYS_P:CRYS;takeOne('crystal');P.align=Math.min(P.align||0,0);addAlign(toP?-2000:-1000);const a=alignOf(P.align);P.bk[i]=(P.bk[i]||0)+1;
@@ -1755,9 +1760,16 @@ function netUi(){mkTick();trTick();duTick();if(GM&&!$('gm').hidden)gmPl();gwTick
  }
 netInit();
 function spawnWild(){if(MAP.stoneOnly)return;for(let k=0;k<25;k++){const x=80+R()*(WORLD-160),y=80+R()*(WORLD-160);const z=zoneAt(x,y);if(!z||dC(x,y)<460||fishSafe(x,y)||!freeSpot(x,y,16))continue;if(running&&Math.abs(x-P.x)<W/2+100&&Math.abs(y-P.y)<H/2+100)continue;const L=MAP.zm[z];const m=mkMob(L[(R()*L.length)|0],x,y,lvlAt(x,y));m.wild=1;mobs.push(m);return}}
-function addMobNear(s,aggro,el){const z=zoneAt(s.x,s.y)||1,L=MAP.zm[z];for(let k=0;k<15;k++){const a=R()*6.28,d=60+R()*60,x=s.x+Math.cos(a)*d,y=s.y+Math.sin(a)*d;if(!freeSpot(x,y,14))continue;const m=mkMob(el?(z===3&&!MAP.stoneOnly?'oni':L[L.length-1]):L[(R()*L.length)|0],x,y,s.lvl,el);if(aggro){m.aggro=true;m.state='chase'}mobs.push(m);return m}}
+/* ---------- metin taşları: tür, bölgenin seviyesine göre seçilir ---------- */
+const METIN=[
+ {kod:8001,lv:1,n:'Üzüntü Metini',c:'#9b59b6',slot:'ykopek',drop:[()=>({type:'book',c:'war',b:0,s:0,count:1}),()=>({type:'hp',count:3})]},
+ {kod:8005,lv:25,n:'Siyah Metin',c:'#e74c3c',slot:'sruzgar',nadir:()=>spItem(30,'war',0),drop:[()=>({type:'book',c:'war',b:0,s:4,count:1})]},
+ {kod:8014,lv:70,n:'Katil Metini',c:'#ff4500',slot:'ahayalet',nadir:()=>spItem(75,'war',0),drop:[()=>({type:'crystal',count:1})]}],METINNADIR=.05;
+const metin=s=>s.lvl>=METIN[2].lv?METIN[2]:s.lvl>=METIN[1].lv?METIN[1]:METIN[0];
+function metinDrop(s){const V=metin(s),f=V.nadir&&R()<METINNADIR?V.nadir:V.drop[(R()*V.drop.length)|0],it=Object.assign({id:++uid},f());drop(s.x,s.y+10,{item:it});log('Yere "'+itemName(it)+'" düştü!','#ffd34d')}
+function addMobNear(s,aggro,el){for(let k=0;k<15;k++){const a=R()*6.28,d=60+R()*60,x=s.x+Math.cos(a)*d,y=s.y+Math.sin(a)*d;if(!freeSpot(x,y,14))continue;const m=mkMob(metin(s).slot,x,y,s.lvl,el);if(aggro){m.aggro=true;m.state='chase'}mobs.push(m);return m}}
 function spawnStone(){if(MAP.safe)return;for(let k=0;k<50;k++){const x=120+R()*(WORLD-240),y=120+R()*(WORLD-240);if(dC(x,y)<500||!freeSpot(x,y,44))continue;if(Math.hypot(x-P.x,y-P.y)<450)continue;if(stones.some(s=>Math.hypot(s.x-x,s.y-y)<(MAP.stoneOnly?240:300)))continue;if(WAR.fl.some(f=>Math.hypot(f.x-x,f.y-y)<170)||PORTALS.some(q=>Math.hypot(q.x-x,q.y-y)<260))continue;const lvl=lvlAt(x,y),hp=Math.round((260+lvl*150)*8);const s={kind:'stone',x,y,lvl,hp,maxhp:hp,def:lvl*2,waves:[.75,.5,.25],r:17,hitT:0};stones.push(s);for(let i=0;i<3;i++)addMobNear(s,false);return}}
-function stoneWaves(s){while(s.waves.length&&s.hp/s.maxhp<=s.waves[0]){s.waves.shift();const last=!s.waves.length;for(let i=0;i<3;i++)addMobNear(s,true);if(last)addMobNear(s,true,true);fx.push({k:'ring',x:s.x,y:s.y-40,t:0,d:.6,c:'255,110,170'});log(last?'Ruh Taşı çatlıyor! Bir lider ortaya çıktı!':'Ruh Taşı sarsıldı, canavarlar çıkıyor!','#f7a3c4')}}
+function stoneWaves(s){while(s.waves.length&&s.hp/s.maxhp<=s.waves[0]){s.waves.shift();const last=!s.waves.length;for(let i=0;i<3;i++)addMobNear(s,true);if(last)addMobNear(s,true,true);fx.push({k:'ring',x:s.x,y:s.y-40,t:0,d:.6,c:'255,110,170'});log(last?metin(s).n+' çatlıyor! Lider '+MT[metin(s).slot].n+' ortaya çıktı!':MT[metin(s).slot].n+' etrafta belirdi!','#f7a3c4')}}
 
 function rollGear(lvl,mix){let mx=0;WPN.forEach((w,i)=>{if(w.lv<=lvl+2&&i<=TDROP)mx=i});const t=Math.max(0,mx-(R()<.45?1:0));const plus=R()<.25?(R()<.3?2:1):0;const r=R(),cs=Object.keys(CLS);if(r>=.55)return {id:++uid,type:GK[Math.min(GK.length-1,((r-.55)/.45*GK.length)|0)],t,plus};const w=r<.3;if(w){const c=!mix&&R()<.7?P.cls:cs[(R()*4)|0],o={id:++uid,type:'weapon',t,plus,c};if(c==='war'&&R()<.4){o.h2=1;if(R()<.45)o.mz=1}if(c==='asn'){const r2=R(),ar=c===P.cls&&isArch();if(ar?r2<.1:r2<.3)o.jm=1;else if(ar?r2<.75:r2<.55){o.bw=1}}if(AFN[c]&&R()<.75)o.af=(R()*AFN[c].length)|0;return o}return w?null:{id:++uid,type:'armor',t,plus}}
 function dropG(t){drop(t.x,t.y,{item:rollGear(t.lvl)});if(S.ef&&S.ef.drp2&&R()<S.ef.drp2/100)drop(t.x,t.y,{item:rollGear(t.lvl)})}
@@ -2071,7 +2083,7 @@ function kill(t){t.gone=true;if(P.target===t)P.target=null;
   drop(t.x,t.y,{item:{id:++uid,type:'hp',count:2}});
   const cs=Object.keys(CLS),bk=()=>{const c=R()<.5?P.cls:cs[(R()*cs.length)|0];drop(t.x,t.y,{item:{id:++uid,type:'book',c,b:c===P.cls?brOf(c):(R()*CLS[c].br.length)|0,s:(R()*5)|0,count:1}})};
   const f=P.rate>1;bk();bk();if(R()<(f?.9:.7))bk();if(R()<(f?.6:.4))bk();if(R()<(f?.3:.15))bk();const cr=()=>drop(t.x,t.y,{item:{id:++uid,type:'crystal',count:1}});if(R()<(f?.8:.6))cr();if(R()<(f?.4:.25))cr();
-  addAlign(15+t.lvl);log(stSty().n+' yok edildi!','#f7a3c4');}
+  metinDrop(t);addAlign(15+t.lvl);log(metin(t).n+' yok edildi!','#f7a3c4');}
 }
 function hitPlayer(e,force,mult){if(P.dead||(!force&&dst(e,P)>e.r+48))return;if(P.evade>0&&R()<P.evadeV){float(P.x,P.y,'Iska','#c9b8ff',false,2.6);return}const E9=S.ef||{};if(e.range&&E9.adg&&R()<E9.adg/100){float(P.x,P.y,'Savuşturma','#c9b8ff',false,2.6);return}if(!e.range&&E9.blk&&R()<E9.blk/100){float(P.x,P.y,'Blok','#ffe08a',false,2.6);return}let v=(e.atk*(mult||1)*(.85+R()*.3)-S.def*.6)*efDef(e);if(P.shield>0)v*=1-P.shieldV;if(S.dr)v*=1-S.dr;v=Math.max(1,Math.round(v));P.hp-=v;efAfterHit(v,e);P.combat=4;P.hitT=.15;sfx('hurt');float(P.x+(R()-.5)*12,P.y,'-'+v,'#ff6b6b',false,2.4);if(P.hp<=0)die(e)}
 function die(by){sfx('die');P.mount=false;P.hp=0;P.dead=3;P.target=null;P.moveTo=null;P.deadAt=RT();P.deadAsk=!duel;$('dead').hidden=false;deadUi();
@@ -3092,31 +3104,10 @@ function buildFor0(e){let M;
  return M}
 
 /* taşlar ve düşen eşyalar */
-const STSTY={home:{b:'#2e2a38',r:'#ff6aa8',g:'#ff5aa0',sh:'obelisk',n:'Ruh Taşı',h:.93},v_red:{b:'#4a1c1c',r:'#ffcf6a',g:'#ff8a3a',sh:'obelisk',n:'Kızıl Ruh Taşı',h:.1},v_blue:{b:'#1e2a44',r:'#7fe0ff',g:'#4ac8ff',sh:'obelisk',n:'Mavi Ruh Taşı',h:.53},v_gold:{b:'#5a4a24',r:'#fff0a0',g:'#ffd23a',sh:'obelisk',n:'Altın Ruh Taşı',h:.14},
- desert:{b:'#b8925a',r:'#ff7a2a',g:'#ffb04a',sh:'pillar',n:'Kum Ruh Taşı',h:.07},ice:{b:'#a8dcf2',r:'#ffffff',g:'#9ae8ff',sh:'crystal',n:'Buz Ruh Taşı',h:.54},fire:{b:'#1e1412',r:'#ff4a10',g:'#ff6a20',sh:'jagged',n:'Kor Ruh Taşı',h:.04},
- ghost:{b:'#cfc8d8',r:'#a06aff',g:'#8a5aff',sh:'monolith',n:'Hayalet Ruh Taşı',h:.75},dungeon:{b:'#2a1414',r:'#ff2a2a',g:'#ff1a3a',sh:'pillar',n:'Kan Ruh Taşı',h:0},lair:{b:'#3a1008',r:'#ff6a2a',g:'#ff4a1a',sh:'pillar',n:'Kor Ruh Taşı',h:.03}};
-const stSty=()=>STSTY[MAPID]||STSTY.home,STSC=.62;
-const G3ST={home:'obsidian_meteor',ghost:'obsidian_meteor',v_red:'lava_monolith',fire:'lava_monolith',dungeon:'lava_monolith',lair:'lava_monolith'};
-function makeStone(){G3.miss=[];const k=G3ST[MAPID],M=k&&g3(k)?makeG3Stone(k):makeStone0();M.g3=G3.miss;return M}
-function makeG3Stone(k){const root=new THREE.Group(),S0=stSty(),m=g3Clone(k),fl=k==='obsidian_meteor',K0=fl?1.05:.95;root.add(m);
- const sp=glowSprite(S0.g,4.6);sp.position.y=1.9;root.add(sp);
- return {root,sp,b:m,upd(s){const pu=.5+.5*Math.sin(T*3+s.x),d=1-s.hp/s.maxhp;sp.material.opacity=.25+.3*pu;root.position.x+=s.hitT>0?(R()-.5)*.12:0;m.scale.set(K0,K0*(1-d*.12),K0);if(fl){m.position.y=.08+Math.sin(T*1.4+s.x)*.1;m.rotation.y=T*.25+s.x}else m.rotation.y=s.x}}}
-function makeStone0(){const root=new THREE.Group(),S0=stSty(),body=new THREE.Group();body.scale.setScalar(STSC);root.add(body);
- const rock=S0.sh==='crystal'?std(S0.b,{flatShading:true,roughness:.15,metalness:.2,transparent:true,opacity:.88,emissive:S0.g,emissiveIntensity:.25}):std(S0.b,{flatShading:true,roughness:S0.sh==='jagged'?.9:.55,metalness:.1});
- let g,rr=1.02,nR=6,top=null,rH=2.3;
- if(S0.sh==='pillar'){g=new THREE.CylinderGeometry(.78,1.15,4.4,4,3);g.rotateY(Math.PI/4);top=new THREE.Mesh(new THREE.BoxGeometry(1.9,.45,1.9),rock);top.position.y=4.65;rr=.98;nR=4}
- else if(S0.sh==='crystal'){g=new THREE.CylinderGeometry(.35,1.05,4.8,6,2);top=new THREE.Mesh(new THREE.ConeGeometry(.36,1.4,6),rock);top.position.y=5.5;rr=.82}
- else if(S0.sh==='monolith'){g=new THREE.BoxGeometry(2,4.8,.8,2,4,1);top=new THREE.Mesh(new THREE.CylinderGeometry(1,1,.8,16,1,false,0,Math.PI),rock);top.rotation.z=Math.PI/2;top.rotation.y=Math.PI/2;top.position.y=4.8;nR=2;rr=.42}
- else{g=new THREE.CylinderGeometry(.8,1.3,4.6,6,4);top=new THREE.Mesh(new THREE.ConeGeometry(.8,1.3,6),rock);top.position.y=5.25}
- const p=g.attributes.position,jag=S0.sh==='jagged'?.45:S0.sh==='monolith'?.06:.18;for(let i=0;i<p.count;i++){p.setX(i,p.getX(i)*(1+(hsh(i,7)-.5)*jag));p.setZ(i,p.getZ(i)*(1+(hsh(i,9)-.5)*jag))}g.computeVertexNormals();
- const b=new THREE.Mesh(g,rock);b.position.y=2.3;b.castShadow=true;body.add(b);top.castShadow=true;body.add(top);
- const rm=new THREE.MeshBasicMaterial({color:S0.r});
- for(let k=0;k<nR;k++){const a=nR===2?k*Math.PI+Math.PI/2:nR===4?k*Math.PI/2:k*Math.PI/3+Math.PI/6;const rn=new THREE.Group();rn.position.set(Math.cos(a)*rr,rH,Math.sin(a)*rr);rn.rotation.y=-a+Math.PI/2;body.add(rn);box(rn,.09,1.6,.02,rm,0,0,0).castShadow=false;box(rn,.4,.07,.02,rm,0,.35,0).castShadow=false;box(rn,.3,.07,.02,rm,.05,-.3,0).castShadow=false}
- if(S0.sh==='jagged')for(let k=0;k<7;k++){const a=k*.9;const c=box(body,.06,.9+hsh(k,4)*.8,.02,rm,Math.cos(a)*1.05,1+hsh(k,5)*2.6,Math.sin(a)*1.05);c.rotation.set(0,-a+Math.PI/2,(hsh(k,6)-.5)*.8);c.castShadow=false}
- if(S0.sh==='crystal')for(let k=0;k<5;k++){const a=k*1.25,c=new THREE.Mesh(new THREE.ConeGeometry(.22,1.4+hsh(k,2),5),rock);c.position.set(Math.cos(a)*1.15,.55,Math.sin(a)*1.15);c.rotation.set(Math.sin(a)*.5,0,-Math.cos(a)*.5);body.add(c)}
- else for(let k=0;k<5;k++){const a=k*1.3,r=new THREE.Mesh(ico(.35+hsh(k,3)*.3,0),rock);r.position.set(Math.cos(a)*1.6,.15,Math.sin(a)*1.6);r.castShadow=true;body.add(r)}
- const sp=glowSprite(S0.g,7*STSC);sp.position.y=2.6*STSC;root.add(sp);const hue=S0.h;
- return {root,rm,sp,b,upd(s){const pu=.5+.5*Math.sin(T*3+s.x);sp.material.opacity=.45+.35*pu;rm.color.setHSL(hue,1,.6+.15*pu);root.position.x+=s.hitT>0?(R()-.5)*.12:0;const d=1-s.hp/s.maxhp;b.scale.set(1,1-d*.12,1)}}}
+function makeStone(e){const root=new THREE.Group(),V=metin(e),c=V.c,
+  m=new THREE.Mesh(geo('metin',()=>new THREE.DodecahedronGeometry(1.4,1)),GC['metin'+V.kod]||(GC['metin'+V.kod]=std('#1e1e24',{emissive:c,emissiveIntensity:.13,roughness:.6,flatShading:true})));
+ m.castShadow=true;root.add(m);const ry=e.x,sp=glowSprite(c,5.6);sp.position.y=1.8;root.add(sp);
+ return {root,upd(s){const d=1-s.hp/s.maxhp;sp.material.opacity=.45+.2*Math.sin(T*3+s.x);root.position.x+=s.hitT>0?(R()-.5)*.12:0;m.scale.set(.8,1.7*(1-d*.12),.8);m.position.y=1.4;m.rotation.y=ry+T*.6}}}
 function makeDrop(d){const root=new THREE.Group();
  if(d.gold){const gm=std('#f0c040',{metalness:.9,roughness:.25,emissive:'#6a4a00',emissiveIntensity:.4});for(let i=0;i<4;i++){const c=new THREE.Mesh(geo('coin',()=>cyl(.13,.13,.04,12)),gm);c.position.set((i%2)*.14-.07,.03+i*.045,((i>>1)%2)*.1);root.add(c)}}
  else{const it=d.item,c=isGear(it)?TIERC[it.t]:it.type==='hp'?'#ff5a6a':it.type==='mp'?'#5ab0ff':'#f06a98';
@@ -3354,7 +3345,7 @@ function sync(e,kind,dt){let M=live.get(e);
  if(M&&(M.want&&KK.src[M.want]&&KK.clips||M.g3&&M.g3.some(k=>G3.src[k]))){scene.remove(M.root);live.delete(e);M=null}
  if(e===P){const key=P.cls+P.king+(armor?armor.t+(armor.plus>=9?'g':''):'-')+(weapon?weapon.t+'_'+(weapon.plus>=7)+wcls(weapon)+(weapon.h2?'2':'')+(weapon.mz?'m':'')+(weapon.jm?'j':'')+(weapon.bw?'b'+(weapon.bk|0):'')+(weapon.af!=null?'f'+weapon.af:''):'-')+(weapon2?'L'+weapon2.t+(weapon2.plus>=7)+(weapon2.jm?'j':''):'')+(rodEq?'R'+rodEq.t:'')+(M&&M.want?'w':'');if(M&&M.key!==key){scene.remove(M.root);live.delete(e);M=null}if(!M){M=buildFor(P);M.key=key;scene.add(M.root);live.set(e,M)}}
  if(M&&e.kind==='peer'){const key=e.rv.cls+e.rv.king+e.wt+'_'+(e.plus>=7)+e.at+(e.ap>=9)+e.wh+e.wj+e.wb+e.wf+(e.nw?'n':'')+(e.w2?'L'+e.w2.t+(e.w2.plus>=7)+e.w2.jm:'');if(M.key==null)M.key=key;else if(M.key!==key){scene.remove(M.root);live.delete(e);M=null}}
- if(!M){M=kind==='stone'?makeStone():kind==='drop'?makeDrop(e):buildFor(e);scene.add(M.root);live.set(e,M)}
+ if(!M){M=kind==='stone'?makeStone(e):kind==='drop'?makeDrop(e):buildFor(e);scene.add(M.root);live.set(e,M)}
  M.seen=frame;const gy=hgt(e.x,e.y);M.root.position.set(e.x*S3,gy,e.y*S3);
  if(kind==='stone'||kind==='drop'){M.upd(e);if(kind==='drop')M.root.position.y+=Math.sin(T*3+e.x)*.05;return}
  M.root.scale.setScalar(e.sc||1);
@@ -3422,7 +3413,7 @@ function draw(dt){dt=dt||0;
  const tg=P.target;
  for(const n of NPCS)lab3(n,2.35*(n.sc||1),n.n,'#f3d98b');
  if(!P.dead&&running){lab3(P,P.mount?3.8:2.35,(GM?'[GM] ':'')+P.name,KING[P.king]?KING[P.king].c:'#fff');const mg2=myGuild();if(mg2)lab3(P,P.mount?4.13:2.68,'«'+mg2.n+'»','#9ad0ff')}
- for(const s of stones)lab3(s,4.3,'Sv.'+s.lvl+' '+stSty().n,dcol(s.lvl),s.hp/s.maxhp);
+ for(const s of stones)lab3(s,4.3,'Sv.'+s.lvl+' '+metin(s).n,'#ffffff',s.hp/s.maxhp);
  for(const o of PORT3){o.ring.rotation.z+=.02;o.sw.material.opacity=.32+Math.sin(T*3)*.14}
  drawFish();for(const f of FIRES)if(f.fl){const k=1+Math.sin(T*17+f.x)*.08+Math.sin(T*29)*.05;f.fl.scale.set(1,k,1);f.fl.rotation.y+=.03;f.sp.scale.setScalar(3*(.92+Math.sin(T*13+f.y)*.08))}
  if(MAPID==='home')for(const f of WAR.fl)lab3(f,3.3,'Sancak '+f.n+(f.own?' · '+KING[f.own].n:'')+(WAR.ph==='war'&&f.pk?' %'+Math.round(f.prog*100):''),f.own?KING[f.own].c:'#e8dcc0',null);
@@ -3548,7 +3539,7 @@ function hud(){calc();
  $('mpb').style.width=(100*P.mp/S.mmp)+'%';$('mpt').textContent=Math.floor(P.mp)+' / '+S.mmp;
  {const b=[];if(P.shield>0)b.push((P.shieldN||'Kalkan')+' '+Math.ceil(P.shield));if(P.pspd>0)b.push('Rüzgâr '+Math.ceil(P.pspd));if(P.pasp>0)b.push('Şimşek '+Math.ceil(P.pasp));for(const mk of MARKK){const B=BPOT[mk],v=P[B.k];if(v>0)b.push(B.b+' '+(v>=60?Math.ceil(v/60)+'dk':Math.ceil(v)))}if(P.bless>0)b.push('Kutsama '+Math.ceil(P.bless));if(P.rage>0)b.push('Nara '+Math.ceil(P.rage));if(P.evade>0)b.push('Pelerin '+Math.ceil(P.evade));const vz=P.vicT>0?'Zafer '+fmtT(P.vicT):'';const fk=Object.keys(P.fb||{}).filter(k=>P.fb[k]>0),fz=fk.length?'Balık: '+fk.map(k=>FBN[k]+' '+fmtT(P.fb[k])).join(', '):'';const pr=[b.length?b.join(' · ')+' sn':'',vz,fz].filter(Boolean);$('buff').textContent=pr.length?pr.join(' · '):(zoneAt(P.x,P.y)===0?'Güvenli bölge · hızlı iyileşme':'')}
  const xn=need(P.lvl);$('xpb').style.width=(100*P.xp/xn)+'%';$('xpt').textContent='TP %'+(100*P.xp/xn).toFixed(1);
- const t=P.target;if(t&&!t.gone&&!t.boss){$('tg').hidden=false;$('tgn').textContent='Sv.'+t.lvl+' '+(t.kind==='stone'?stSty().n:(t.el?'Lider ':'')+t.m.n);$('tgn').style.color=dcol(t.lvl);$('tgb').style.width=(100*t.hp/t.maxhp)+'%';$('tgt').textContent=Math.max(0,Math.ceil(t.hp))+' / '+t.maxhp}else $('tg').hidden=true;
+ const t=P.target;if(t&&!t.gone&&!t.boss){$('tg').hidden=false;$('tgn').textContent='Sv.'+t.lvl+' '+(t.kind==='stone'?metin(t).n:(t.el?'Lider ':'')+t.m.n);$('tgn').style.color=dcol(t.lvl);$('tgb').style.width=(100*t.hp/t.maxhp)+'%';$('tgt').textContent=Math.max(0,Math.ceil(t.hp))+' / '+t.maxhp}else $('tg').hidden=true;
  skEls.forEach((el,i)=>{const s=SK[i];el.querySelector('.cd').style.height=(s.cd?100*P.cds[i]/s.cd:0)+'%';el.classList.toggle('low',!!(s.mp&&P.mp<s.mp)||((i===6||i===7)&&!countOf(i===6?'hp':'mp')));if(i>=6)el.querySelector('.n').textContent=countOf(i===6?'hp':'mp')});
  const sb=$('sptb');sb.hidden=!P.spt;sb.textContent=P.spt;
  const pb=$('ptsb');pb.hidden=!P.pts;pb.textContent=P.pts;
@@ -3925,10 +3916,10 @@ function detail(it,eq){const mkv=eq==='mk';if(mkv)eq=false;const g=isGear(it);co
  if(it.type==='cfish'){const F=FISH[it.f];h+=`<p>Yersen <b>${FDUR/60} dakika</b> boyunca: <b style="color:#9fe0a0">${fishEff(F)}</b></p>`+(P.fb&&P.fb[F.b]>0?`<p class="dim">Etkin: ${fmtT(P.fb[F.b])} kaldı (yersen süre yenilenir).</p>`:'')}
  if(it.type==='hp')h+='<p>Canın %30’unu doldurur.</p><p class="dim">Kısayol: 6</p>';
  if(it.type==='mp')h+='<p>Mananın %35’ini doldurur.</p><p class="dim">Kısayol: 7</p>';
- if(it.type==='shard')h+='<p>Ruh Taşlarından düşer. Demircide +3 ve üstü yükseltmelerde gerekir (+6 sonrası 2 adet).</p>';
+ if(it.type==='shard')h+='<p>Metin Taşlarından düşer. Demircide +3 ve üstü yükseltmelerde gerekir (+6 sonrası 2 adet).</p>';
  if(it.type==='ring'){const cd=ringCd();h+='<p>Kullandığında dünya haritası açılır: istediğin şehre (köy, bölge ya da zindan girişine) anında ışınlanırsın. Bulunduğun haritanın şehir merkezine de dönebilirsin.</p><p class="dim">Bekleme süresi: '+RING_CD+' sn · Kısayol: T</p>'+(cd?'<p style="color:#ffb36a">Yeniden kullanılabilir: '+cd+' sn</p>':'')}
- if(it.type==='ore')h+='<p>Ruh Taşlarından, seçkin yaratıklardan ve bosslardan düşer. Demircide +6 ve üstü yükseltmelerde gerekir.</p>';
- if(it.type==='seal')h+=it.t?'<p>Demircide kullanılır: başarı şansını <b>%'+UP_USTA+'</b> artırır ve başarısızlıkta eşyayı korur.</p><p class="dim">Bosslardan düşer veya Tüccar’dan alınır.</p>':'<p>Demircide kullanılır: başarısızlıkta eşya <b>kırılmaz</b> ve seviyesi düşmez.</p><p class="dim">Tüccar’dan alınır, Ruh Taşlarından da düşebilir.</p>';
+ if(it.type==='ore')h+='<p>Metin Taşlarından, seçkin yaratıklardan ve bosslardan düşer. Demircide +6 ve üstü yükseltmelerde gerekir.</p>';
+ if(it.type==='seal')h+=it.t?'<p>Demircide kullanılır: başarı şansını <b>%'+UP_USTA+'</b> artırır ve başarısızlıkta eşyayı korur.</p><p class="dim">Bosslardan düşer veya Tüccar’dan alınır.</p>':'<p>Demircide kullanılır: başarısızlıkta eşya <b>kırılmaz</b> ve seviyesi düşmez.</p><p class="dim">Tüccar’dan alınır, Metin Taşlarından da düşebilir.</p>';
  if(it.count>1)h+=`<div class="st"><span>Adet</span><span>${it.count}</span></div>`;
  h+=`<hr><div class="st"><span>Satış değeri</span><span class="gold">${fmt(itemVal(it))} altın</span></div>`;
  if(mkv)return h;
@@ -4039,7 +4030,7 @@ BRW.addEventListener('click',e=>{const b=e.target.closest('[data-br]');if(b){brP
 $('skw').addEventListener('click',e=>{if(e.target.closest('[data-brop]'))brOpen()});
 function renderSkw(){const C=CLS[P.cls],a=alignOf(P.align||0);
  let h=(P.br!=null?`<p>Yolun: <b style="color:#ffd27a">${C.br[P.br].n}</b></p>`:P.lvl>=5?`<p><button class="btn" data-brop>⚑ Yolunu seç</button> <span class="dim">Beceri öğrenmek için önce yolunu seçmelisin.</span></p>`:`<p class="dim">5. seviyede yolunu seçeceksin: ${C.br.map(B=>B.n).join(' / ')}</p>`)+`<p>Beceri puanı: <b class="gold">${P.spt}</b> · Ruh Kristali: <b class="gold">${countOf('crystal')}</b> · Derece: <b style="color:${a[2]}">${P.align||0} ${a[1]}</b></p>
- <p class="dim" style="font-size:12px;margin-top:-4px">Tüm beceriler seviye 5’te açılır, her seviyede 1 beceri puanı gelir. 17. puanda beceri <b style="color:#86e6ff">M1</b> olur. M1’den M10’a her seviye için ${BOOKS} beceri kitabı okunur. M10’dan sonra <b style="color:#ff8fbd">G1–G10</b> için her seviyede ${CRYS} Ruh Kristali okunur; G10’dan <b style="color:#ffd36a">P</b>’ye ${CRYS_P} kristal gerekir. Her kristal derecesini eksiye düşürür; <b>Arınma Fasulyesi</b> eksi dereceyi 500’er 500’er sıfıra yaklaştırır. Kitap ve kristaller Ruh Taşlarından düşer.</p>`;
+ <p class="dim" style="font-size:12px;margin-top:-4px">Tüm beceriler seviye 5’te açılır, her seviyede 1 beceri puanı gelir. 17. puanda beceri <b style="color:#86e6ff">M1</b> olur. M1’den M10’a her seviye için ${BOOKS} beceri kitabı okunur. M10’dan sonra <b style="color:#ff8fbd">G1–G10</b> için her seviyede ${CRYS} Ruh Kristali okunur; G10’dan <b style="color:#ffd36a">P</b>’ye ${CRYS_P} kristal gerekir. Her kristal derecesini eksiye düşürür; <b>Arınma Fasulyesi</b> eksi dereceyi 500’er 500’er sıfıra yaklaştırır. Kitap ve kristaller Metin Taşlarından düşer.</p>`;
  C.sk.forEach((s,i)=>{const L=skLv(i),v=skVal(s,Math.max(1,L)),why=canUp(i),lock=P.lvl<s.lv,nb=bookCount(i),nc=countOf('crystal');
   let btn,prog='';
   if(lock||L<SK_M)btn=`<button class="btn up1" data-su="${i}" ${why?'disabled':''} title="${why||'Beceri puanı harca'}" aria-label="${s.n} geliştir">${L?'+':'Öğren'}</button>`;
@@ -4097,7 +4088,7 @@ function renderSmith(){const {L,E}=smList();let it=smGet(smSel);if(!it&&L.length
 function smSpark(){const a=$('anv');if(!a)return;for(let i=0;i<14;i++){const s=document.createElement('i');s.className='sprk';const an=Math.random()*Math.PI*2,d=30+Math.random()*50;s.style.setProperty('--dx',Math.cos(an)*d+'px');s.style.setProperty('--dy',Math.sin(an)*d-20+'px');s.style.animationDelay=(Math.random()*.9)+'s';a.appendChild(s)}}
 function smResult(cls,txt){const r=$('smith');const d=document.createElement('div');d.className='res '+cls;d.textContent=txt;r.appendChild(d);setTimeout(()=>d.remove(),1700)}
 function smForge(){if(smBusy)return;const k=smSel,it=smGet(k);if(!it||it.plus>=9)return;const c=upCost(it),m=upMat(it.plus),seal=smSeal,danger=it.plus>=UP_SAFE;
- if(P.gold<c){log('Yeterli altının yok.','#ff8a8a');return}if(countOf('shard')<m.shard){log('Yeterli Ruh Parçası yok ('+m.shard+' gerekli).','#ff8a8a');return}if(countOf('ore')<m.ore){log('Ejder Cevheri gerekli. Ruh Taşlarından ve bosslardan düşer.','#ff8a8a');return}
+ if(P.gold<c){log('Yeterli altının yok.','#ff8a8a');return}if(countOf('shard')<m.shard){log('Yeterli Ruh Parçası yok ('+m.shard+' gerekli).','#ff8a8a');return}if(countOf('ore')<m.ore){log('Ejder Cevheri gerekli. Metin Taşlarından ve bosslardan düşer.','#ff8a8a');return}
  if(seal>=0&&!countSeal(seal)){smSeal=-1;renderSmith();return}
  if(danger&&seal<0&&!gAsk('up'+k,'Mühürsüz yükseltme: başarısız olursa '+itemName(it)+' KIRILACAK!'))return;
  P.gold-=c;takeN('shard',m.shard);takeN('ore',m.ore);if(seal>=0)takeSeal(seal);
@@ -4140,7 +4131,7 @@ function newGame(cls,name,king,rate){cls=CLS[cls]?cls:'war';Object.assign(P,{mkq
  if(P.rate===5){P.lvl=15;P.pts=42;P.spt=14;P.gold=20000;inv=[{id:13,type:'ring',t:0},{id:3,type:'schest',count:1},{id:5,type:'shard',count:5},{id:11,type:'ore',count:2},{id:12,type:'seal',t:0,count:2}]}
  if(P.rate===5&&cls==='war')inv.push({id:++uid,type:'weapon',t:2,plus:6,c:'war',h2:1});
  genRoster();mobs=mobs.filter(m=>m.type!=='rival');calc();P.hp=S.mhp;P.mp=S.mmp}
-function start(){setTimeout(()=>{if(running&&P.lvl>=5&&P.br==null)brOpen()},2500);if(P.map&&P.map!==MAPID&&MAPS[P.map])setMapNow(P.map);warInitFlags();$('create').hidden=true;$('ksel').hidden=true;hideCsel();cselOn=false;$('title').hidden=true;$('srv').hidden=true;$('sband').hidden=true;$('sver').hidden=true;$('create').hidden=true;buildSK();$('hud').hidden=false;cam.x=P.x;cam.y=P.y;running=true;const pb=$('bPk');pb.classList.toggle('on',!!P.pk);pb.querySelector('em').textContent=P.pk?'PK: Açık':'PK: Kapalı';uiDirty=true;log('Hoş geldin! Buradasın: '+MAP.n+' · '+MAP.zn[0]+'. Köyün dışındaki pembe ışıklı Ruh Taşlarını bul ve kır!','#f7a3c4');log('Köydeki Tüccar iksir satar, Demirci silahını güçlendirir, Yol Ustası seni başka bölgelere ışınlar (Dünya haritası: M ya da mini haritaya tıkla).','#e8dcc0');log('Dikkat: rakip krallıkların oyuncuları köy dışında sana saldırır!',KING[P.king].c);save()}
+function start(){setTimeout(()=>{if(running&&P.lvl>=5&&P.br==null)brOpen()},2500);if(P.map&&P.map!==MAPID&&MAPS[P.map])setMapNow(P.map);warInitFlags();$('create').hidden=true;$('ksel').hidden=true;hideCsel();cselOn=false;$('title').hidden=true;$('srv').hidden=true;$('sband').hidden=true;$('sver').hidden=true;$('create').hidden=true;buildSK();$('hud').hidden=false;cam.x=P.x;cam.y=P.y;running=true;const pb=$('bPk');pb.classList.toggle('on',!!P.pk);pb.querySelector('em').textContent=P.pk?'PK: Açık':'PK: Kapalı';uiDirty=true;log('Hoş geldin! Buradasın: '+MAP.n+' · '+MAP.zn[0]+'. Köyün dışındaki parlayan Metin Taşlarını bul ve kır!','#f7a3c4');log('Köydeki Tüccar iksir satar, Demirci silahını güçlendirir, Yol Ustası seni başka bölgelere ışınlar (Dünya haritası: M ya da mini haritaya tıkla).','#e8dcc0');log('Dikkat: rakip krallıkların oyuncuları köy dışında sana saldırır!',KING[P.king].c);save()}
 let saved=null;
 let pickC='war',pickK='red',pickR=5;
 const KDESC={red:'Ateş ve cesaret',blue:'Rüzgâr ve bilgelik',gold:'Toprak ve onur'};
