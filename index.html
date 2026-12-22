@@ -4388,7 +4388,7 @@ const NMI=(()=>{const L=[],pl=k=>BPOT[k].d.replace(/<\/?b>/g,'').replace(/^\d+ d
  a('seal0','yuk',SEALN[0],8,{ic:'seal0',fx:'Yükseltmede eşyayı korur.',ch:['1 adet'],g:[{type:'seal',t:0,count:1}]});a('seal1','yuk',SEALN[1],30,{ic:'seal1',fx:'Yükseltmede +%10 şans ve koruma.',ch:['1 adet'],g:[{type:'seal',t:1,count:1}]});
  EFN.slice(0,3).forEach((n,i)=>a('ench'+i,'yuk',n,[8,12,45][i],{ic:'ench'+i,fx:['Eşyaya efsun ekler (en çok 4).','Eşyanın efsunlarını yeniden belirler.','4 efsunlu eşyaya 5. efsunu ekler.'][i],ch:['1 adet'],g:[{type:'ench',t:i,count:1}]}));
  a('shard','yuk','Ruh Parçası',10,{ic:'shard',q:10,fx:'Yükseltme malzemesi.',ch:['10 adet'],g:all(['shard'],10)});
- for(const k of Object.keys(MNT))if(k!=='horse')a('m_'+k,'binek',MNT[k].n,{manul:150,lion:220,lw:300,lg:340,lr:400,lb:480}[k]||400,{mnt:k,mx:10,fx:'Binerken hareket hızı ×'+MNT[k].spd,ch:[MNTD+' gün','Bu karaktere'],bd:1});
+ for(const k of Object.keys(MNT))if(k!=='horse')a('m_'+k,'binek',MNT[k].n,{manul:80,lion:100,lw:130,lg:150,lr:175,lb:200}[k]||200,{mnt:k,mx:10,fx:'Binerken hareket hızı ×'+MNT[k].spd,ch:[MNTD+' gün','Bu karaktere'],bd:1});
  for(const k in COS)a('c_'+k,'kos',COS[k].n,COS[k].p,{cos:k,w:k==='gec'||k==='ejd',mx:10,fx:COS[k].d+' Yalnız görünümü değiştirir.',ch:[COSD+' gün','Bu karaktere'],bd:1});
  a('xpt','ozel',EPN.xpt,12,{ic:'xpt',w:1,fx:'Kazandığın TP +%50',ch:['60 dk'],bd:1,g:all(['xpt'],1)});a('gdt','ozel',EPN.gdt,10,{ic:'gdt',fx:'Yerden aldığın altın +%50',ch:['60 dk'],bd:1,g:all(['gdt'],1)});
  a('tcam','ozel','Ticaret Camı',30,{ic:'tcam',w:1,cam:7,mx:10,fx:'Tüccar dükkânını her yerden açar.',ch:['7 gün','Bu karaktere'],bd:1});
