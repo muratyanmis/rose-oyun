@@ -1463,21 +1463,21 @@ const mntPerm=k=>k==='horse'||(Array.isArray(P.mnts)&&P.mnts.includes(k)),mntOwn
 const ENS={open:{mnt:1,mrk:1,yuk:1},sel:'m:crm',q:1,f:''};
 const ENCAT=[{id:'mnt',n:'Binekler',it:()=>Object.keys(MNT).filter(k=>k!=='horse').map(k=>'b:'+k)},{id:'mrk',n:'Markalar',it:()=>MARKK.map(k=>'m:'+k)},{id:'yuk',n:'Yükseltme',it:()=>ENYUK.map((x,i)=>'e:'+i)}];
 /* Yükseltme bölümü: efsun nesneleri (sıra EFN ile aynı) */
-const ENYUK=[{cost:25,d:'Eşyaya efsun ekler (en çok 4 efsun).'},{cost:35,d:'Eşyanın efsunlarını yeniden belirler.'},{cost:150,d:'4 efsunlu eşyaya 5. efsunu ekler.'}];
+const ENYUK=[{cost:5,d:'Eşyaya efsun ekler (en çok 4 efsun).'},{cost:15,n:10,d:'Eşyanın efsunlarını yeniden belirler. Her üretimde 10 adet çıkar.'},{cost:10,d:'4 efsunlu eşyaya 5. efsunu ekler.'}];
 /* binek önizlemesi: gerçek 3B modelden yandan çizilmiş resim (önbellekli) */
 const MICO={};function mntIco(k){if(MICO[k])return `<img src="${MICO[k]}" alt="">`;let url='';try{const pr=prv(),H=k==='horse'?mkHorse(P.king||'red',0,false):mkCatMount(k,P.king||'red');if(H.tg)scene.remove(H.tg);
  const g=H.g;g.rotation.y=-.75;g.updateMatrixWorld(true);const bb=new THREE.Box3().setFromObject(g),c=bb.getCenter(new THREE.Vector3()),sz=bb.getSize(new THREE.Vector3()),R=Math.max(sz.x,sz.y,sz.z)*.5;
  const cam=new THREE.PerspectiveCamera(30,1,.1,100);const dist=R/Math.tan(Math.PI/12);cam.position.set(c.x,c.y+R*.35,c.z+dist);cam.lookAt(c);pr.sc.add(g);pr.r.render(pr.sc,cam);pr.sc.remove(g);const cv=document.createElement('canvas');cv.width=cv.height=200;const x=cv.getContext('2d'),bg=x.createRadialGradient(100,110,10,100,110,100);bg.addColorStop(0,'rgba(255,220,160,.55)');bg.addColorStop(1,'rgba(255,220,160,0)');x.fillStyle=bg;x.fillRect(0,0,200,200);x.drawImage(pr.r.domElement,0,0,200,200);url=cv.toDataURL('image/png')}catch(e){}
  if(url)MICO[k]=url;return url?`<img src="${url}" alt="">`:`<span style="font-size:30px;line-height:1">🐾</span>`}
-const enrInfo=id=>{const [t,k]=id.split(':');if(t==='b'){const m=MNT[k];return {n:m.n,d:m.d+' Binerken hareket hızı ×'+m.spd+'.',cost:m.cost,ico:mntIco(k),mnt:k}}if(t==='e'){const y=ENYUK[k],it={type:'ench',t:+k};return {n:itemName(it),d:y.d+' Envanterden kullanılır.',cost:y.cost,ico:`<img src="${iconOf(it)}" alt="">`,mk:it}}return {n:itemName({type:k}),d:BPOT[k].d.replace(/<\/?b>/g,'')+' Envanterden kullanılır.',cost:MARKC,ico:`<img src="${ICON[k]}" alt="">`,mk:{type:k}}};
+const enrInfo=id=>{const [t,k]=id.split(':');if(t==='b'){const m=MNT[k];return {n:m.n,d:m.d+' Binerken hareket hızı ×'+m.spd+'.',cost:m.cost,ico:mntIco(k),mnt:k}}if(t==='e'){const y=ENYUK[k],it={type:'ench',t:+k};return {n:itemName(it),d:y.d+' Envanterden kullanılır.',cost:y.cost,ico:`<img src="${iconOf(it)}" alt="">`,mk:it,pk:y.n||1}}return {n:itemName({type:k}),d:BPOT[k].d.replace(/<\/?b>/g,'')+' Envanterden kullanılır.',cost:MARKC,ico:`<img src="${ICON[k]}" alt="">`,mk:{type:k}}};
 function renderEnr(){const n=fgCount('enr'),f=ENS.f.trim().toLocaleLowerCase('tr');
  let L=`<div class="ens"><span>🔍</span><input id="enq" placeholder="Eşya ara…" value="${ENS.f.replace(/"/g,'&quot;')}"><button type="button" data-ex="1" aria-label="Temizle">×</button></div>`;
  for(const c of ENCAT){const ids=c.it().filter(id=>!f||enrInfo(id).n.toLocaleLowerCase('tr').includes(f));if(f&&!ids.length)continue;const op=ENS.open[c.id]||f;
   L+=`<button type="button" class="enc" data-ec="${c.id}"><span>${op?'▾':'▸'} ${c.n}</span><b>${ids.length}</b></button>`;
   if(op)L+=ids.map(id=>`<button type="button" class="enr${ENS.sel===id?' on':''}" data-es="${id}">${enrInfo(id).n}</button>`).join('')}
  const I=enrInfo(ENS.sel),own=I.mnt&&mntPerm(I.mnt),act=own&&(P.mt||'horse')===I.mnt,q=I.mk?ENS.q:1,need=I.cost*q,ok=n>=need;
- let Rt=`<div class="enh">◆ ${I.n}${I.mk?' ('+q+' adet)':''} ◆</div><div class="end">${I.d}</div>
- <div class="enx"><div class="encol"><div class="eslot">${I.ico}${I.mk?`<i>${q}</i>`:''}</div>${I.mk?`<div class="enqty"><button type="button" data-eq="-1">‹</button><input id="enqn" type="number" min="1" max="99" value="${q}"><button type="button" data-eq="1">›</button></div>`:''}</div>
+ let Rt=`<div class="enh">◆ ${I.n}${I.mk?' ('+q*(I.pk||1)+' adet)':''} ◆</div><div class="end">${I.d}</div>
+ <div class="enx"><div class="encol"><div class="eslot">${I.ico}${I.mk?`<i>${q*(I.pk||1)}</i>`:''}</div>${I.mk?`<div class="enqty"><button type="button" data-eq="-1">‹</button><input id="enqn" type="number" min="1" max="99" value="${q}"><button type="button" data-eq="1">›</button></div>`:''}</div>
  <div class="enarr">⬅</div><div class="encol"><div class="eslot"><img src="${ICON.enr}" alt=""><i>${need}</i></div><div class="enhave" style="color:${ok?'#8fe08a':'#ff7a6a'}">${n}/${need}</div></div></div>
  <div class="enf"><span>Ücret</span><b>⚡ ${need} Enerji Parçası</b>${act?'<em>Kullanılıyor</em>':own?`<button type="button" class="btn" data-eu="1">Kullan</button>`:`<button type="button" class="btn" data-eb="1" ${ok?'':'disabled'}>${I.mnt?'Satın al':'Üret'}</button>`}</div>`;
  const eb=$('enb'),scK=['.enl','.enr2','.enw2'],scV=scK.map(k=>{const e=eb.querySelector(k);return e?e.scrollTop:0}),scB=eb.scrollTop,scW=eb.closest('.win'),scWV=scW?scW.scrollTop:0;
@@ -1486,10 +1486,10 @@ function renderEnr(){const n=fgCount('enr'),f=ENS.f.trim().toLocaleLowerCase('tr
  scK.forEach((k,j)=>{const e=eb.querySelector(k);if(e)e.scrollTop=scV[j]});eb.scrollTop=scB;if(scW)scW.scrollTop=scWV}
 function enrBuyMount(k){const m=MNT[k];if(!m||mntPerm(k))return;if(fgCount('enr')<m.cost){log('Yeterli Enerji Parçası yok.','#ff8a8a');return}fgTake('enr',m.cost);P.mnts=[...(Array.isArray(P.mnts)?P.mnts:[]),k];if(P.mntx)delete P.mntx[k];P.mt=k;sfx('lvl');log('🐾 '+m.n+' artık senin! Binmek için At düğmesini kullan.','#9fe0a0');calc();uiDirty=true;renderEnr();save()}
 function enrUseMount(k){if(!MNT[k]||!mntOwn(k))return;P.mt=k;log('🐾 Binek seçildi: '+MNT[k].n,'#e8dcc0');calc();renderEnr();save()}
-function enrBuyMark(it,cost,q){q=clamp(q|0||1,1,99);if(fgCount('enr')<cost*q){log('Yeterli Enerji Parçası yok.','#ff8a8a');return}if(!addItem(Object.assign({id:++uid},it,{count:q})))return;fgTake('enr',cost*q);sfx('coin');log('✦ '+itemName(it)+(q>1?' ×'+q:'')+' üretildi.','#7fd6ff');uiDirty=true;renderEnr();save()}
+function enrBuyMark(it,cost,q,pk){pk=pk||1;q=clamp(q|0||1,1,99);if(fgCount('enr')<cost*q){log('Yeterli Enerji Parçası yok.','#ff8a8a');return}if(!addItem(Object.assign({id:++uid},it,{count:q*pk})))return;fgTake('enr',cost*q);sfx('coin');log('✦ '+itemName(it)+(q*pk>1?' ×'+q*pk:'')+' üretildi.','#7fd6ff');uiDirty=true;renderEnr();save()}
 $('enb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,I=enrInfo(ENS.sel);
  if(d.ex){ENS.f='';renderEnr()}else if(d.ec){ENS.open[d.ec]=!ENS.open[d.ec];renderEnr()}else if(d.es){ENS.sel=d.es;ENS.q=1;renderEnr()}else if(d.eq){ENS.q=clamp(ENS.q+(+d.eq),1,99);renderEnr()}
- else if(d.eu&&I.mnt)enrUseMount(I.mnt);else if(d.eb){if(I.mnt)enrBuyMount(I.mnt);else enrBuyMark(I.mk,I.cost,ENS.q)}});
+ else if(d.eu&&I.mnt)enrUseMount(I.mnt);else if(d.eb){if(I.mnt)enrBuyMount(I.mnt);else enrBuyMark(I.mk,I.cost,ENS.q,I.pk)}});
 $('enb').addEventListener('input',e=>{if(e.target.id==='enq'){ENS.f=e.target.value;ENS.focus=1;renderEnr()}});$('enb').addEventListener('change',e=>{if(e.target.id==='enqn'){ENS.q=clamp(Math.round(+e.target.value||1),1,99);renderEnr()}});
 $('bEnr').addEventListener('click',()=>{const w=$('enw');w.hidden=!w.hidden;if(!w.hidden)renderEnr()});
 const DRDROP=.15,FGN=5;
