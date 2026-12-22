@@ -2134,7 +2134,10 @@ function kill(t){t.gone=true;if(P.target===t)P.target=null;
   const f=P.rate>1;bk();bk();if(R()<(f?.9:.7))bk();if(R()<(f?.6:.4))bk();if(R()<(f?.3:.15))bk();const cr=()=>drop(t.x,t.y,{item:{id:++uid,type:'crystal',count:1}});if(R()<(f?.8:.6))cr();if(R()<(f?.4:.25))cr();
   metinDrop(t);addAlign(15+t.lvl);log(metin(t).n+' yok edildi!','#f7a3c4');}
 }
-function hitPlayer(e,force,mult){if(P.dead||(!force&&dst(e,P)>e.r+48))return;if(P.evade>0&&R()<P.evadeV){float(P.x,P.y,'Iska','#c9b8ff',false,2.6);return}const E9=S.ef||{};if(e.range&&E9.adg&&R()<E9.adg/100){float(P.x,P.y,'Savuşturma','#c9b8ff',false,2.6);return}if(!e.range&&E9.blk&&R()<E9.blk/100){float(P.x,P.y,'Blok','#ffe08a',false,2.6);return}let v=(e.atk*(mult||1)*(.85+R()*.3)-S.def*.6)*efDef(e);if(P.shield>0)v*=1-P.shieldV;if(S.dr)v*=1-S.dr;v=Math.max(1,Math.round(v));P.hp-=v;efAfterHit(v,e);P.combat=4;P.hitT=.15;sfx('hurt');float(P.x+(R()-.5)*12,P.y,'-'+v,'#ff6b6b',false,2.4);if(P.hp<=0)die(e)}
+/* canavar hasarı: güç çarpanı (normal, patron) ve savunmanın ne kadar yüksek olursa olsun geçiremeyeceği en düşük pay */
+const MOBD=1.5,BOSSD=1.25,MOBMIN=.25;
+function hitVal(e,mult){let a=e.atk*(mult||1)*(.85+R()*.3);if(e.type==='rival')return a-S.def*.6;a*=/boss$|^dragon$/.test(e.type)?BOSSD:MOBD;return Math.max(a-S.def*.6,a*MOBMIN)}
+function hitPlayer(e,force,mult){if(P.dead||(!force&&dst(e,P)>e.r+48))return;if(P.evade>0&&R()<P.evadeV){float(P.x,P.y,'Iska','#c9b8ff',false,2.6);return}const E9=S.ef||{};if(e.range&&E9.adg&&R()<E9.adg/100){float(P.x,P.y,'Savuşturma','#c9b8ff',false,2.6);return}if(!e.range&&E9.blk&&R()<E9.blk/100){float(P.x,P.y,'Blok','#ffe08a',false,2.6);return}let v=hitVal(e,mult)*efDef(e);if(P.shield>0)v*=1-P.shieldV;if(S.dr)v*=1-S.dr;v=Math.max(1,Math.round(v));P.hp-=v;efAfterHit(v,e);P.combat=4;P.hitT=.15;sfx('hurt');float(P.x+(R()-.5)*12,P.y,'-'+v,'#ff6b6b',false,2.4);if(P.hp<=0)die(e)}
 function die(by){sfx('die');P.mount=false;P.hp=0;P.dead=3;P.target=null;P.moveTo=null;P.deadAt=RT();P.deadAsk=!duel;$('dead').hidden=false;deadUi();
  if(by&&by.type==='rival'&&by.kind!=='peer'){by.rv.k++;P.deaths++;if(!by.duel)warScore(by.rv.king,10);log('['+KING[by.rv.king].n+'] '+by.rv.name+' seni alt etti!',KING[by.rv.king].c);by.aggro=false}
  if(duel){endDuel(false);return}
