@@ -813,7 +813,7 @@ const BWN=['Bambu Yay','Çelik Yay','Kızıl Yay','Ejder Yayı','Gül Yayı','Y�
 const BKM=[{n:'',a:1,s:1,r:240},{n:'Uzun',a:1.12,s:1.12,r:290,d:'Uzun Yay: menzil 290, saldırı +%12, saldırı hızı −%11'},{n:'Hilal',a:.92,s:.85,r:220,d:'Hilal Yay: menzil 220, saldırı −%8, saldırı hızı +%18'}],BKK=['bow','bowL','bowH'];
 const bowName=it=>{const b=isSp(it)?SPW[it.sp].nb:BWN[it.t];const k=it.bk|0;return k?b.replace(/ (Yayı?)$/,' '+BKM[k].n+' $1'):b};
 const isBow=it=>!!(it&&it.type==='weapon'&&it.bw),isArch=()=>P.cls==='asn'&&P.br===1;
-const AFN={mag:['Ateş','Buz','Yıldırım'],sha:['Saldırı','Şifa']},AFC={mag:['#ff6a2a','#8ad8ff','#ffe14a'],sha:['#ff9a7a','#9affc8']},AFM=1.15;
+const AFN={mag:['Ateş','Buz','Yıldırım']},AFC={mag:['#ff6a2a','#8ad8ff','#ffe14a']},AFM=1.15;
 const hasAf=it=>!!(it&&it.type==='weapon'&&it.af!=null&&AFN[wcls(it)]&&AFN[wcls(it)][it.af]);
 const wCol=it=>hasAf(it)?AFC[wcls(it)][it.af]:WPN[it.t].c;
 /* 30 ve 75. seviye özel silahlar: ortalama zarar + , beceri hasarı − (kendi tasarımımız) */
