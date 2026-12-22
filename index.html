@@ -2175,15 +2175,20 @@ function endDuel(win){if(!duel)return;const e=duel.e;duel=null;$('cdown').hidden
  else if(win===false){P.ap=Math.max(0,P.ap-10);log('Düelloyu kaybettin. -10 arena puanı','#ff8a8a')}
  else log('Süre doldu, düello berabere.','#ccc');
  P.leaveT=2.2;uiDirty=true;save()}
+/* hedef yokken boşa vuruş (Boşluk) */
+function airSwing(){if(P.dead||P.atkCd>0)return;if(P.mount)toggleMount(true);P.atkCd=S.aspd;P.atkT=.25;sfx('swing');const col=CLS[P.cls].col;
+ if(S.range){const r=Math.min(S.range,220);fx.push({k:'orb',x:P.x,y:P.y-30,x2:P.x+P.dir*r,y2:P.y-30,t:0,d:.22,c:isBow(weapon)?'#f0e0b0':col,arr:isBow(weapon)})}else fx.push({k:'slash',x:P.x,y:P.y,dir:P.dir,t:0,d:.2,c:col})}
 function autoTarget(){let b=null,bd=360;for(const e of enemies()){if(!!e.ina!==!!P.ina&&e.kind==="mob")continue;const d=dst(e,P);if(d<bd){bd=d;b=e}}if(b){P.target=b;P.moveTo=null;P.npc=null}}
 
 /* ---------- giriş ---------- */
 const keys={};
-addEventListener('keydown',e=>{if(!running)return;if(e.target&&(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'))return;const k=e.key.toLowerCase();if(k==='enter'){e.preventDefault();openChat();return}keys[k]=true;
- if(k===' '){e.preventDefault();autoTarget()}else if(SKEY[k]){e.preventDefault();if(e.repeat||SKE.on)return;const j=skOrd()[SKEY[k]-1];if(aimable(j))aimStart(j,0,0,true);else useSkill(j)}else if(k==='b')toggle('skw');else if(k==='o')toggle('setw');else if(k==='i')toggle('inv');else if(k==='c')toggle('char');else if(k==='escape')closeAll();else if(k==='p')toggle('rank');else if(k==='k')togglePk();else if(k==='v')toggle('war');else if(k==='f')fishAct();else if(k==='g'){if(GM)toggle('gm')}else if(k==='t')ringUse();else if(k==='m')openWmap();else if(k==='h'||k==='f4'){e.preventDefault();if(!e.repeat)toggleMount()}else if(k==='n')toggle('party');else if(k==='l')toggle('guild')});
-addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false;if(AIM.pend&&AIM.key&&SKEY[e.key.toLowerCase()]&&skOrd()[SKEY[e.key.toLowerCase()]-1]===AIM.i)aimEnd(false)});
+addEventListener('keydown',e=>{if(!running)return;if(e.target&&(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'))return;const k=keyN(e);if(k==='enter'){e.preventDefault();openChat();return}keys[k]=true;
+ if(k===' '){e.preventDefault();autoTarget();if(!P.target)airSwing()}else if(SKEY[k]){e.preventDefault();if(e.repeat||SKE.on)return;const j=skOrd()[SKEY[k]-1];if(aimable(j))aimStart(j,0,0,true);else useSkill(j)}else if(k==='b')toggle('skw');else if(k==='o')toggle('setw');else if(k==='i')toggle('inv');else if(k==='c')toggle('char');else if(k==='escape')closeAll();else if(k==='p')toggle('rank');else if(k==='k')togglePk();else if(k==='v')toggle('war');else if(k==='f')fishAct();else if(k==='g'){if(GM)toggle('gm')}else if(k==='t')ringUse();else if(k==='m')openWmap();else if(k==='h'||k==='f4'){e.preventDefault();if(!e.repeat)toggleMount()}else if(k==='n')toggle('party');else if(k==='l')toggle('guild')});
+addEventListener('keyup',e=>{keys[keyN(e)]=false;if(AIM.pend&&AIM.key&&SKEY[e.key.toLowerCase()]&&skOrd()[SKEY[e.key.toLowerCase()]-1]===AIM.i)aimEnd(false)});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=false});
 /* beceri kısayolları: 1 2 3 4 F1 · iksirler F2 F3 */
+/* Türkçe klavye: ı tuşu i sayılır */
+const keyN=e=>{const k=e.key.toLowerCase();return k==='ı'?'i':k};
 const SKEY={'1':1,'2':2,'3':3,'4':4,'f1':5,'f2':6,'f3':7},SKLAB=['1','2','3','4','F1','F2','F3'];
 /* beceri çubuğu sırası: P.sko[konum] = beceri numarası (1-5 beceri, 6-7 iksir) */
 function skOrd(){const o=P.sko;if(Array.isArray(o)&&o.length===7&&[...o].sort((a,b)=>a-b).every((v,i)=>v===i+1))return o.slice();return [1,2,3,4,5,6,7]}
@@ -3325,7 +3330,7 @@ function sitPose(L){const [hx,hz,kx,fx,kz]=SITP;
   if(L[4+i]){_se.set(fx,0,0);_sq.setFromEuler(_se);L[4+i].quaternion.multiply(_sq)}}}
 /* binek ölçeği: binekler karaktere göre küçültülür, binici eyere oturur */
 const MSC=.75,SEATH=.5;
-function mntFit(H){H.g.scale.multiplyScalar(MSC);H.ry=((H.ry||RIDE_Y)-SEAT_D)*MSC-SEATH}
+function mntFit(H){H.g.scale.multiplyScalar(MSC);H.ry=((H.ry||RIDE_Y)-SEAT_D)*MSC-SEATH+(String(H.key).startsWith('manul')?.42:0)}
 const PH=new Map();
 const rides=e=>e===P?!!P.mount:e.kind==='peer'&&!!e.mo&&!e.dead;
 function horseSync(M,dt,e){const me=e===P,on=rides(e);let H=me?HORSE:PH.get(e);
@@ -3968,7 +3973,9 @@ document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;co
 document.addEventListener('pointerdown',htipHide,true);setInterval(()=>{if($('inv').hidden&&$('market').hidden)htipHide()},300);
 $('grid').addEventListener('click',e=>{const b=e.target.closest('.slot');if(!b)return;const i=+b.dataset.i;sel=inv[i]?(sel===i?null:i):null;renderInv()});
 let dblSel=-1;$('grid').addEventListener('dblclick',e=>{const b=e.target.closest('.slot');if(!b)return;const i=+b.dataset.i;dblSel=i;setTimeout(()=>{dblSel=-1},0);const it=inv[i];if(it){sel=i;const t=it.type;const a=t==='hp'||t==='mp'?'use':t==='cfish'||t==='bean'?'use':t==='rod'?'eq':t==='weapon'||t==='armor'||GEAR[t]?'eq':t==='book'||t==='crystal'?'read':null;if(a)act(a);else renderInv()}});
-$('grid').addEventListener('contextmenu',e=>{const b=e.target.closest('.slot');if(!b)return;e.preventDefault();const i=+b.dataset.i,it=inv[i];if(!it)return;const t=it.type;if(t==='rod'||t==='weapon'||t==='armor'||GEAR[t]){sel=i;htipHide();act('eq')}});
+/* sağ tıkla giy: hem sağ tuş bırakılınca hem sağ tık menüsü olayında (ikisi birden gelirse bir kez) */
+let rcT=0;const rcEq=e=>{const b=e.target.closest('.slot');if(!b)return;e.preventDefault();if(performance.now()-rcT<400)return;const i=+b.dataset.i,it=inv[i];if(!it)return;const t=it.type;if(t==='rod'||t==='weapon'||t==='armor'||GEAR[t]){rcT=performance.now();sel=i;htipHide();act('eq')}};
+$('grid').addEventListener('contextmenu',rcEq);$('grid').addEventListener('pointerup',e=>{if(e.button===2&&e.pointerType==='mouse')rcEq(e)});$('grid').addEventListener('mousedown',e=>{if(e.button===2)e.preventDefault()});
 document.querySelector('.ipg').addEventListener('click',e=>{const b=e.target.closest('[data-pg]');if(!b)return;ipg=+b.dataset.pg;if(typeof sel==='number')sel=null;$('det').hidden=true;renderInv()});
 const ISORT={ench:7.4,ring:-1,weapon:0,armor:1,helm:2,shld:3,neck:4,boot:5,book:6,crystal:7,bean:7.2,seal:7.5,ore:7.7,shard:8,hp:9,mp:10,rod:11,bait:12,cfish:13,fish:14};
 $('isort').onclick=()=>{inv.sort((a,b)=>(ISORT[a.type]??9)-(ISORT[b.type]??9)||(b.t||0)-(a.t||0)||(b.plus||0)-(a.plus||0)||((a.c||'')>(b.c||'')?1:(a.c||'')<(b.c||'')?-1:0)||(a.s||0)-(b.s||0));sel=null;$('det').hidden=true;ipg=0;renderInv();save()};
