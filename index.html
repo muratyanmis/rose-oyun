@@ -3071,19 +3071,22 @@ function kkSpec(e){
  if(e.type==='oni')return {name:'Skeleton_Warrior',extra:'club',atk:ATK.big};
  return null}
 function addRim(mt,col,str){if(mt.userData.rim)return;mt.userData.rim=1;const c=new THREE.Color(col);mt.onBeforeCompile=sh=>{sh.uniforms.rimC={value:c};sh.uniforms.rimS={value:str};sh.fragmentShader='uniform vec3 rimC;uniform float rimS;\n'+sh.fragmentShader.replace('#include <opaque_fragment>','{float rf=1.0-clamp(dot(normalize(normal),normalize(vViewPosition)),0.0,1.0);outgoingLight+=rimC*pow(rf,3.0)*rimS;}\n#include <opaque_fragment>')};mt.customProgramCacheKey=()=>'rim1'}
-const H2SC=1.3,_ik={a:new V3(),e:new V3(),t:new V3(),v1:new V3(),v2:new V3(),q:new THREE.Quaternion(),pq:new THREE.Quaternion(),bq:new THREE.Quaternion()};
-/* çift el silah: iki eli kabzaya getiren basit CCD IK (bekleme/yürümede önde korunma duruşu) */
-function ikCCD(ch,ef,T,n){const I=_ik;for(let it=0;it<n;it++)for(const b of ch){b.getWorldPosition(I.a);ef.getWorldPosition(I.e);I.v1.subVectors(I.e,I.a);I.v2.subVectors(T,I.a);if(I.v1.lengthSq()<1e-9||I.v2.lengthSq()<1e-9)continue;I.v1.normalize();I.v2.normalize();
- I.q.setFromUnitVectors(I.v1,I.v2);b.getWorldQuaternion(I.bq);b.parent.getWorldQuaternion(I.pq);b.quaternion.copy(I.pq.invert().multiply(I.q.multiply(I.bq)));b.updateMatrixWorld(true)}}
-const _ikv={sL:new V3(),sR:new V3(),f:new V3(),u:new V3(0,1,0),G:new V3(),A:new V3(),D:new V3(),o:new V3(),r:new V3(),wq:new THREE.Quaternion(),q:new THREE.Quaternion(),pq:new THREE.Quaternion(),hq:new THREE.Quaternion(),t:new V3(),R:new V3()};
+const H2SC=1.3,_ik={a:new V3(),e:new V3(),t:new V3(),v1:new V3(),v2:new V3(),s:new V3(),d:new V3(),p:new V3(),q:new THREE.Quaternion(),pq:new THREE.Quaternion(),bq:new THREE.Quaternion()};
+/* çift el silah: iki eli kabzaya getiren iki kemikli IK. Dirsek dışa (pol yönüne) bükülür, böylece kısa kollar gövdenin içine girmez. */
+function ikRot(b,ef,T){const I=_ik;b.getWorldPosition(I.a);ef.getWorldPosition(I.e);I.v1.subVectors(I.e,I.a);I.v2.subVectors(T,I.a);if(I.v1.lengthSq()<1e-9||I.v2.lengthSq()<1e-9)return;I.v1.normalize();I.v2.normalize();
+ I.q.setFromUnitVectors(I.v1,I.v2);b.getWorldQuaternion(I.bq);b.parent.getWorldQuaternion(I.pq);b.quaternion.copy(I.pq.invert().multiply(I.q.multiply(I.bq)));b.updateMatrixWorld(true)}
+function ikArm(ch,ef,T,pole){const I=_ik,[lo,up]=ch;up.getWorldPosition(I.s);lo.getWorldPosition(I.a);ef.getWorldPosition(I.e);const l1=I.s.distanceTo(I.a),l2=I.a.distanceTo(I.e);I.d.subVectors(T,I.s);const L=I.d.length();if(L<1e-6||l1<1e-6)return;I.d.divideScalar(L);const d=clamp(L,Math.abs(l1-l2)*1.02,(l1+l2)*.995),c=(l1*l1+d*d-l2*l2)/(2*d);
+ I.p.copy(pole).addScaledVector(I.d,-pole.dot(I.d));if(I.p.lengthSq()<1e-6)return;I.p.normalize();I.t.copy(I.s).addScaledVector(I.d,c).addScaledVector(I.p,Math.sqrt(Math.max(0,l1*l1-c*c)));ikRot(up,lo,I.t);I.t.copy(I.s).addScaledVector(I.d,d);ikRot(lo,ef,I.t)}
+const _ikv={sL:new V3(),sR:new V3(),f:new V3(),u:new V3(0,1,0),G:new V3(),A:new V3(),D:new V3(),o:new V3(),r:new V3(),wq:new THREE.Quaternion(),q:new THREE.Quaternion(),pq:new THREE.Quaternion(),hq:new THREE.Quaternion(),t:new V3(),R:new V3(),pL:new V3(),pR:new V3()};
 function ik2Tick(K,atk){const v=_ikv;K.m.updateMatrixWorld(true);
  K.chL[1].getWorldPosition(v.sL);K.chR[1].getWorldPosition(v.sR);K.chR[0].getWorldPosition(v.o);K.efR.getWorldPosition(v.r);const arm=v.sR.distanceTo(v.o)+v.o.distanceTo(v.r);
  K.m.getWorldQuaternion(v.wq);v.f.set(0,0,1).applyQuaternion(v.wq);v.f.y=0;v.f.normalize();
- if(!atk){v.R.subVectors(v.sR,v.sL);v.R.y=0;v.R.normalize();v.G.addVectors(v.sL,v.sR).multiplyScalar(.5).addScaledVector(v.u,(K.sp?-.62:-.78)*arm).addScaledVector(v.f,.55*arm).addScaledVector(v.R,.12*arm);ikCCD(K.chR,K.efR,v.G,5);
+ v.R.subVectors(v.sR,v.sL);v.R.y=0;v.R.normalize();v.pR.copy(v.R).addScaledVector(v.u,-.7);v.pL.copy(v.R).multiplyScalar(-1).addScaledVector(v.u,-.7);
+ if(!atk){for(let it=0;it<3;it++){v.G.addVectors(v.sL,v.sR).multiplyScalar(.5).addScaledVector(v.u,(K.sp?-.36:-.42)*arm).addScaledVector(v.f,.82*arm).addScaledVector(v.R,.1*arm);ikArm(K.chR,K.efR,v.G,v.pR);
   v.o.set(0,0,0);K.w.localToWorld(v.o);v.A.set(0,1,0);K.w.localToWorld(v.A).sub(v.o).normalize();if(K.sp)v.D.copy(v.f).multiplyScalar(.85).addScaledVector(v.u,.08).addScaledVector(v.R,-.3).normalize();else v.D.copy(v.f).multiplyScalar(.6).addScaledVector(v.u,.32).addScaledVector(v.R,.72).normalize();
-  v.q.setFromUnitVectors(v.A,v.D);K.hand.getWorldQuaternion(v.hq);K.hand.parent.getWorldQuaternion(v.pq);K.hand.quaternion.copy(v.pq.invert().multiply(v.q.multiply(v.hq)));K.hand.updateMatrixWorld(true)}
+  v.q.setFromUnitVectors(v.A,v.D);K.hand.getWorldQuaternion(v.hq);K.hand.parent.getWorldQuaternion(v.pq);K.hand.quaternion.copy(v.pq.invert().multiply(v.q.multiply(v.hq)));K.hand.updateMatrixWorld(true)}}
  K.efR.getWorldPosition(v.r);v.o.set(0,0,0);K.w.localToWorld(v.o);v.A.set(0,1,0);K.w.localToWorld(v.A).sub(v.o);const ws=v.A.length();v.A.normalize();
- const pom=v.r.distanceTo(v.o),gap=.2*arm;v.t.copy(v.r).addScaledVector(v.A,pom>gap*1.3?-gap:gap);ikCCD(K.chL,K.efL,v.t,6)}
+ const pom=v.r.distanceTo(v.o),gap=.2*arm;v.t.copy(v.r).addScaledVector(v.A,pom>gap*1.3?-gap:gap);ikArm(K.chL,K.efL,v.t,v.pL)}
 function makeKK(o){const S=KK.src[o.name];const root=new THREE.Group();const m=SkeletonUtils.clone(S.scene);const sc=1.8/S.h;m.scale.setScalar(sc);root.add(m);root.updateMatrixWorld(true);
  const mats=new Map(),flash=[];
  m.traverse(n=>{if(!n.isMesh)return;n.visible=o.show?o.show(n.name):true;if(!mats.has(n.material)){const c=n.material.clone();if(o.tint)c.color.set(o.tint);mats.set(n.material,c);flash.push(c)}n.material=mats.get(n.material);
