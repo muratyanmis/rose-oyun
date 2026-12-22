@@ -8,3 +8,9 @@ Tarayıcıda ve telefonda ücretsiz oynanan 3D aksiyon RPG. Bu klasör, GitHub P
 - Bu sürüm tek oyunculudur; kayıtlar tarayıcıda tutulur. Çevrimiçi sunucu (PvP, lonca, pazar) claude.ai sürümündedir: https://claude.ai/artifact/9HWb2aedrsCp8zZRVogSux
 
 three.js MIT lisanslıdır (`vendor/THREE-LICENSE.txt`). Karakter modelleri KayKit (CC0) paketlerindendir.
+
+## Nesne Market ve EP satışı
+
+- Satış ayarları `index.html` içindeki `window.ROSE_EP` bölümündedir: `link` (https ödeme sayfası), `iletisim` ve ₺ fiyatlı `paketler`. `link` ve `iletisim` boşken satış kapalıdır.
+- Ödeme oyunun dışında yapılır. Ödemesi onaylanan oyuncu için GM Paneli → EP Kuponu bölümünden, oyuncu koduna özel ve tek kullanımlık imzalı kupon oluşturulur.
+- Oyunun sunucusu yoktur; EP bakiyesi oyuncunun tarayıcısında durur ve teknik bilgisi olan biri tarafından değiştirilebilir.
