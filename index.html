@@ -1057,7 +1057,7 @@ function genMapData(){sd=MAP.seed;trees.length=lanterns.length=lotus.length=POND
   NPCS.push({kind:'npc',x,y,n:F.n,role:'fish',robe:F.robe||'#3d5a6a',trim:'#c9a66b',hair:F.hair||'#2a1a10',dir:F.dir||1})}
  for(const n of NPCS){if(n.role!=='fish')continue;const O=PONDS.reduce((a,o)=>Math.hypot(n.x-o.x,n.y-o.y)<Math.hypot(n.x-a.x,n.y-a.y)?o:a);let dx=n.x-O.x,dy=n.y-O.y;const l=Math.hypot(dx,dy)||1;dx/=l;dy/=l;FIRES.push({x:Math.round(n.x+dx*95-dy*45),y:Math.round(n.y+dy*95+dx*45)})}
  for(const f of FIRES)solids.push({x:f.x,y:f.y,r:15});for(const n of NPCS)solids.push({x:n.x,y:n.y,r:14});solids.push({x:CX-55,y:CY+345,r:9},{x:CX+55,y:CY+345,r:9});
- const sm=NPCS.find(n=>n.role==='smith');if(sm)solids.push({x:sm.x+40,y:sm.y+8,r:12});
+ const sm=NPCS.find(n=>n.role==='smith');if(sm)houses.push({x:sm.x+97,y:sm.y-14,w:118,h:86,c:'#6a4428',stall:1});
  for(let i=0;i<3200&&trees.length<Math.round((MAP.treeN??270)*AF);i++){
   const x=60+rnd()*(WORLD-120),y=60+rnd()*(WORLD-120);
   if(dC(x,y)<430||(MAP.mk&&Math.abs(x-CX)<MKW+70&&Math.abs(y-CY)<MKW+70)||onPath(x,y)||inPond(x,y,70)||NPCS.some(n=>Math.hypot(x-n.x,y-n.y)<90)||FIRES.some(f=>Math.hypot(x-f.x,y-f.y)<95)||Math.hypot(x-AR.x,y-AR.y)<AR.r+110||(MAP.war&&Math.hypot(x-WFC.x,y-WFC.y)<330))continue;
@@ -2429,7 +2429,18 @@ function make3DIcons(){let r;const cv=document.createElement('canvas');cv.width=
  }catch(e){console.warn('3B ikon üretilemedi',e)}
  r.dispose();try{r.forceContextLoss()}catch(_){}}
 function glowSprite(col,s){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:col,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true}));sp.scale.set(s,s,1);return sp}
-function mkStatics(){statics=new THREE.Group();mapRoot.add(statics);{const wood=std('#4a2c1c'),plaster=std(MAP.plaster||'#efe6d2'),stoneM=std('#7b746a'),paper=std('#f8efd8',{emissive:'#ffcc88',emissiveIntensity:.15}),gold=std('#d9b45a',{metalness:.7,roughness:.35}),dark=std('#2e1a10');
+/* ---------- Rose'a özel 3D modeller (models/rose/*.glb) ----------
+   İlk gerektiğinde yüklenir. Yüklenene kadar (ya da yüklenemezse) eski çizim kullanılır. */
+const G3={src:{},busy:{},miss:[],slots:[]};
+function g3(k){if(G3.src[k])return G3.src[k];if(!G3.miss.includes(k))G3.miss.push(k);if(!G3.busy[k]){G3.busy[k]=1;
+  fetch('models/rose/'+k+'.glb').then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).then(b=>new GLTFLoader().parseAsync(b,'')).then(g=>{
+   g.scene.traverse(o=>{if(!o.isMesh)return;o.castShadow=o.receiveShadow=true;o.geometry.userData.keep=true;const m=o.material;m.userData.keep=true;m.metalness*=.55;envIt(m,.7);for(const t of [m.map,m.emissiveMap])if(t)t.anisotropy=4});
+   G3.src[k]=g.scene;G3.slots=G3.slots.filter(s=>{if(s.k!==k)return true;s.fill();return false})}).catch(e=>console.warn('model yüklenemedi',k,e))}return null}
+const g3Clone=k=>{const s=g3(k);return s?s.clone():null};
+/* sabit yapı: model hazırsa onu, değilse önce eski çizimi koyar, yüklenince değiştirir */
+function g3Static(g,k,sc,old){const put=()=>{const m=g3Clone(k);m.scale.set(sc[0],sc[1],sc[2]);for(const c of [...g.children]){g.remove(c);disposeTree(c)}g.add(m);m.traverse(o=>{o.matrixAutoUpdate=false;o.updateMatrix()});m.updateMatrixWorld(true)};
+ if(g3(k)){put();return}old();G3.slots.push({k,fill:put})}
+function mkStatics(){G3.slots=[];statics=new THREE.Group();mapRoot.add(statics);{const wood=std('#4a2c1c'),plaster=std(MAP.plaster||'#efe6d2'),stoneM=std('#7b746a'),paper=std('#f8efd8',{emissive:'#ffcc88',emissiveIntensity:.15}),gold=std('#d9b45a',{metalness:.7,roughness:.35}),dark=std('#2e1a10');
  {const P2=[],wc=['#4a4440','#433d3a','#514a45'];let wi=0;
   for(const h of houses){if(!h.wall)continue;const x=h.x*S3,z=h.y*S3,w=h.w*S3,d=h.h*S3;
    if(h.wall===2){P2.push(part(new THREE.BoxGeometry(w+.5,.5,d+.5),'#2e2a28',M4(x,.25,z)),part(new THREE.BoxGeometry(w,4.6,d),wc[wi++%3],M4(x,2.55,z)),part(new THREE.BoxGeometry(w+.5,.45,d+.5),'#2e2a28',M4(x,5.05,z)));continue}
@@ -2437,7 +2448,7 @@ function mkStatics(){statics=new THREE.Group();mapRoot.add(statics);{const wood=
    const L=Math.max(w,d),n=Math.floor(L/2.4),hx=w>d;for(let i=0;i<n;i++){const o=-L/2+1.2+i*2.4;if(i%2)continue;P2.push(part(new THREE.BoxGeometry(hx?1.1:w+.1,.6,hx?d+.1:1.1),'#3a3432',M4(x+(hx?o:0),H+.3,z+(hx?0:o))))}}
   if(P2.length){const mg=mergeGeometries(P2),mm=new THREE.Mesh(mg,seeThrough(new THREE.MeshStandardMaterial({vertexColors:true,flatShading:true,roughness:.95})));mm.castShadow=true;mm.receiveShadow=true;statics.add(mm)}
   if(MAP.sq){const fl=std('#ffb347',{emissive:'#ff7a1a',emissiveIntensity:2.2}),ir=std('#2a2626');const TP=houses.tor||MAP._tor||[];for(const [px,py] of TP){const g=new THREE.Group();g.position.set(px*S3,0,py*S3);statics.add(g);box(g,.25,1.2,.25,ir,0,3.2,0);box(g,.4,.35,.4,fl,0,3.95,0);const sp=glowSprite('#ff9a40',3.2);sp.position.y=4.1;g.add(sp)}}}
- for(const h of houses){if(h.wall)continue;const g=new THREE.Group(),w=h.w*S3,d=h.h*S3;g.position.set(h.x*S3,0,h.y*S3);statics.add(g);
+ for(const h of houses){if(h.wall||h.stall)continue;const g=new THREE.Group(),w=h.w*S3,d=h.h*S3;g.position.set(h.x*S3,0,h.y*S3);statics.add(g);g3Static(g,'village_house',[w/5.3,(w/5.3+d/3.8)/2,d/3.8],()=>{
   box(g,w+.6,.5,d+.6,stoneM,0,.25,0);box(g,w,2.8,d,plaster,0,1.9,0);
   for(const x of [-w/2,-w/6,w/6,w/2])for(const z of [-d/2,d/2])box(g,.24,2.9,.24,wood,x,1.95,z);
   box(g,w+.12,.24,d+.12,wood,0,3.25,0);box(g,w+.06,.14,d+.06,wood,0,1.15,0);
@@ -2445,7 +2456,7 @@ function mkStatics(){statics=new THREE.Group();mapRoot.add(statics);{const wood=
   const roofM=std(h.c,{flatShading:true,roughness:.7});
   const r1=new THREE.Mesh(new THREE.ConeGeometry(Math.SQRT2,2.3,4,1),roofM);r1.rotation.y=Math.PI/4;r1.scale.set(w/2+1.2,1,d/2+1.2);r1.position.y=3.35+1.15;r1.castShadow=true;g.add(r1);
   const r2=new THREE.Mesh(new THREE.ConeGeometry(Math.SQRT2,1.4,4,1),roofM);r2.rotation.y=Math.PI/4;r2.scale.set(w/4+.5,1,d/4+.5);r2.position.y=5.2;r2.castShadow=true;g.add(r2);
-  box(g,w*.5,.18,.18,std('#24090a'),0,5.85,0);for(const s of [-1,1]){const b=new THREE.Mesh(new THREE.SphereGeometry(.16,8,6),gold);b.position.set(s*w*.25,5.95,0);g.add(b)}}
+  box(g,w*.5,.18,.18,std('#24090a'),0,5.85,0);for(const s of [-1,1]){const b=new THREE.Mesh(new THREE.SphereGeometry(.16,8,6),gold);b.position.set(s*w*.25,5.95,0);g.add(b)}})}
  /* torii */
  const red=seeThrough(std(MAP.gate||'#c0301f').clone()),blk=seeThrough(std('#1a1010').clone());const tg=new THREE.Group();tg.position.set(CX*S3,0,(CY+345)*S3);statics.add(tg);
  for(const s of [-1,1]){const p=new THREE.Mesh(cyl(.22,.27,6.2,14),red);p.position.set(s*2.75,3.1,0);p.castShadow=true;tg.add(p);box(tg,.6,.5,.6,blk,s*2.75,.25,0)}
@@ -2473,7 +2484,8 @@ function mkStatics(){statics=new THREE.Group();mapRoot.add(statics);{const wood=
    f.fl=fl;f.sp=sp}}
  for(const l of lanterns){const g=new THREE.Group();g.position.set(l.x*S3,0,l.y*S3);statics.add(g);box(g,.7,.25,.7,lst,0,.12,0);const p=new THREE.Mesh(cyl(.1,.13,1.1,8),lst);p.position.y=.8;g.add(p);box(g,.6,.12,.6,lst,0,1.38,0);box(g,.42,.42,.42,lit,0,1.65,0);const rf=new THREE.Mesh(new THREE.ConeGeometry(.55,.4,4),lst);rf.rotation.y=Math.PI/4;rf.position.y=2.05;rf.castShadow=true;g.add(rf);const sp=glowSprite('#ffb060',2.6);sp.position.y=1.65;g.add(sp)}
  /* örs */
- {const smN=NPCS.find(n=>n.role==='smith');if(smN){const g=new THREE.Group();g.position.set((smN.x+40)*S3,0,(smN.y+8)*S3);statics.add(g);const ir=std('#45454c',{metalness:.7,roughness:.4});box(g,.4,.6,.4,ir,0,.3,0);box(g,1,.3,.45,ir,0,.75,0);const f=new THREE.Mesh(new THREE.SphereGeometry(.25,8,6),std('#ff7a30',{emissive:'#ff5010',emissiveIntensity:2}));f.position.set(1,.3,0);g.add(f);const sp=glowSprite('#ff7030',2.2);sp.position.set(1,.4,0);g.add(sp)}}
+ {const st=houses.find(h=>h.stall);if(st){const g=new THREE.Group();g.position.set(st.x*S3,0,st.y*S3);statics.add(g);g3Static(g,'blacksmith_stall',[1.25,1.25,1.25],()=>{const ir=std('#45454c',{metalness:.7,roughness:.4});box(g,.4,.6,.4,ir,0,.3,0);box(g,1,.3,.45,ir,0,.75,0);const f=new THREE.Mesh(new THREE.SphereGeometry(.25,8,6),std('#ff7a30',{emissive:'#ff5010',emissiveIntensity:2}));f.position.set(1,.3,0);g.add(f)});
+  const sp=glowSprite('#ff7030',2.2);sp.position.set(st.x*S3-1.15,.95,st.y*S3+.2);statics.add(sp)}}
  /* arena */
  if(MAP.arena){const g=new THREE.Group();g.position.set(AR.x*S3,0,AR.y*S3);statics.add(g);const wm=std('#8b7b62',{side:THREE.DoubleSide});const w=new THREE.Mesh(new THREE.CylinderGeometry((AR.r+14)*S3,(AR.r+14)*S3,1.3,72,1,true),wm);w.position.y=.65;w.castShadow=w.receiveShadow=true;g.add(w);
   const rim=new THREE.Mesh(new THREE.TorusGeometry((AR.r+14)*S3,.18,6,72),std('#8e1b1b'));rim.rotation.x=Math.PI/2;rim.position.y=1.32;g.add(rim);
@@ -2526,7 +2538,9 @@ const WMC={};const wm=(k,f)=>WMC[k]||(WMC[k]=envIt(f()));
 const starPts=(Ro,Ri,n)=>{const a=[];for(let i=0;i<n*2;i++){const r=i%2?Ri:Ro,an=i/(n*2)*Math.PI*2+Math.PI/2;a.push([Math.cos(an)*r,Math.sin(an)*r])}return a};
 const shpGeo=(k,pts,d)=>geo(k,()=>{const s=new THREE.Shape();pts.forEach(([x,y],i)=>i?s.lineTo(x,y):s.moveTo(x,y));s.closePath();const g=new THREE.ExtrudeGeometry(s,{depth:d,bevelEnabled:true,bevelThickness:d*.3,bevelSize:d*.3,bevelSegments:1,curveSegments:6});g.translate(0,0,-d/2);return g});
 const AGLOW=['#ffe7a0','#b4f5a0','#a8dcff','#ffb050','#ff5a3a','#c8a8ff','#ffd860','#80ffe8','#ff4020'];
-function wpnModel(kind,t,col,glow){const g=new THREE.Group();t=Math.max(0,Math.min(TMAX,t|0));const t8=t===8;if(t8)t=6;const W=kind==='gsword'?1.9:1.35;
+const G3W={sword3:['crescent_moon_broadsword',.533,.269],gsword4:['crimson_iron_greatsword',.411,.231]};
+function wpnModel(kind,t,col,glow){const w3=G3W[kind+(t|0)],wm3=w3&&typeof G3.src==='object'&&g3Clone(w3[0]);if(wm3){const o=new THREE.Group();wm3.scale.setScalar(w3[1]);wm3.position.y=w3[2];wm3.traverse(n=>{n.castShadow=true});o.add(wm3);return o}
+ const g=new THREE.Group();t=Math.max(0,Math.min(TMAX,t|0));const t8=t===8;if(t8)t=6;const W=kind==='gsword'?1.9:1.35;
  const steel=t8?wm('bl8'+(glow===9?9:glow?1:0),()=>std('#1c0806',{metalness:.9,roughness:.2,emissive:'#ff2a08',emissiveIntensity:glow===9?.9:glow?.6:.38})):wm('bl'+col+(glow===9?9:glow?1:0),()=>std(col,{metalness:.85,roughness:.22,emissive:glow?col:'#000000',emissiveIntensity:glow===9?1:glow?.55:0}));
  const gold=wm('gold',()=>std('#e3b448',{metalness:.9,roughness:.3})),iron=wm('iron',()=>std('#4a4a52',{metalness:.8,roughness:.4})),wrap=wm('wrap',()=>std('#2a1a12',{roughness:.9})),wood=wm('wood2',()=>std('#6b4524',{roughness:.8}));
  const gem=c=>wm('gem'+c,()=>std(c,{emissive:c,emissiveIntensity:1.2,metalness:.3,roughness:.2})),plain=c=>wm('pl'+c,()=>std(c,{roughness:.7}));
@@ -2967,7 +2981,11 @@ function makeKK(o){const S=KK.src[o.name];const root=new THREE.Group();const m=S
    AU.orb.forEach((s,i)=>{const a=tt*2.2+i*2.094;s.position.set(Math.cos(a)*.55,.5+.45*Math.sin(tt*1.6+i*2),Math.sin(a)*.55)});
    for(const o of AU.mo){const u=o.userData,f=(tt*u.sp*.45+u.ph)%1,a=u.a+tt*.8;o.position.set(Math.cos(a)*u.r,.05+f*1.9,Math.sin(a)*u.r);o.material.opacity=Math.sin(f*Math.PI);const k=.1+.08*Math.sin(f*Math.PI);o.scale.set(k,k,1)}}
   const f=st.hit?.22:0;for(const mt of flash)mt.emissive.setRGB(f,f*.12,f*.08)}}}
-function buildFor(e){const sp=kkSpec(e);if(sp){if(KK.src[sp.name]&&KK.clips){const M=makeKK(sp);if(e.el){const g=glowSprite('#ff4030',3.2);g.position.y=1;M.root.add(g)}if(e.type==='rival'){addKRing(M,e)}return M}kkLoad(sp.name)}
+const G3NPC={smith:'blacksmith_npc',arena:'iron_red_warrior',lairg:'white_hair_sorcerer',lairx:'white_hair_sorcerer'};
+/* iskeletsiz NPC modeli: yerinde durur, hafifçe nefes alır */
+function makeG3Npc(k){const root=new THREE.Group(),m=g3Clone(k);root.add(m);const ph=Math.random()*6;return {root,flash:[],kk:k,upd(st){const t=(st.t||0)*1.6+ph;m.scale.set(1,1+Math.sin(t)*.006,1+Math.sin(t)*.008);m.rotation.z=Math.sin(t*.5)*.008}}}
+function buildFor(e){G3.miss=[];const M=buildForA(e);M.g3=G3.miss;return M}
+function buildForA(e){if(e.kind==='npc'&&G3NPC[e.role]&&g3(G3NPC[e.role]))return makeG3Npc(G3NPC[e.role]);const sp=kkSpec(e);if(sp){if(KK.src[sp.name]&&KK.clips){const M=makeKK(sp);if(e.el){const g=glowSprite('#ff4030',3.2);g.position.y=1;M.root.add(g)}if(e.type==='rival'){addKRing(M,e)}return M}kkLoad(sp.name)}
  const M0=buildFor0(e);if(sp)M0.want=sp.name;return M0}
 function addKRing(M,e){const r=new THREE.Mesh(geo('kring',()=>{const g=new THREE.RingGeometry(.5,.62,32);g.rotateX(-Math.PI/2);return g}),new THREE.MeshBasicMaterial({color:KING[e.rv.king].c,transparent:true,opacity:.85,depthWrite:false}));r.position.y=.04;M.root.add(r)}
 function buildFor0(e){let M;
@@ -2985,7 +3003,12 @@ const STSTY={home:{b:'#2e2a38',r:'#ff6aa8',g:'#ff5aa0',sh:'obelisk',n:'Ruh Taş�
  desert:{b:'#b8925a',r:'#ff7a2a',g:'#ffb04a',sh:'pillar',n:'Kum Ruh Taşı',h:.07},ice:{b:'#a8dcf2',r:'#ffffff',g:'#9ae8ff',sh:'crystal',n:'Buz Ruh Taşı',h:.54},fire:{b:'#1e1412',r:'#ff4a10',g:'#ff6a20',sh:'jagged',n:'Kor Ruh Taşı',h:.04},
  ghost:{b:'#cfc8d8',r:'#a06aff',g:'#8a5aff',sh:'monolith',n:'Hayalet Ruh Taşı',h:.75},dungeon:{b:'#2a1414',r:'#ff2a2a',g:'#ff1a3a',sh:'pillar',n:'Kan Ruh Taşı',h:0},lair:{b:'#3a1008',r:'#ff6a2a',g:'#ff4a1a',sh:'pillar',n:'Kor Ruh Taşı',h:.03}};
 const stSty=()=>STSTY[MAPID]||STSTY.home,STSC=.62;
-function makeStone(){const root=new THREE.Group(),S0=stSty(),body=new THREE.Group();body.scale.setScalar(STSC);root.add(body);
+const G3ST={home:'obsidian_meteor',ghost:'obsidian_meteor',v_red:'lava_monolith',fire:'lava_monolith',dungeon:'lava_monolith',lair:'lava_monolith'};
+function makeStone(){G3.miss=[];const k=G3ST[MAPID],M=k&&g3(k)?makeG3Stone(k):makeStone0();M.g3=G3.miss;return M}
+function makeG3Stone(k){const root=new THREE.Group(),S0=stSty(),m=g3Clone(k),fl=k==='obsidian_meteor',K0=fl?1.05:.95;root.add(m);
+ const sp=glowSprite(S0.g,4.6);sp.position.y=1.9;root.add(sp);
+ return {root,sp,b:m,upd(s){const pu=.5+.5*Math.sin(T*3+s.x),d=1-s.hp/s.maxhp;sp.material.opacity=.25+.3*pu;root.position.x+=s.hitT>0?(R()-.5)*.12:0;m.scale.set(K0,K0*(1-d*.12),K0);if(fl){m.position.y=.08+Math.sin(T*1.4+s.x)*.1;m.rotation.y=T*.25+s.x}else m.rotation.y=s.x}}}
+function makeStone0(){const root=new THREE.Group(),S0=stSty(),body=new THREE.Group();body.scale.setScalar(STSC);root.add(body);
  const rock=S0.sh==='crystal'?std(S0.b,{flatShading:true,roughness:.15,metalness:.2,transparent:true,opacity:.88,emissive:S0.g,emissiveIntensity:.25}):std(S0.b,{flatShading:true,roughness:S0.sh==='jagged'?.9:.55,metalness:.1});
  let g,rr=1.02,nR=6,top=null,rH=2.3;
  if(S0.sh==='pillar'){g=new THREE.CylinderGeometry(.78,1.15,4.4,4,3);g.rotateY(Math.PI/4);top=new THREE.Mesh(new THREE.BoxGeometry(1.9,.45,1.9),rock);top.position.y=4.65;rr=.98;nR=4}
@@ -3235,7 +3258,7 @@ function horseFx(H,M,dt,on){H.T+=dt;const T2=H.T;on=on&&H.g.visible;
    if(sp){sp.l=.6;sp.s.position.copy(_hv);sp.s.position.y+=.05;sp.s.visible=true}}}}
  for(const t of H.tr){if(t.l<=0){t.s.visible=false;continue}t.l-=dt;const q=Math.max(0,t.l/.6);t.s.material.opacity=q;const k=.12+.3*q;t.s.scale.set(k,k,1);t.s.position.y+=dt*.5}}
 function sync(e,kind,dt){let M=live.get(e);
- if(M&&M.want&&KK.src[M.want]&&KK.clips){scene.remove(M.root);live.delete(e);M=null}
+ if(M&&(M.want&&KK.src[M.want]&&KK.clips||M.g3&&M.g3.some(k=>G3.src[k]))){scene.remove(M.root);live.delete(e);M=null}
  if(e===P){const key=P.cls+P.king+(armor?armor.t+(armor.plus>=9?'g':''):'-')+(weapon?weapon.t+'_'+(weapon.plus>=7)+wcls(weapon)+(weapon.h2?'2':'')+(weapon.mz?'m':'')+(weapon.jm?'j':'')+(weapon.bw?'b'+(weapon.bk|0):'')+(weapon.af!=null?'f'+weapon.af:''):'-')+(weapon2?'L'+weapon2.t+(weapon2.plus>=7)+(weapon2.jm?'j':''):'')+(rodEq?'R'+rodEq.t:'')+(M&&M.want?'w':'');if(M&&M.key!==key){scene.remove(M.root);live.delete(e);M=null}if(!M){M=buildFor(P);M.key=key;scene.add(M.root);live.set(e,M)}}
  if(M&&e.kind==='peer'){const key=e.rv.cls+e.rv.king+e.wt+'_'+(e.plus>=7)+e.at+(e.ap>=9)+e.wh+e.wj+e.wb+e.wf+(e.nw?'n':'')+(e.w2?'L'+e.w2.t+(e.w2.plus>=7)+e.w2.jm:'');if(M.key==null)M.key=key;else if(M.key!==key){scene.remove(M.root);live.delete(e);M=null}}
  if(!M){M=kind==='stone'?makeStone():kind==='drop'?makeDrop(e):buildFor(e);scene.add(M.root);live.set(e,M)}
