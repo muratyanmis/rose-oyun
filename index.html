@@ -55,6 +55,10 @@ body.touch #fishb kbd{display:none}
 .mki{display:flex;align-items:center;gap:8px;padding:5px 9px;border-top:1px solid #3a2414}.mki .slot{width:40px;height:40px;flex:none}.mki .slot img{width:100%;height:100%}.mki div{flex:1;min-width:0;font-size:13px}.mki .gold{white-space:nowrap}
 .mki input{width:92px}.mki input.n{width:52px}.mki [data-mi]{cursor:pointer}.mki .mkn:hover b{text-decoration:underline}.mkh{font:700 14px Cinzel,serif;color:var(--gold2);margin:10px 0 6px}.mkf{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:8px}.mkf input{flex:1;min-width:140px}
 #bMkt{position:fixed;right:10px;top:50%;transform:translateY(-50%);z-index:4;padding:10px 14px;font:800 15px 'Noto Sans',sans-serif;color:var(--gold2);border:1px solid var(--gold);cursor:pointer;min-height:44px}
+.rgq{text-align:center;margin:0 0 9px;padding:7px 0;border:solid #6a5030;border-width:1px 0;color:#f0e2bc;font-size:15px}.rgg{display:grid;grid-template-columns:1fr 1fr;gap:8px;grid-auto-rows:1fr}.rgb{min-height:54px;padding:5px 6px;background:linear-gradient(#16110e,#0b0908);border:1px solid #5a4428;border-radius:4px;color:#f0e2bc;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}.rgb b{font-weight:600;font-size:15px}.rgb small{font-size:11px;color:#b8a888}.rgb.hot{background:linear-gradient(#4a3a1c,#2a2010);border-color:#e0bc6a}.rgb.hot b{color:#ffd76a;font-weight:800;font-size:16px}.rgb:hover,.rgb:focus-visible{border-color:#ffd76a}.rgp{display:grid;grid-template-columns:1fr 70px 1fr;align-items:center;gap:8px;margin-top:10px;text-align:center;font-size:15px;color:#f0e2bc}
+@media(max-height:500px){.rgq{padding:4px 0;margin-bottom:6px}.rgg{gap:5px}.rgb{min-height:44px;padding:2px 6px}.rgp{margin-top:6px}.rgp .btn{min-height:32px;padding:4px}}
+#lmap{width:max-content;max-width:96vw;max-height:97vh;padding:0 10px 10px}#lmap h2{margin:0 -10px 8px}.lmw{border:2px solid #6a5030;border-radius:4px;background:#0b0807;line-height:0;text-align:center}.lml{display:flex;flex-wrap:wrap;justify-content:center;gap:3px 11px;margin:7px 0;font-size:11px;color:#e8dcc0}.lml span{display:flex;align-items:center;gap:5px}.lml i{width:8px;height:8px;border:1px solid #000}
+@media(max-height:500px){#lmap h2{padding:5px 10px;margin-bottom:5px}.lml{margin:4px 0}#lmap .btn{min-height:30px;padding:4px}}
 #tele{width:min(560px,96vw)}.wm{position:relative;height:310px;background:radial-gradient(circle at 50% 52%,#3a4a2a,#1a1a12 75%);border:1px solid #5a4a2a;border-radius:8px;overflow:hidden}
 .wm svg{position:absolute;inset:0;width:100%;height:100%}.wm line{stroke:#c9a66b55;stroke-width:.6;stroke-dasharray:1.5 1.2}
 .wn{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 7px;border-radius:6px;background:#1a0f0ae6;border:1px solid var(--kc,#8a6a3a);color:#f0e2c0;font:700 11px 'Noto Sans',sans-serif;cursor:pointer;min-height:0;white-space:nowrap}
@@ -650,6 +654,12 @@ body.touch .help .kb{display:none}
   <div id="mkbody"></div>
 </div>
 <button id="bMkt" class="panel" hidden>🏪 Pazar</button>
+<div id="lmap" class="win panel" hidden>
+  <h2>Harita <button class="x" data-close aria-label="Kapat">×</button></h2>
+  <div class="lmw"><canvas id="lmc" role="img" aria-label="Bulunduğun bölgenin haritası"></canvas></div>
+  <div class="lml"><span><i style="background:#ffe14a;border-radius:50%"></i>Sen</span><span><i style="background:#5cf04a"></i>Kişiler</span><span><i style="background:#ff4a3a"></i>Canavar</span><span><i style="background:#ff6aa8;transform:rotate(45deg)"></i>Metin</span><span><i style="background:#c9a0ff;border-radius:50%"></i>Kapı</span></div>
+  <button class="btn" id="lmwm" style="width:100%">Dünya Haritası</button>
+</div>
 <div id="tele" class="win panel" hidden>
   <h2>Dünya Haritası <button class="x" data-close aria-label="Kapat">×</button></h2>
   <div id="telebody"></div>
@@ -2325,20 +2335,26 @@ function setMap(id,x,y,cb){if(!MAPS[id])return;closeAll();const L=$('mload');L.q
 const RING_CD=60;let ringMode=false;
 const ringCd=()=>Math.max(0,Math.ceil(((P.ringT||0)-Date.now())/1000));
 function ringUse(){if(!inv.some(x=>x.type==='ring')){log('Işınlanma Yüzüğün yok.','#ff8a8a');return}if(P.dead||P.ina||duel){log('Şu an ışınlanamazsın.','#ff8a8a');return}
- const cd=ringCd();if(cd){log('Işınlanma Yüzüğü dinleniyor: '+cd+' sn','#ffb36a');return}closeAll();const w=$('tele');teleNpc=null;ringMode=true;wmSel=null;const h2=w.querySelector('h2');if(h2.firstChild.nodeType===3)h2.firstChild.nodeValue='💍 Işınlanma Yüzüğü ';renderTele();w.hidden=false}
+ const cd=ringCd();if(cd){log('Işınlanma Yüzüğü dinleniyor: '+cd+' sn','#ffb36a');return}closeAll();const w=$('tele');teleNpc=null;ringMode=true;wmSel=null;ringPg=0;const h2=w.querySelector('h2');if(h2.firstChild.nodeType===3)h2.firstChild.nodeValue='💍 Işınlanma Yüzüğü ';renderTele();w.hidden=false}
 function canTele(){return GM||ringMode||(teleNpc&&dst(P,teleNpc)<150)}
 function openWmap(){const w=$('tele');if(!w.hidden){w.hidden=true;return}ringMode=false;const n=NPCS.find(n=>n.role==='tele'&&dst(P,n)<150);teleNpc=n||null;const h2=w.querySelector('h2');if(h2.firstChild.nodeType===3)h2.firstChild.nodeValue=(n?n.n:'Dünya Haritası')+' ';renderTele();w.hidden=false}
-function renderTele(){if(!wmSel||!MAPS[wmSel])wmSel=MAPID;const ids=Object.keys(MAPS).filter(i=>i===MAPID||(!MAPS[i].hidden&&!(MAPS[i].v2&&!mapOk(i)))),c=MAPS[MAPID].wm;
+/* Işınlanma Yüzüğü listesi: iki sütun, sayfa başına sekiz harita; dokununca ışınlar */
+let ringPg=0;const RORD=['market','v','y','valley','desert','ice','fire','orum','ghost','redf','home'];
+function ringIds(){const L=Object.keys(MAPS).filter(i=>!MAPS[i].hidden&&mapOk(i)),o=i=>{const k=RORD.indexOf(i.replace(/^([vy])_.*/,'$1'));return k<0?99:k};return L.sort((a,b)=>o(a)-o(b)||MAPS[a].lv[0]-MAPS[b].lv[0])}
+function renderRing(){const L=ringIds(),n=Math.max(1,Math.ceil(L.length/8));ringPg=clamp(ringPg,0,n-1);const V=L.slice(ringPg*8,ringPg*8+8);
+ $('telebody').innerHTML=`<p class="rgq">Nereye ışınlanmak istiyorsun?</p><div class="rgg">${V.map(i=>{const M=MAPS[i],k=i[1]==='_'?(i[0]==='v'?'1. Köy · ':i[0]==='y'?'2. Köy · ':''):'';return `<button class="rgb${i==='market'?' hot':''}" data-rg="${i}"><b>${M.n.replace(/ \(.*/,'')}</b><small>${i===MAPID?'Buradasın · merkeze dön':k+'Sv. '+M.lv[0]+'–'+M.lv[1]}</small></button>`}).join('')}</div><div class="rgp"><button class="btn" data-pg="-1"${ringPg?'':' disabled'}>&lt; Önceki</button><span>${ringPg+1} / ${n}</span><button class="btn" data-pg="1"${ringPg<n-1?'':' disabled'}>Sonraki &gt;</button></div>`}
+function renderTele(){if(ringMode){renderRing();return}if(!wmSel||!MAPS[wmSel])wmSel=MAPID;const ids=Object.keys(MAPS).filter(i=>i===MAPID||(!MAPS[i].hidden&&!(MAPS[i].v2&&!mapOk(i)))),c=MAPS[MAPID].wm;
  let h=`<div class="wm"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${ids.filter(i=>i!=='home').map(i=>`<line x1="50" y1="52" x2="${MAPS[i].wm[0]}" y2="${MAPS[i].wm[1]}"/>`).join('')}</svg>`;
  h+=ids.map(i=>{const M=MAPS[i],K=M.king&&KING[M.king],lock=!mapOk(i);return `<button class="wn${i===MAPID?' here':''}${i===wmSel?' on':''}${lock?' lock':''}" data-m="${i}" style="left:${M.wm[0]}%;top:${M.wm[1]}%;${K?'--kc:'+K.c:''}"><b>${M.n.replace(/ \(.*/,'')}</b><small>Sv. ${M.lv[0]}–${M.lv[1]}</small></button>`}).join('')+'</div>';
  const M=MAPS[wmSel],lock=!mapOk(wmSel),lv=P.lvl<M.lv[0]?`<span style="color:#ff8a8a">Seviyen düşük (önerilen Sv. ${M.lv[0]}+)</span>`:P.lvl>M.lv[1]+10?'<span class="dim">Bu bölge senin için kolay.</span>':'<span style="color:#9fe0a0">Seviyene uygun</span>';
  h+=`<div class="wmi"><h3 class="fh" style="margin-top:4px">${M.n}</h3>${M.kr?`<small class="dim">Boyut: ${M.kr[0]}×${M.kr[1]} kare (${M.kr[0]*256}×${M.kr[1]*256} m)</small>`:''}<p style="margin:2px 0 6px">${M.d}</p><p class="dim" style="font-size:12px;margin:0 0 6px">Bölgeler: ${M.zn.join(' · ')} · Sv. ${M.lv[0]}–${M.lv[1]} · ${lv}</p>`;
  h+=wmSel===MAPID?(ringMode||GM?'<button class="btn" id="wmhome" style="width:100%">Şehir merkezine dön</button>':'<button class="btn" disabled style="width:100%">Buradasın</button>'):lock?'<button class="btn" disabled style="width:100%">Düşman krallık toprağı: giremezsin</button>':canTele()?`<button class="btn" id="wmgo" style="width:100%">Işınlan: ${M.n}</button>`:'<button class="btn" disabled style="width:100%">Işınlanmak için bir Yol Ustası’na git</button>';
  h+=(ringMode?'<p class="dim" style="font-size:11px;margin:6px 0 0">💍 Yüzükle ışınlanınca '+RING_CD+' sn bekleme başlar.</p>':GM&&!teleNpc?'<p class="dim" style="font-size:11px;margin:6px 0 0">GM olduğun için her yerden ışınlanabilirsin.</p>':'')+'</div>';$('telebody').innerHTML=h}
-$('telebody').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b){wmSel=b.dataset.m;renderTele();return}
+$('telebody').addEventListener('click',e=>{const pb=e.target.closest('[data-pg]');if(pb){ringPg+=+pb.dataset.pg;renderRing();return}const rb=e.target.closest('[data-rg]'),rg=rb&&rb.dataset.rg;if(rg){if(!ringMode)return;wmSel=rg}const go=rg?(rg===MAPID?'wmhome':'wmgo'):e.target.id;
+ const b=e.target.closest('[data-m]');if(b){wmSel=b.dataset.m;renderTele();return}
  const ringT=()=>{if(ringMode&&!(teleNpc&&dst(P,teleNpc)<150)&&!GM)P.ringT=Date.now()+RING_CD*1000;ringMode=false};
- if(e.target.id==='wmhome'){if(P.dead||P.ina||duel){log('Şu an ışınlanamazsın.','#ff8a8a');return}ringT();closeAll();fx.push({k:'ring',x:P.x,y:P.y-20,t:0,d:.8,c:'150,200,255'});P.x=CX;P.y=CY+80;P.moveTo=null;P.target=null;cam.x=P.x;cam.y=P.y;log('➤ '+MAP.zn[0]+' merkezine ışınlandın.','#f3d98b');save();return}
- if(e.target.id==='wmgo'){if(P.dead||P.ina||duel){log('Şu an ışınlanamazsın.','#ff8a8a');return}ringT();const id=wmSel;fx.push({k:'ring',x:P.x,y:P.y-20,t:0,d:.8,c:'150,200,255'});setMap(id)}});
+ if(go==='wmhome'){if(P.dead||P.ina||duel){log('Şu an ışınlanamazsın.','#ff8a8a');return}ringT();closeAll();fx.push({k:'ring',x:P.x,y:P.y-20,t:0,d:.8,c:'150,200,255'});P.x=CX;P.y=CY+80;P.moveTo=null;P.target=null;cam.x=P.x;cam.y=P.y;log('➤ '+MAP.zn[0]+' merkezine ışınlandın.','#f3d98b');save();return}
+ if(go==='wmgo'){if(P.dead||P.ina||duel){log('Şu an ışınlanamazsın.','#ff8a8a');return}ringT();const id=wmSel;fx.push({k:'ring',x:P.x,y:P.y-20,t:0,d:.8,c:'150,200,255'});setMap(id)}});
 /* ---------- at (binek) ---------- */
 function toggleMount(quiet){if(!running)return;if(!P.mount&&(P.dead||P.ina||duel)){log('Şu an atına binemezsin.','#ff8a8a');return}
  P.mount=!P.mount;if(P.mount){P.fish=null;fx.push({k:'ring',x:P.x,y:P.y-20,t:0,d:.6,c:'230,200,150'});if(!quiet)log('Atına bindin. Hızın arttı! (H ile in)','#e8dcc0')}else if(!quiet)log('Attan indin.','#e8dcc0');else log('Saldırmak için attan indin.','#cbbfa6');
@@ -3908,7 +3924,7 @@ function draw(dt){dt=dt||0;
  if(z<2||PT!=='petal'){ctx.fillStyle=PC;const sp=PT==='sand'?3:PT==='ash'?-.6:PT==='wisp'||PT==='dust'?.25:1;for(const p of petals){p.x+=p.vx/60*(PT==='sand'?4:1);p.y+=p.vy/60*sp;if(p.y<-12){p.y=H+10;p.x=R()*W}p.a+=p.va/60;if(p.y>H+10){p.y=-10;p.x=R()*W}if(p.x>W+10)p.x=-10;ctx.save();ctx.translate(p.x%(W+20),p.y);ctx.rotate(p.a);ctx.beginPath();ctx.ellipse(0,0,p.r*1.6,p.r,0,0,7);ctx.fill();ctx.restore()}}
  const vg=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*.45,W/2,H/2,Math.max(W,H)*.8);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,z===3?'rgba(20,0,30,.5)':'rgba(0,0,0,.3)');ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
  if(running&&!P.dead&&P.hp/S.mhp<.3){const a=.25+.15*Math.sin(T*6);const rg=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*.3,W/2,H/2,Math.max(W,H)*.7);rg.addColorStop(0,'rgba(150,0,0,0)');rg.addColorStop(1,`rgba(150,0,0,${a})`);ctx.fillStyle=rg;ctx.fillRect(0,0,W,H)}
- if(running){hud();mini()}}
+ if(running){hud();mini();lmTick(dt)}}
 function drawFxS(f){const p=f.t/f.d;if(f.fo){if(f.fo.gone)f.t=f.d;f.x=f.fo.x;f.y=f.fo.y}else if(f.fol){f.x=P.x;f.y=P.y}
  if(f.k==='arw'){const a=proj(f.x,f.y+30,1.1),b=proj(f.x2,f.y2+25,1.0);if(!a||!b)return;const q=Math.min(1,p*1.15),x=a.x+(b.x-a.x)*q,y=a.y+(b.y-a.y)*q,dx=b.x-a.x,dy=b.y-a.y,l=Math.hypot(dx,dy)||1,ux=dx/l,uy=dy/l,z=Math.max(.7,a.s*1.2),L=34*z;ctx.save();ctx.globalCompositeOperation='lighter';ctx.lineCap='round';ctx.shadowColor=f.c;ctx.shadowBlur=14;
   if(p<.35){ctx.globalAlpha=1-p/.35;const g0=ctx.createRadialGradient(a.x,a.y,0,a.x,a.y,26*z);g0.addColorStop(0,'#fff');g0.addColorStop(.4,f.c);g0.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g0;ctx.beginPath();ctx.arc(a.x,a.y,26*z,0,7);ctx.fill();ctx.globalAlpha=1}
@@ -4006,7 +4022,38 @@ function mini(){const sc=3.2*MS0/MS,s=316;mg.save();mg.clearRect(0,0,s,s);mg.beg
  mg.restore();mg.fillStyle='#fff';mg.strokeStyle='#000';mg.lineWidth=2;mg.beginPath();mg.arc(s/2,s/2,5,0,7);mg.fill();mg.stroke();
  const z=P.ina?4:zoneAt(P.x,P.y);if(zn.t!==z){zn.t=z;$('zn').textContent=z===4?'Arena':MAP.zn[z]}
  $('coords').textContent=SRV[srvSel].n+' '+CHS[chSel].n+' · '+Math.round(P.x/10)+' · '+Math.round(P.y/10)}
-const zn={t:-1};$('mm').addEventListener('click',()=>openWmap());
+const zn={t:-1};$('mm').addEventListener('click',()=>openLmap());
+/* ---------- bölge haritası: mini haritaya basınca açılır. Zemin, arazinin kendi renginden ve kabartmasından bir kez çizilir ---------- */
+const LM={id:null,base:null,t:0,w:0,h:0};
+function lmBase(){const k=560/Math.max(HX,HY)/2,w=Math.round(2*HX*k),h=Math.round(2*HY*k),B=document.createElement('canvas');B.width=w;B.height=h;const g=B.getContext('2d');LM.id=MAPID;LM.base=B;LM.k=k;
+ const G=terrain.geometry,q=G.parameters,nx=q.widthSegments+1,ny=q.heightSegments+1,C=G.attributes.color.array,N=G.attributes.normal.array,I=document.createElement('canvas');I.width=nx;I.height=ny;const ig=I.getContext('2d'),D=ig.createImageData(nx,ny),d=D.data,sr=v=>Math.pow(clamp(v,0,1),.4545)*255;
+ for(let i=0;i<nx*ny;i++){const l=clamp(.32+(N[i*3]*-.62+N[i*3+1]*.62+N[i*3+2]*-.48)*1.05,.25,1.45);d[i*4]=sr(C[i*3])*l;d[i*4+1]=sr(C[i*3+1])*l;d[i*4+2]=sr(C[i*3+2])*l;d[i*4+3]=255}ig.putImageData(D,0,0);
+ const px=q.width/S3*k,py=q.height/S3*k;g.imageSmoothingQuality='high';g.drawImage(I,(w-px)/2,(h-py)/2,px,py);const X=x=>(x-X0)*k,Y=y=>(y-Y0)*k;
+ for(const O of PONDS){g.fillStyle={ice:'#c4e0ee',lava:'#f0601a',swamp:'#4a5e3e',dark:'#2c4854',oasis:'#3a9aa8'}[O.t]||'#3a7f98';g.strokeStyle='rgba(0,0,0,.4)';g.lineWidth=1.5;g.beginPath();g.ellipse(X(O.x),Y(O.y),O.rx*k,O.ry*k,0,0,7);g.fill();g.stroke()}
+ if(BR){g.fillStyle='#b0a890';g.fillRect(X(BR.x)-4,Y(BR.y-BR.h),8,2*BR.h*k)}
+ for(const t of trees){const x=X(t.x),y=Y(t.y);g.fillStyle='rgba(0,0,0,.35)';g.beginPath();g.arc(x+1.2,y+1.2,2.6,0,7);g.fill();g.fillStyle=TREEMM[t.k]||'#2c5230';g.beginPath();g.arc(x,y,2.4,0,7);g.fill()}
+ if(MAP.dgr){g.fillStyle='#5ac8f0';for(const q of solids)if(q.r===26)g.fillRect(X(q.x)-2,Y(q.y)-2,4,4)}
+ if(MAP.arena){g.fillStyle='#b8a27a';g.strokeStyle='#5a4020';g.beginPath();g.arc(X(AR.x),Y(AR.y),AR.r*k,0,7);g.fill();g.stroke()}
+ for(const o of houses){const a=X(o.x-o.w/2),b=Y(o.y-o.h/2);g.fillStyle=o.wall?'#1c1814':'rgba(0,0,0,.45)';g.fillRect(a+(o.wall?0:1.5),b+(o.wall?0:1.5),o.w*k,o.h*k);if(!o.wall){g.fillStyle=o.c;g.fillRect(a,b,o.w*k,o.h*k);g.fillStyle='rgba(255,255,255,.18)';g.fillRect(a,b,o.w*k,o.h*k/2)}}}
+function lmTxt(g,t,x,y,c,z){g.font='700 '+z+'px "Noto Sans",sans-serif';const w=g.measureText(t).width/2+3;x=clamp(x,w,LM.base.width-w);y=clamp(y,z,LM.base.height-4);const up=y>LM.base.height/2?-1:1;for(let n=0;n<6&&LM.bx.some(b=>Math.abs(b[0]-x)<b[2]+w&&Math.abs(b[1]-y)<z);n++)y+=up*z*1.08;LM.bx.push([x,y,w]);g.textAlign='center';g.lineJoin='round';g.lineWidth=3.5;g.strokeStyle='rgba(0,0,0,.85)';g.strokeText(t,x,y);g.fillStyle=c;g.fillText(t,x,y)}
+function lmDraw(){if(LM.id!==MAPID)lmFit();LM.bx=[];const c=$('lmc'),B=LM.base,g=c.getContext('2d'),r=c.width/B.width,k=LM.k,X=x=>(x-X0)*k,Y=y=>(y-Y0)*k,u=B.width/(parseFloat(c.style.width)||B.width);g.setTransform(r,0,0,r,0,0);g.drawImage(B,0,0);
+ const sq=(x,y,z,f)=>{z*=u;g.fillStyle='#000';g.fillRect(X(x)-z-u*.8,Y(y)-z-u*.8,2*z+1.6*u,2*z+1.6*u);g.fillStyle=f;g.fillRect(X(x)-z,Y(y)-z,2*z,2*z)},dot=(x,y,z,f,s)=>{g.fillStyle=f;g.strokeStyle=s||'#000';g.lineWidth=1.2*u;g.beginPath();g.arc(X(x),Y(y),z*u,0,7);g.fill();g.stroke()};
+ g.fillStyle='#ff4a3a';for(const m of mobs)if(m.type!=='rival'&&!m.boss)g.fillRect(X(m.x)-u,Y(m.y)-u,2*u,2*u);
+ for(const s of stones){const z=2.6*u;g.fillStyle='#ff6aa8';g.strokeStyle='#000';g.lineWidth=u;g.beginPath();g.moveTo(X(s.x),Y(s.y)-z*1.4);g.lineTo(X(s.x)+z,Y(s.y));g.lineTo(X(s.x),Y(s.y)+z*1.4);g.lineTo(X(s.x)-z,Y(s.y));g.closePath();g.stroke();g.fill()}
+ for(const n of NPCS)sq(n.x,n.y,1.9,'#5cf04a');
+ const F=10*u;for(const q of PORTALS){dot(q.x,q.y,4,'#c9a0ff','#2a1040');lmTxt(g,MAPS[q.to].n.replace(/ \(.*/,''),X(q.x),Y(q.y)+(q.y<CY-HY*.6?-7*u:15*u),'#e8d4ff',F)}
+ if(!MAP.solo){if(MAP.zn[0]!==MAP.zn[1])for(let i=1;i<4;i++){const a=[0,.95,2.55,-2.2][i],d=(MAP.sq?[0,600,1000,1380]:[0,1000,2050,2900])[i],kx=MAP.sq?1:HX/2800,ky=MAP.sq?1:HY/2800;lmTxt(g,MAP.zn[i],X(CX+Math.cos(a)*d*kx),Y(CY+Math.sin(a)*d*ky),'#f3e2b0',F)}
+  lmTxt(g,MAP.zn[0],X(CX),Y(CY)-26*u,'#9cf08a',F*1.15);if(!MAP.safe)lmTxt(g,'Güvenli Bölge',X(CX),Y(CY)-14*u,'#9cf08a',F)}
+ if(MAPID==='home')for(const f of WAR.fl)sq(f.x,f.y,2.4,f.own?KING[f.own].c:'#ddd');
+ {const b=mobs.find(m=>m.boss||m.db);if(b){dot(b.x,b.y,4.5,'#ffb020');lmTxt(g,'☠ '+b.m.n,X(b.x),Y(b.y)-8*u,'#ffc060',F)}}
+ for(const m of mobs)if(m.type==='rival')dot(m.x,m.y,2.4,KING[m.rv.king].c);for(const o of NET.others.values())if(o.map===MAPID)dot(o.x,o.y,3,partyHas(o)?'#5adf5a':KING[o.rv.king].c,'#fff');
+ {const x=X(P.x),y=Y(P.y),a=Math.atan2(P.fy==null?1:P.fy,P.fx||0),q=1+Math.sin(performance.now()/220)*.18;g.strokeStyle='rgba(255,225,74,.7)';g.lineWidth=1.5*u;g.beginPath();g.arc(x,y,9*u*q,0,7);g.stroke();g.save();g.translate(x,y);g.rotate(a);g.scale(u,u);g.fillStyle='#ffe14a';g.strokeStyle='#000';g.lineWidth=1.4;g.beginPath();g.moveTo(8,0);g.lineTo(-5,5);g.lineTo(-2.5,0);g.lineTo(-5,-5);g.closePath();g.stroke();g.fill();g.restore()}}
+/* boyut: ekrana sığan en büyük ölçü */
+function lmFit(){if(LM.id!==MAPID)lmBase();const B=LM.base,low=innerHeight<=500,s=Math.min((Math.min(innerWidth*.96,620)-26)/B.width,(innerHeight*.96-(low?112:150))/B.height),c=$('lmc'),pr=Math.min(2,devicePixelRatio||1),w=Math.round(B.width*s),h=Math.round(B.height*s);c.style.width=w+'px';c.style.height=h+'px';c.width=w*pr;c.height=h*pr;$('lmap').querySelector('h2').firstChild.nodeValue=MAP.n.replace(/ \(.*/,'')+' '}
+function openLmap(){const w=$('lmap');if(!w.hidden){w.hidden=true;return}if(!running||!terrain)return;closeAll();lmFit();w.hidden=false;lmDraw()}
+function lmTick(dt){if($('lmap').hidden)return;LM.t-=dt;if(LM.t<=0){LM.t=.1;lmDraw()}}
+addEventListener('resize',()=>{if(!$('lmap').hidden){lmFit();lmDraw()}});
+$('lmwm').onclick=()=>{$('lmap').hidden=true;$('tele').hidden=true;openWmap()};
 
 /* ---------- HUD ---------- */
 let uiDirty=true;
@@ -4051,7 +4098,7 @@ function hud(){calc();
 
 /* ---------- pencereler ---------- */
 function toggle(id){const el=$(id);if(id==='gm'&&!GM){el.hidden=true;return}el.hidden=!el.hidden;if(!el.hidden){if(id==='gm')renderGm();if(id==='nm')renderNm();if(id==='shop')renderShop();if(id==='setw')renderSet();if(id==='inv')renderInv();if(id==='char')renderChar();if(id==='skw')renderSkw();if(id==='rank')renderRank();if(id==='war')renderWar();if(id==='party'){PT.sig='';renderParty()}if(id==='guild')renderGuild(true)}}
-function closeAll(){nmDlgX();for(const id of ['nm','enw','dgate','forge','setw','inv','char','shop','smith','rank','arena','skw','war','fish','camp','gm','tele','party','guild','market'])$(id).hidden=true}
+function closeAll(){nmDlgX();for(const id of ['nm','lmap','enw','dgate','forge','setw','inv','char','shop','smith','rank','arena','skw','war','fish','camp','gm','tele','party','guild','market'])$(id).hidden=true}
 $('dgateb').addEventListener('click',e=>{if(e.target.id==='dgin')dgGo(DG.sel)});$('dghg').onclick=()=>{if(DG.st==='demirci')dgKat(DG.kat+1);else if(DG.st==='zafer')dgOut()};$('dghq').onclick=()=>{if(DG.st==='zafer'||DG.q>RT()){DG.q=0;dgOut('Zindandan ayrıldın.')}else{DG.q=RT()+4;DG.sig=''}};
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('.win').hidden=true);
 $('bSet').onclick=()=>toggle('setw');$('sMus').onchange=e=>{SET.mus=e.target.checked?1:0;setSave();renderSet();if(SET.mus)musKick();else musApply()};$('sVol').oninput=e=>{SET.vol=+e.target.value;setSave();$('sVolv').textContent=SET.vol+'%';musApply()};$('sSong').onchange=e=>{musSong(+e.target.value);musKick()};$('sSfx').onchange=e=>{SET.sfx=e.target.checked?1:0;setSave();renderSet();musKick();musApply();sfx('ui')};$('sSfxv').oninput=e=>{SET.sfxv=+e.target.value;setSave();$('sSfxvv').textContent=SET.sfxv+'%';musApply()};$('sSfxv').onchange=()=>sfx('item');$('sChat').onchange=e=>{SET.chatOff=e.target.checked?1:0;setSave()};
@@ -4640,7 +4687,7 @@ function newGame(cls,name,king,rate){cls=CLS[cls]?cls:'war';Object.assign(P,{mkq
  weapon=null;weapon2=null;armor=null;rodEq=null;P.pspd=0;P.pasp=0;for(const mk of BUFK)P[BPOT[mk].k]=0;P.mnts=['horse'];P.mt='horse';P.mntx={};P.cos={};P.cosk=null;P.tcam=0;P.map='v_'+P.king;P.x=CX;P.y=CY+80;eqx={helm:null,shld:null,neck:null,boot:null,brc:null,ear:null};inv=[{id:9,type:'ring',t:0},{id:3,type:'schest',count:1}];uid=10;
  if(P.rate===5){P.lvl=15;P.pts=42;P.spt=14;P.gold=20000;inv=[{id:13,type:'ring',t:0},{id:3,type:'schest',count:1},{id:5,type:'shard',count:5},{id:11,type:'ore',count:2},{id:12,type:'seal',t:0,count:2}]}
  genRoster();mobs=mobs.filter(m=>m.type!=='rival');calc();P.hp=S.mhp;P.mp=S.mmp}
-function start(){setTimeout(()=>{if(running&&P.lvl>=5&&P.br==null)brOpen()},2500);if(P.map&&P.map!==MAPID&&MAPS[P.map])setMapNow(P.map);warInitFlags();$('create').hidden=true;$('ksel').hidden=true;hideCsel();P.x=clamp(P.x,X0+60,X1-60);P.y=clamp(P.y,Y0+60,Y1-60);cselOn=false;$('title').hidden=true;$('srv').hidden=true;$('sband').hidden=true;$('sver').hidden=true;$('create').hidden=true;buildSK();$('hud').hidden=false;cam.x=P.x;cam.y=P.y;running=true;const pb=$('bPk');pb.classList.toggle('on',!!P.pk);pb.querySelector('em').textContent=P.pk?'PK: Açık':'PK: Kapalı';uiDirty=true;log('Hoş geldin! Buradasın: '+MAP.n+' · '+MAP.zn[0]+'. Köyün dışındaki parlayan Metin Taşlarını bul ve kır!','#f7a3c4');log('Köydeki Tüccar iksir satar, Demirci silahını güçlendirir, Yol Ustası seni başka bölgelere ışınlar (Dünya haritası: M ya da mini haritaya tıkla).','#e8dcc0');log('Dikkat: rakip krallıkların oyuncuları köy dışında sana saldırır!',KING[P.king].c);save()}
+function start(){setTimeout(()=>{if(running&&P.lvl>=5&&P.br==null)brOpen()},2500);if(P.map&&P.map!==MAPID&&MAPS[P.map])setMapNow(P.map);warInitFlags();$('create').hidden=true;$('ksel').hidden=true;hideCsel();P.x=clamp(P.x,X0+60,X1-60);P.y=clamp(P.y,Y0+60,Y1-60);cselOn=false;$('title').hidden=true;$('srv').hidden=true;$('sband').hidden=true;$('sver').hidden=true;$('create').hidden=true;buildSK();$('hud').hidden=false;cam.x=P.x;cam.y=P.y;running=true;const pb=$('bPk');pb.classList.toggle('on',!!P.pk);pb.querySelector('em').textContent=P.pk?'PK: Açık':'PK: Kapalı';uiDirty=true;log('Hoş geldin! Buradasın: '+MAP.n+' · '+MAP.zn[0]+'. Köyün dışındaki parlayan Metin Taşlarını bul ve kır!','#f7a3c4');log('Köydeki Tüccar iksir satar, Demirci silahını güçlendirir, Yol Ustası seni başka bölgelere ışınlar (mini haritaya basınca bölge haritası, M ile Dünya Haritası açılır).','#e8dcc0');log('Dikkat: rakip krallıkların oyuncuları köy dışında sana saldırır!',KING[P.king].c);save()}
 let saved=null;
 let pickC='war',pickK='red',pickR=5;
 const KDESC={red:'Ateş ve cesaret',blue:'Rüzgâr ve bilgelik',gold:'Toprak ve onur'};
