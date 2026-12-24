@@ -17,15 +17,16 @@ export class Sistemler{
  /* ---------- sağ üst liste ---------- */
  liste(){const v=this.v,D=$('envanterListesi'),sat=(e,g)=>{const d=e.tur==='silah'||e.tur==='zirh',s=this.efOnay===e.id,B=el('span',{class:'dugmeler'});
    if(e.tur==='sandik')B.append(el('button',{class:'bas-btn ac',onclick:()=>this.net.sandikAc(e.id)},'Aç'));
-   if(d)B.append(el('button',{class:'bas-btn efs',onclick:()=>this.efBas(e)},s?'Eskisi silinsin mi?':'Efsunla'));
-   if(d&&e.arti<9)B.append(el('button',{class:'bas-btn',onclick:()=>this.basTikla(e)},'+Bas'));
+   if(d)B.append(el('button',{class:'bas-btn efs',onclick:()=>this.efBas(e)},s?'Eskisi silinsin mi?':'Efsun'));
+   if(d&&e.arti<9)B.prepend(el('button',{class:'bas-btn bas',title:'Normal bas',onclick:()=>this.listeBas(e)},this.basOnay===e.id?`%${ARTI_BASMA_ORANLARI[e.arti].sans}, yanabilir. Bas?`:'+Bas'),el('button',{class:'bas-btn',title:'Kutsama Kağıdı ile bas',onclick:()=>this.listeBas(e,true)},'Kuts.'));
    return el('div',{class:'oyuncu-satir'},el('span',{style:PARLAMA(e.arti)?'color:'+PARLAMA(e.arti):''},'• '+adYaz(e)+(g?' (takılı)':'')),B.childElementCount?B:null,e.ef?el('div',{class:'ef-yazi'},'['+e.ef.map(efsunYaz).join(' | ')+']'):null)};
-  const y=v.giyili,k=JSON.stringify([y,v.env,this.efOnay]);if(k===this.sonListe)return;this.sonListe=k;D.replaceChildren(...Object.values(y).filter(Boolean).map(e=>sat(e,true)),...v.env.map(e=>sat(e,false)))}
+  const y=v.giyili,k=JSON.stringify([y,v.env,this.efOnay,this.basOnay]);if(k===this.sonListe)return;this.sonListe=k;D.replaceChildren(...Object.values(y).filter(Boolean).map(e=>sat(e,true)),...v.env.map(e=>sat(e,false)))}
+ /* listeden basma: yanma riski varsa ilk basış şansı gösterip sorar. Kutsama Kağıdı ile eşya yanmaz, hemen basar */
+ listeBas(e,kutsama=false){const t=performance.now();if(t<(this.efKilit||0))return;this.efKilit=t+350;clearTimeout(this.basT);const b=ARTI_BASMA_ORANLARI[e.arti];
+  if(!kutsama&&b.sans<100&&this.v.yang>=b.yang&&this.basOnay!==e.id){this.basOnay=e.id;this.basT=setTimeout(()=>{this.basOnay=null;this.liste()},5000)}else{this.basOnay=null;this.net.esyaArtiBas(e.id,kutsama)}this.liste()}
  /* eşyada efsun varsa ilk basış sorar, 5 sn içindeki ikinci basış yazar */
  efBas(e){const t=performance.now();if(t<(this.efKilit||0))return;this.efKilit=t+350;clearTimeout(this.efT);const nesne=this.v.env.some(x=>x.ad==='Efsun Nesnesi');
   if(e.ef&&nesne&&this.efOnay!==e.id){this.efOnay=e.id;this.efT=setTimeout(()=>{this.efOnay=null;this.ciz();this.liste()},5000)}else{this.efOnay=null;this.net.esyaEfsunla(e.id)}this.ciz();this.liste()}
- /* +0 → +1 kesin tutar: doğrudan basılır. Sonrası yanabildiği için şansı gösteren pencere açılır. */
- basTikla(e){this.secili=e.id;if(!e.arti){this.net.esyaArtiBas(e.id,null);return}this.demirci()}
 
  /* ---------- envanter ---------- */
  envanter(){this.pencere('envanter','Envanter',()=>{const v=this.v,g=[];
