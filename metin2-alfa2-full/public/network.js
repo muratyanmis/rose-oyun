@@ -21,6 +21,7 @@ export class Metin2Network{
  oyunaKatil(ad,sinif,kod){const A='diyar_kod_'+ad.toLocaleLowerCase('tr');let a=(kod||'').trim()||oku(A,'');if(!a){a=[...crypto.getRandomValues(new Uint8Array(18))].map(b=>b.toString(16).padStart(2,'0')).join('')}this.kod=a;this.kodYeri=A;this.giris={ad,sinif,anahtar:a};this.gonder('oyunaKatil',this.giris)}
  /* saniyede en çok 20 kez (50 ms) */
  hareketGonder(x,y,z,rotY,anim,zorla){const s=performance.now();if(!zorla&&s-this.sonGonderim<50)return;this.sonGonderim=s;this.gonder('hareketGuncelle',{x:+x.toFixed(3),y,z:+z.toFixed(3),rotY:+rotY.toFixed(3),anim})}
+ slotaVur(slotUid){this.gonder('slotaVur',{slotUid})}
  metineVur(metinUid){this.gonder('metineVur',{metinUid})}
  oyuncuyaVur(hedefId){this.gonder('oyuncuyaVur',{hedefId})}
  saldir(rotY){this.gonder('saldir',{rotY})}
