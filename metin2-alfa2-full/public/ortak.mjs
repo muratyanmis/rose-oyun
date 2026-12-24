@@ -97,8 +97,8 @@ export const ARTI_BASMA_ORANLARI={0:{sans:100,yang:1000},1:{sans:90,yang:2000},2
 /* kâğıtla (Kutsama ya da Ejderha Tanrı) basınca şansa eklenir */
 export const KAGIT_SANS=10;
 
-/* +7 cyan, +8 parlak mavi, +9 kırmızı */
-export const PARLAMA=a=>a>=9?'#ff2a1a':a===8?'#00b4ff':a===7?'#5ff0ff':null;
+/* +7 mavi, +8 mor, +9 kırmızı */
+export const PARLAMA=a=>a>=9?'#ff2a2a':a===8?'#e056fd':a===7?'#00a8ff':null;
 
 /* ---------- sınıflar ve beceriler ---------- */
 /* bec: [ad, tür, çarpan, menzil, SP, bekleme sn, vuruş sayısı]
