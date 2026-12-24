@@ -160,7 +160,7 @@ export class Metin2Istemci{
  zindanDurum(z){const K=$('zindanUstBilgi');this.zindan=z;K.hidden=!z;if(z){z.son=performance.now()+z.sure*1000}}
  otoAvDegistir(){this.otoAvAktif=!this.otoAvAktif;$('otoAvBtn').textContent='Oto-Av: '+(this.otoAvAktif?'AÇIK':'KAPALI');$('otoAvBtn').classList.toggle('aktif',this.otoAvAktif)}
  pvpModuDegistir(){const v=this.net.benimVerim;if(v)this.net.pvpModuDegistir(v.pvpModu==='BARIS'?'SERBEST':'BARIS')}
- bolgeyeIsinlan(b){this.sistem.kapat();this.net.bolgeyeIsinlan(b)}
+ bolgeyeIsinlan(b){this.sistem.kapat();this.net.isinlan(b)}
  isinlandi(v){if(!this.ben)return;const e=this.ben.position;this.ekFx(SUTUN,'#9f8cff',.7,(k,q)=>{q.position.set(v.x,0,v.z);q.scale.set(1.4*(1-k*.5),9,1.4*(1-k*.5))},.7);e.set(v.x,0,v.z);this.hedef=this.otoH=this.otoYer=null;this.halka(v.x,v.z,4,'#9f8cff',.8);this.uyari(v.ad)}
  zindanBaslat(tur){this.sistem.kapat();this.net.zindanaGir(tur)}
  binekDegistir(){const v=this.net.benimVerim;if(!v)return;this.net.binekDegistir();if(!v.binekteMi&&this.oda==='dunya')this.sohbetEkle('sistem','Binek','At çağrıldı (hız +%'+Math.round((BINEK_HIZ-1)*100)+').')}

@@ -37,7 +37,7 @@ export class Metin2Network{
  pazarKur(baslik,esyalar){this.gonder('pazarKur',{baslik,esyalar})}
  pazarKapat(pazarId){this.gonder('pazarKapat',{pazarId})}
  pazardanSatinAl(pazarId,itemId,fiyat){this.gonder('pazardanSatinAl',{pazarId,itemId,fiyat})}
- bolgeyeIsinlan(bolge){this.gonder('bolgeyeIsinlan',{bolge})}
+ isinlan(bolgeKodu){this.gonder('isinlan',{bolgeKodu})}
  atGelistir(){this.gonder('atGelistir')}
  atBeceriKullan(skillId,rotY,x,z){this.gonder('atBeceriKullan',{skillId,rotY,x,z})}
  loncaKur(loncaAdi){this.gonder('loncaKur',{loncaAdi})}
