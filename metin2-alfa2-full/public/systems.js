@@ -15,8 +15,15 @@ export class Sistemler{
  yenile(){this.ciz();this.liste();$('masaKutu').hidden=!this.v.pazarda}
 
  /* ---------- sağ üst liste ---------- */
- liste(){const v=this.v,D=$('envanterListesi'),sat=(e,g)=>{const b=(e.tur==='silah'||e.tur==='zirh')&&e.arti<9;return el('div',{class:'oyuncu-satir'},el('span',{style:PARLAMA(e.arti)?'color:'+PARLAMA(e.arti):''},'• '+adYaz(e)+(g?' (takılı)':'')),b?el('button',{class:'bas-btn',onclick:()=>this.basTikla(e)},'+Bas'):null)};
-  const y=v.giyili,k=JSON.stringify([y,v.env]);if(k===this.sonListe)return;this.sonListe=k;D.replaceChildren(...Object.values(y).filter(Boolean).map(e=>sat(e,true)),...v.env.map(e=>sat(e,false)))}
+ liste(){const v=this.v,D=$('envanterListesi'),sat=(e,g)=>{const d=e.tur==='silah'||e.tur==='zirh',s=this.efOnay===e.id,B=el('span',{class:'dugmeler'});
+   if(e.tur==='sandik')B.append(el('button',{class:'bas-btn ac',onclick:()=>this.net.sandikAc(e.id)},'Aç'));
+   if(d)B.append(el('button',{class:'bas-btn efs',onclick:()=>this.efBas(e)},s?'Eskisi silinsin mi?':'Efsunla'));
+   if(d&&e.arti<9)B.append(el('button',{class:'bas-btn',onclick:()=>this.basTikla(e)},'+Bas'));
+   return el('div',{class:'oyuncu-satir'},el('span',{style:PARLAMA(e.arti)?'color:'+PARLAMA(e.arti):''},'• '+adYaz(e)+(g?' (takılı)':'')),B.childElementCount?B:null,e.ef?el('div',{class:'ef-yazi'},'['+e.ef.map(efsunYaz).join(' | ')+']'):null)};
+  const y=v.giyili,k=JSON.stringify([y,v.env,this.efOnay]);if(k===this.sonListe)return;this.sonListe=k;D.replaceChildren(...Object.values(y).filter(Boolean).map(e=>sat(e,true)),...v.env.map(e=>sat(e,false)))}
+ /* eşyada efsun varsa ilk basış sorar, 5 sn içindeki ikinci basış yazar */
+ efBas(e){const t=performance.now();if(t<(this.efKilit||0))return;this.efKilit=t+350;clearTimeout(this.efT);const nesne=this.v.env.some(x=>x.ad==='Efsun Nesnesi');
+  if(e.ef&&nesne&&this.efOnay!==e.id){this.efOnay=e.id;this.efT=setTimeout(()=>{this.efOnay=null;this.ciz();this.liste()},5000)}else{this.efOnay=null;this.net.esyaEfsunla(e.id)}this.ciz();this.liste()}
  /* +0 → +1 kesin tutar: doğrudan basılır. Sonrası yanabildiği için şansı gösteren pencere açılır. */
  basTikla(e){this.secili=e.id;if(!e.arti){this.net.esyaArtiBas(e.id,null);return}this.demirci()}
 
@@ -29,7 +36,7 @@ export class Sistemler{
   const B=el('div',{class:'buton-satir'}),b=(ad,f,c)=>B.append(el('button',{class:'mini-btn'+(c||''),onclick:f},ad)),G=(o,x)=>this.net.gonder(o,{id:e.id,...x});
   if(t)b('Çıkar',()=>this.net.gonder('cikarGiyili',{yuva:e.tur}));else if(YUVA[e.tur])b('Kuşan',()=>G('kusan'));
   if((e.tur==='silah'||e.tur==='zirh')&&e.arti<9)b('+Bas',()=>this.demirci());
-  const en=v.env.find(x=>x.ad==='Efsun Nesnesi');if(en&&(e.tur==='silah'||e.tur==='zirh')){const s=this.efOnay===e.id;b(s?'Eskiler silinecek, onayla':'Efsunla ('+en.adet+')',()=>{if(e.ef&&!s){this.efOnay=e.id;this.ciz();return}this.efOnay=null;this.net.esyaEfsunla(e.id)},s?' aktif':'')}
+  const en=v.env.find(x=>x.ad==='Efsun Nesnesi');if(en&&(e.tur==='silah'||e.tur==='zirh')){const s=this.efOnay===e.id;b(s?'Eskiler silinecek, onayla':'Efsunla ('+en.adet+')',()=>this.efBas(e),s?' aktif':'')}
   if(!t){if(e.tur==='kitap'||e.tur==='ruh')b('Oku…',()=>this.karakter());else if(e.tur==='tas'){b('Silaha tak',()=>G('kullan',{yuva:'silah'}));b('Zırha tak',()=>G('kullan',{yuva:'zirh'}))}else if(e.tur==='sandik')b('Sandığı aç',()=>this.net.sandikAc(e.id));else if(['iksir','sure','pelerin','yem'].includes(e.tur))b('Kullan',()=>G('kullan'));
    b('Sat ('+N(degeri(e)*.4)+')',()=>G('sat'));b('Yere at',()=>G('yereAt'))}
   D.append(B);return g})}
@@ -45,9 +52,9 @@ export class Sistemler{
  /* ---------- demirci ---------- */
  demirci(){this.basma='';this.pencere('demirci','Demirci · Yükseltme',()=>{const v=this.v,T=[...Object.values(v.giyili).filter(Boolean),...v.env].filter(e=>e.tur==='silah'||e.tur==='zirh'),e=T.find(x=>x.id===this.secili)||T[0];if(!e)return el('p',{class:'not'},'Yükseltilecek silah ya da zırhın yok.');this.secili=e.id;
   const S=el('select',{'aria-label':'Eşya',onchange:q=>{this.secili=q.target.value;this.basma='';this.ciz()}},...T.map(x=>el('option',{value:x.id,selected:x===e},adYaz(x)+(v.giyili[x.tur]===x?' (takılı)':''))));if(e.arti>=9)return [S,el('p',{class:'not'},'Bu eşya zaten +9.'),el('b',{},this.basma)];
-  const b=ARTI_BASMA_ORANLARI[e.arti],var_=ad=>(v.env.find(x=>x.ad===ad)||{adet:0}).adet,KG=['Kutsama Kağıdı','Ejderha Tanrı Kağıdı'].filter(var_);if(!KG.includes(this.kagit))this.kagit='';const s=Math.min(100,b.sans+(this.kagit[0]==='E'?10:0)),tam=v.yang>=b.yang;
+  const b=ARTI_BASMA_ORANLARI[e.arti],var0=ad=>(v.env.find(x=>x.ad===ad)||{adet:0}).adet,KG=['Kutsama Kağıdı','Ejderha Tanrı Kağıdı'].filter(var0);if(!KG.includes(this.kagit))this.kagit='';const s=Math.min(100,b.sans+(this.kagit[0]==='E'?10:0)),tam=v.yang>=b.yang;
   return [S,el('div',{class:'satir'},el('span',{},`+${e.arti} → +${e.arti+1}`),el('b',{style:'color:#ffd700'},'Şans %'+s)),el('div',{class:'satir'},el('span',{},'Yang'),el('span',{style:v.yang<b.yang?'color:#ff7b6b':''},N(b.yang)+' / '+N(v.yang))),
-   el('div',{class:'satir'},el('span',{},'Koruma'),el('select',{style:'width:auto;margin:0','aria-label':'Koruma',onchange:q=>{this.kagit=q.target.value;this.ciz()}},el('option',{value:''},'Yok'),...KG.map(k=>el('option',{value:k,selected:k===this.kagit},k+' ('+var_(k)+')')))),
+   el('div',{class:'satir'},el('span',{},'Koruma'),el('select',{style:'width:auto;margin:0','aria-label':'Koruma',onchange:q=>{this.kagit=q.target.value;this.ciz()}},el('option',{value:''},'Yok'),...KG.map(k=>el('option',{value:k,selected:k===this.kagit},k+' ('+var0(k)+')')))),
    el('p',{class:'not'},this.kagit[0]==='E'?'Tutmazsa eşya aynı kalır.':this.kagit?'Tutmazsa bir seviye düşer, kırılmaz.':b.sans>=100?'Kesin tutar.':'Dikkat: tutmazsa eşya YANAR ve yok olur.'),el('button',{class:'btn ana',style:'width:100%',disabled:!tam,onclick:()=>this.net.esyaArtiBas(e.id,this.kagit||null)},'Yükselt'),el('p',{style:'margin-top:8px;text-align:center;font-weight:700'},this.basma)]})}
  basmaSonucu(v){const m={oldu:v.ad+' başarılı!',tutmadi:'Yükseltme tutmadı.',dustu:'Tutmadı, eşya bir seviye düştü: '+v.ad,kirildi:v.ad+' yükseltilirken yandı ve yok oldu!'}[v.sonuc];this.basma=m;this.oyun.uyari(m);this.oyun.ses.demirciSonuc(v.sonuc==='oldu');this.oyun.basmaEfekti(v.sonuc==='oldu',v.arti);this.ciz()}
 
