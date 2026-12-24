@@ -5188,7 +5188,7 @@ function detail(it,eq){const mkv=eq==='mk';if(mkv)eq=false;const g=isGear(it);co
  if(it.type==='shard')h+='<p>Metin Taşlarından düşer. Demircide +3 ve üstü yükseltmelerde gerekir (+6 sonrası 2 adet).</p>';
  if(it.type==='ring'){const cd=ringCd();h+='<p>Kullandığında dünya haritası açılır: istediğin şehre (köy, bölge ya da zindan girişine) anında ışınlanırsın. Bulunduğun haritanın şehir merkezine de dönebilirsin.</p><p class="dim">Bekleme süresi: '+RING_CD+' sn · Kısayol: T</p>'+(cd?'<p style="color:#ffb36a">Yeniden kullanılabilir: '+cd+' sn</p>':'')}
  if(it.type==='ore')h+='<p>Metin Taşlarından, seçkin yaratıklardan ve bosslardan düşer. Demircide +6 ve üstü yükseltmelerde gerekir.</p>';
- if(it.type==='seal')h+=it.t?'<p>Demircide kullanılır: başarı şansını <b>%'+UP_USTA+'</b> artırır ve başarısızlıkta eşyayı korur.</p><p class="dim">Bosslardan düşer veya Tüccar’dan alınır.</p>':'<p>Demircide kullanılır: başarısızlıkta eşya <b>kırılmaz</b> ve seviyesi düşmez.</p><p class="dim">Tüccar’dan alınır, Metin Taşlarından da düşebilir.</p>';
+ if(it.type==='seal')h+=it.t?'<p>Demircide kullanılır: başarı şansını <b>%'+UP_USTA+'</b> artırır ve başarısızlıkta eşyayı korur.</p><p class="dim">Bosslardan düşer; Nesne Market’te de satılır.</p>':'<p>Demircide kullanılır: başarısızlıkta eşya <b>kırılmaz</b> ve seviyesi düşmez.</p><p class="dim">Nesne Market’te satılır, Metin Taşlarından da düşebilir.</p>';
  if(it.count>1)h+=`<div class="st"><span>Adet</span><span>${it.count}</span></div>`;
  h+=`<hr><div class="st"><span>Satış değeri</span><span class="gold">${fmt(itemVal(it))} altın</span></div>`;
  if(mkv)return h;
@@ -5386,8 +5386,8 @@ function renderBiyo(){const q=GQ.b30,on=gqOn('b30'),f=gqFull('b30'),d=countOf('o
 $('byb').addEventListener('click',e=>{const b=e.target.closest('[data-by]');if(!b||b.disabled)return;const a=b.dataset.by;if(a==='al')gqTake('b30');else if(a==='od')gqPrize('b30');else{if(!gqOn('b30')||gqFull('b30')||!countOf('orkd'))return;if(a==='2'&&!takeOne('ozut'))return;takeOne('orkd');if(a==='2'||R()*100<BIOCH){log('🧪 Biyolog Shin: “Harika, bu diş çok sağlam!”','#9fe0a0');gqAdd('b30')}else{log('🧪 Biyolog Shin: “Üzgünüm, bu diş çürümüş. Yenisini getir.”','#ff8a8a');sfx('hurt');gqRe()}uiDirty=true}renderBiyo()});
 /* silah ve zırh satıcıları: solda satıcı, sağda çanta */
 let satN=null,satSel=null;
-/* satıcıların sabit fiyatlı özel malları: Sv.30 ve Sv.65/75 silahı, üst kademe zırhlar */
-const SATF={30:35000,75:250000},SATZ={4:30000,6:300000},satF=x=>isSp(x)?SATF[x.sp]:x.type==='armor'&&SATZ[x.t]||mkPrice(x);
+/* satıcıların sabit fiyatlı özel malları: Sv.30 silahı ve Sv.32 zırhı */
+const SATF={30:35000},SATZ={4:30000},satF=x=>isSp(x)?SATF[x.sp]:x.type==='armor'&&SATZ[x.t]||mkPrice(x);
 function satList(){const w=satN&&satN.sk==='w',L=[];for(let t=0;t<4;t++){if(w){L.push({type:'weapon',t,plus:0,c:P.cls});if(P.cls==='asn')L.push({type:'weapon',t,plus:0,c:'asn',bw:1},{type:'weapon',t,plus:0,c:'war'})}else{L.push({type:'armor',t,plus:0},{type:'helm',t,plus:0});if(!noShld(P.cls))L.push({type:'shld',t,plus:0})}}if(w)for(const sp in SATF)L.push({type:'weapon',t:SPW[sp].t,plus:0,c:P.cls,sp:+sp});else for(const t in SATZ)L.push({type:'armor',t:+t,plus:0});return L}
 const satCan=it=>it&&it.type!=='ring'&&!isEpx(it.type)&&itemVal(it)>0;
 const satPr=b=>b.dataset.wi!=null?`<div class="htp">Fiyat: ${fmt(satF(satList()[+b.dataset.wi]))} altın · sağ tık: al</div>`:b.dataset.bi!=null?`<div class="htp">${satCan(inv[+b.dataset.bi])?'Satış: '+fmt(itemVal(inv[+b.dataset.bi]))+' altın · sağ tık: sat':'Bu eşya satılamaz'}</div>`:'';
@@ -5415,11 +5415,10 @@ function lootZ(){if(!running||P.dead)return;let n=0;for(const d of drops)if(dst(
  log('Yakında toplanacak bir şey yok.','#cbbfa6')}
 
 
-const SHOP_EF=[{type:'ench',t:0,n:EFN[0],p:2500,d:'Eşyaya efsun ekler (en çok 4)'},{type:'ench',t:1,n:EFN[1],p:3500,d:'Eşyanın efsunlarını yeniden belirler'},{type:'ench',t:2,n:EFN[2],p:30000,d:'4 efsunlu eşyaya 5. efsunu ekler'}];
-const SHOP=[{type:'hp',n:'Kırmızı İksir',p:80,d:'Canın %45’i'},{type:'hp',n:'Kırmızı İksir ×20',p:1500,pk:20,d:'Canın %45’i'},{type:'hp',n:'Kırmızı İksir ×50',p:3500,pk:50,d:'Canın %45’i'},{type:'mp',n:'Mavi İksir',p:40,d:'Mananın %35’i'},{type:'shard',n:'Ruh Parçası',p:300,d:'Yükseltme malzemesi'},{type:'seal',t:0,n:'Koruma Mührü',p:3000,d:'Yükseltmede eşyayı korur'},{type:'seal',t:1,n:'Usta Mührü',p:15000,d:'+%10 şans ve koruma'}];
-SHOP.push(...SHOP_EF,{type:'efnes',n:EPN.efnes,p:25000,d:'Eşyaya 4 farklı efsun yazar'},{type:'cesp',n:EPN.cesp+' ×20',p:10000,pk:20,d:'Yakındaki yaratıkları üstüne çeker'});
-function renderShop(){$('shb').innerHTML=SHOP.map((s,i)=>`<div class="up"><span class="slot"><img src="${iconOf(s)}" alt=""></span><div><b>${s.n}</b><br><small class="dim">${s.d} · ${fmt(s.p)} altın · elinde ${s.type==='seal'?countSeal(s.t):s.type==='ench'?efCount(s.t):countOf(s.type)}</small></div><button class="btn" data-b="${i}" data-n="1">Al</button>${!s.pk&&(s.type==='hp'||s.type==='mp')?`<button class="btn" data-b="${i}" data-n="10">×10</button>`:''}</div>`).join('')+`<p>Altın: <span class="gold">${fmt(P.gold)}</span></p>`}
-$('shb').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;const s=SHOP[+b.dataset.b],n=+b.dataset.n,c=s.p*n;if(P.gold<c){log('Yeterli altının yok. Gereken: '+fmt(c),'#ff8a8a');return}if(addItem(Object.assign({id:++uid,type:s.type,count:n*(s.pk||1)},s.type==='seal'||s.type==='ench'?{t:s.t}:{}))){P.gold-=c;sfx('coin');log(s.n+(n>1?' ×'+n:'')+' alındı (−'+fmt(c)+' altın).','#e8dcc0');save()}renderShop()});
+const SHOP=[{type:'hp',n:'Kırmızı İksir',p:80,d:'Canın %45’i'},{type:'hp',n:'Kırmızı İksir ×20',p:1500,pk:20,d:'Canın %45’i'},{type:'hp',n:'Kırmızı İksir ×50',p:3500,pk:50,d:'Canın %45’i'},{type:'mp',n:'Mavi İksir',p:40,d:'Mananın %35’i'}];
+SHOP.push({type:'cesp',n:EPN.cesp+' ×20',p:10000,pk:20,d:'Yakındaki yaratıkları üstüne çeker'});
+function renderShop(){$('shb').innerHTML=SHOP.map((s,i)=>`<div class="up"><span class="slot"><img src="${iconOf(s)}" alt=""></span><div><b>${s.n}</b><br><small class="dim">${s.d} · ${fmt(s.p)} altın · elinde ${countOf(s.type)}</small></div><button class="btn" data-b="${i}" data-n="1">Al</button>${!s.pk&&(s.type==='hp'||s.type==='mp')?`<button class="btn" data-b="${i}" data-n="10">×10</button>`:''}</div>`).join('')+`<p>Altın: <span class="gold">${fmt(P.gold)}</span></p>`}
+$('shb').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;const s=SHOP[+b.dataset.b],n=+b.dataset.n,c=s.p*n;if(P.gold<c){log('Yeterli altının yok. Gereken: '+fmt(c),'#ff8a8a');return}if(addItem(Object.assign({id:++uid,type:s.type,count:n*(s.pk||1)}))){P.gold-=c;sfx('coin');log(s.n+(n>1?' ×'+n:'')+' alındı (−'+fmt(c)+' altın).','#e8dcc0');save()}renderShop()});
 
 $('campbody').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
  if(b.id==='cstop'){P.cook=null;log('Pişirme durduruldu.','#cbbfa6')}
