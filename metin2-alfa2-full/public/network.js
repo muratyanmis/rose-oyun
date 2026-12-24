@@ -31,7 +31,8 @@ export class Metin2Network{
  binekDegistir(){this.gonder('binekDegistir')}
  sandikAc(envanterIndex){this.gonder('sandikAc',{envanterIndex})}
  esyaEfsunla(hedefIndex){this.gonder('esyaEfsunla',{hedefIndex})}
- esyaArtiBas(id,kagit){this.gonder('esyaArtiBas',{id,kagit})}
+ /* envanterIndex: eşyanın kimliği ya da envanter sırası. İkinci değer true (Kutsama Kağıdı) ya da kâğıdın adı */
+ esyaArtiBas(envanterIndex,kutsamaKullan=false){this.gonder('esyaArtiBas',{envanterIndex,kutsamaKullan:kutsamaKullan===true,kagit:typeof kutsamaKullan==='string'?kutsamaKullan:null})}
  pazarKur(baslik,esyalar){this.gonder('pazarKur',{baslik,esyalar})}
  pazardanSatinAl(pazarId,itemId,fiyat){this.gonder('pazardanSatinAl',{pazarId,itemId,fiyat})}
  bolgeyeIsinlan(bolge){this.gonder('bolgeyeIsinlan',{bolge})}
@@ -60,7 +61,7 @@ export class Metin2Network{
   s.on('oyuncuCanlandi',v=>o.oyuncuCanlandir(v.id,v.hp,v.x,v.z));s.on('iksirIcti',v=>o.iksirEfekti(v));s.on('beceriEfektiOynat',v=>o.skill3DEfektiOynat(v.oyuncuId,v.sinif,v.skillId,v));s.on('atBeceriEfekti',v=>o.atBeceriEfekti(v));s.on('seviyeAtladi',v=>o.seviyeEfekti(v));s.on('tecrube',v=>o.tecrubeYazisi(v));
   s.on('duelloTeklifiGeldi',v=>o.sistem.soru('Düello teklifi',`${v.kimdenAd} (Lv.${v.seviye}) sana 1v1 düello teklif etti.`,()=>this.gonder('duelloKabul',v.kimdenId)));s.on('duelloBasladi',v=>{o.duelloRakip=v.rakipId;o.sohbetEkle('sistem','Düello',v.rakipAd+' ile düello başladı!')});s.on('duelloBitti',v=>{o.duelloRakip=null;o.sohbetEkle('sistem','Düello',v.mesaj)});
   s.on('sohbetMesaji',v=>o.sohbetEkle(v.tip,v.gonderen,v.mesaj));s.on('uyariMesaji',m=>o.uyari(m));
-  s.on('basmaSonucu',v=>o.sistem.basmaSonucu(v));s.on('pazarKuruldu',v=>o.pazarEkle(v));s.on('pazarGuncellendi',v=>o.pazarEkle(v));s.on('pazarKapandi',v=>o.pazarSil(v.pazarId));s.on('loncaBilgisiGuncelle',v=>o.sistem.loncaGeldi(v));s.on('loncaDavetiGeldi',v=>o.sistem.soru('Lonca daveti',`${v.kimdenAd} seni [${v.loncaAd}] loncasına davet etti.`,()=>this.gonder('loncaDavetKabul',{loncaAd:v.loncaAd})));
+  s.on('silahParlamaGuncelle',({id,arti})=>o.silahParlamaEfektiUygula(id,arti));s.on('basmaSonucu',v=>o.sistem.basmaSonucu(v));s.on('pazarKuruldu',v=>o.pazarEkle(v));s.on('pazarGuncellendi',v=>o.pazarEkle(v));s.on('pazarKapandi',v=>o.pazarSil(v.pazarId));s.on('loncaBilgisiGuncelle',v=>o.sistem.loncaGeldi(v));s.on('loncaDavetiGeldi',v=>o.sistem.soru('Lonca daveti',`${v.kimdenAd} seni [${v.loncaAd}] loncasına davet etti.`,()=>this.gonder('loncaDavetKabul',{loncaAd:v.loncaAd})));
   s.on('loncaSavasiTeklifi',v=>o.sistem.soru('Lonca savaşı',`[${v.ilanEdenLonca}] lideri ${v.liderAd} loncana savaş ilan etti. Çevrimiçi üyelerin arenaya ışınlanacak.`,()=>this.gonder('loncaSavasiKabul',{ilanEdenLonca:v.ilanEdenLonca})));s.on('loncaSavasiBasladi',v=>{o.savasDurum(v);o.uyari('Lonca savaşı başladı! İlk 100 puan kazanır.',4000)});s.on('loncaSavasSkorGuncelle',v=>o.savasDurum(v));s.on('loncaSavasiBitti',v=>{o.savasDurum(null);o.uyari(v.kazanan?`[${v.kazanan}] savaşı kazandı!`:'Savaş berabere bitti.',5000)});
   s.on('zindanBasladi',v=>o.zindanSahnesiKur(v));s.on('zindanHedefHasar',v=>o.zindanHedefGuncelle(v));s.on('zindanAsamaGecti',v=>o.zindanBossDogur(v));s.on('zindanBitti',v=>o.zindaniKapat(v.mesaj,v.yeniPos));s.on('zindanDurum',v=>o.zindanDurum(v))}
 }
