@@ -29,6 +29,8 @@ export class Metin2Network{
  pvpModuDegistir(m){this.gonder('pvpModuDegistir',m)}
  duelloIstegiGonder(id){this.gonder('duelloIstegi',id)}
  binekDegistir(){this.gonder('binekDegistir')}
+ sandikAc(envanterIndex){this.gonder('sandikAc',{envanterIndex})}
+ esyaEfsunla(hedefIndex){this.gonder('esyaEfsunla',{hedefIndex})}
  esyaArtiBas(id,kagit){this.gonder('esyaArtiBas',{id,kagit})}
  pazarKur(baslik,esyalar){this.gonder('pazarKur',{baslik,esyalar})}
  pazardanSatinAl(pazarId,itemId,fiyat){this.gonder('pazardanSatinAl',{pazarId,itemId,fiyat})}
