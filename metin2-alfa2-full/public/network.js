@@ -60,7 +60,7 @@ export class Metin2Network{
   s.on('konumDuzelt',v=>o.konumDuzelt(v));s.on('isinlandi',v=>o.isinlandi(v));
   s.on('metinHasarAldi',v=>o.metinHasarEfekti(v.uid,v.hp,v.hasar,v.kritik));s.on('metinRespawn',v=>o.metinOlustur(v));s.on('metinDalga',v=>o.metinDalga(v));s.on('metinKirildi',v=>o.metinKirildi(v));s.on('dropBildirimi',v=>o.dropBildirimi(v));
   s.on('slotDogdu',v=>o.slotEkle(v));s.on('slotHareket',v=>o.slotHareket(v));s.on('slotHasarAldi',v=>o.slotHasar(v));s.on('slotOldu',v=>o.slotSil(v.id,true));
-  s.on('esyaDustu',v=>o.dropOlustur(v));s.on('esyaToplandi',v=>o.dropSil(v.dropId));s.on('envantereEkle',v=>{if(v.tur==='yang')o.ses.yangSesi();o.sohbetEkle('esya','',v.ad+' aldın.')});
+  s.on('esyaDustu',v=>o.dropOlustur(v));s.on('esyaToplandi',v=>o.dropSil(v.dropId));s.on('envantereEkle',v=>{o.ses.yangSesi();o.sohbetEkle('esya','',v.ad+' aldın.')});
   s.on('oyuncuHasarAldi',v=>{if(v.hedefId===this.benimId&&this.benimVerim){this.benimVerim.hp=v.hp;o.hudGuncelle()}o.oyuncuHasarEfekti(v.hedefId,v.hasar,v.kritik,v.hp)});
   s.on('oyuncuCanlandi',v=>o.oyuncuCanlandir(v.id,v.hp,v.x,v.z));s.on('iksirIcti',v=>o.iksirEfekti(v));s.on('beceriEfektiOynat',v=>o.skill3DEfektiOynat(v.oyuncuId,v.sinif,v.skillId,v));s.on('atBeceriEfekti',v=>o.atBeceriEfekti(v));s.on('seviyeAtladi',v=>o.seviyeEfekti(v));s.on('tecrube',v=>o.tecrubeYazisi(v));
   s.on('duelloTeklifiGeldi',v=>o.sistem.soru('Düello teklifi',`${v.kimdenAd} (Lv.${v.seviye}) sana 1v1 düello teklif etti.`,()=>this.gonder('duelloKabul',v.kimdenId)));s.on('duelloBasladi',v=>{o.duelloRakip=v.rakipId;o.sohbetEkle('sistem','Düello',v.rakipAd+' ile düello başladı!')});s.on('duelloBitti',v=>{o.duelloRakip=null;o.sohbetEkle('sistem','Düello',v.mesaj)});

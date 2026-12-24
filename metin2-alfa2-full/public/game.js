@@ -59,7 +59,7 @@ export class Metin2Istemci{
 
  /* ---------- giriş ---------- */
  baglantiDurumu(c){$('girBtn').disabled=false;$('girisDurum').textContent=c?'Sunucuya bağlı: çok oyunculu.':'Sunucu bulunamadı: tek kişilik mod. İlerlemen bu tarayıcıda saklanır.'}
- girisYap(){const ad=$('karakterAdi').value.trim();$('girisHata').textContent='';if(!ad){$('girisHata').textContent='Lütfen bir karakter adı gir.';return}try{localStorage.setItem('diyar_son_ad',ad)}catch{}this.net.oyunaKatil(ad,$('sinifSecim').value,$('kayitKodu').value)}
+ girisYap(){const ad=$('karakterAdi').value.trim();$('girisHata').textContent='';if(!ad){$('girisHata').textContent='Lütfen bir karakter adı gir.';return}try{localStorage.setItem('diyar_son_ad',ad)}catch{}this.ses.baslat();this.net.oyunaKatil(ad,$('sinifSecim').value,$('kayitKodu').value)}
  girisHatasi(m){$('girisHata').textContent=m;$('girisEkrani').style.display='flex';this.basli=false}
  baglantiKoptu(k){$('koptu').hidden=!k||!this.basli}
  sahneyiBaslat(v,oyuncular,metinler,yer,ek){for(const i in this.oyuncuMeshleri)this.oyuncuSil(i);for(const i in this.metinMeshleri)this.metinSil(i);for(const i in this.dropMeshleri)this.dropSil(i);for(const i in this.slotlar)this.slotSil(i);for(const i in this.pazarlar)this.pazarSil(i);
