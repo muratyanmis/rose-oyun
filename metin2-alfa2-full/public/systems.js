@@ -1,5 +1,5 @@
 /* Pencereler: envanter, karakter, demirci, pazar, dükkân, zindan, düello */
-import {YUVA,SINIF,STATLAR,ACIKLAMA,ARTI_BASMA_ORANLARI,DUKKAN,ENV_MAX,ZINDAN_CONFIG,BOLGE_CONFIG,SILAH,ZIRH,adYaz,efsunYaz,degeri,atAd,atGerek,AT_SON,PARLAMA} from './ortak.mjs';
+import {YUVA,SINIF,STATLAR,ACIKLAMA,ARTI_BASMA_ORANLARI,KAGIT_SANS,DUKKAN,ENV_MAX,ZINDAN_CONFIG,BOLGE_CONFIG,SILAH,ZIRH,adYaz,efsunYaz,degeri,atAd,atGerek,AT_SON,PARLAMA} from './ortak.mjs';
 export const el=(t,o={},...c)=>{const e=document.createElement(t);for(const k in o)k==='class'?e.className=o[k]:k.startsWith('on')?e.addEventListener(k.slice(2),o[k]):k in e?e[k]=o[k]:e.setAttribute(k,o[k]);e.append(...c.filter(x=>x!==null&&x!==undefined));return e};
 const N=n=>Math.round(n).toLocaleString('tr-TR'),$=i=>document.getElementById(i);
 const TURAD={...YUVA,iksir:'İksir',kitap:'Kitap',ruh:'Taş',kagit:'Kağıt',mlz:'Malzeme',sure:'Süreli eşya',pelerin:'Pelerin',sandik:'Sandık',yem:'Yem',efsun:'Efsun malzemesi',tas:'Yuva taşı'};
@@ -52,7 +52,7 @@ export class Sistemler{
  /* ---------- demirci ---------- */
  demirci(){this.basma='';this.pencere('demirci','Demirci · Yükseltme',()=>{const v=this.v,T=[...Object.values(v.giyili).filter(Boolean),...v.env].filter(e=>e.tur==='silah'||e.tur==='zirh'),e=T.find(x=>x.id===this.secili)||T[0];if(!e)return el('p',{class:'not'},'Yükseltilecek silah ya da zırhın yok.');this.secili=e.id;
   const S=el('select',{'aria-label':'Eşya',onchange:q=>{this.secili=q.target.value;this.basma='';this.ciz()}},...T.map(x=>el('option',{value:x.id,selected:x===e},adYaz(x)+(v.giyili[x.tur]===x?' (takılı)':''))));if(e.arti>=9)return [S,el('p',{class:'not'},'Bu eşya zaten +9.'),el('b',{},this.basma)];
-  const b=ARTI_BASMA_ORANLARI[e.arti],var0=ad=>(v.env.find(x=>x.ad===ad)||{adet:0}).adet,KG=['Kutsama Kağıdı','Ejderha Tanrı Kağıdı'].filter(var0);if(!KG.includes(this.kagit))this.kagit='';const s=Math.min(100,b.sans+(this.kagit[0]==='E'?10:0)),tam=v.yang>=b.yang;
+  const b=ARTI_BASMA_ORANLARI[e.arti],var0=ad=>(v.env.find(x=>x.ad===ad)||{adet:0}).adet,KG=['Kutsama Kağıdı','Ejderha Tanrı Kağıdı'].filter(var0);if(!KG.includes(this.kagit))this.kagit='';const s=Math.min(100,b.sans+(this.kagit?KAGIT_SANS:0)),tam=v.yang>=b.yang;
   return [S,el('div',{class:'satir'},el('span',{},`+${e.arti} → +${e.arti+1}`),el('b',{style:'color:#ffd700'},'Şans %'+s)),el('div',{class:'satir'},el('span',{},'Yang'),el('span',{style:v.yang<b.yang?'color:#ff7b6b':''},N(b.yang)+' / '+N(v.yang))),
    el('div',{class:'satir'},el('span',{},'Koruma'),el('select',{style:'width:auto;margin:0','aria-label':'Koruma',onchange:q=>{this.kagit=q.target.value;this.ciz()}},el('option',{value:''},'Yok'),...KG.map(k=>el('option',{value:k,selected:k===this.kagit},k+' ('+var0(k)+')')))),
    el('p',{class:'not'},this.kagit[0]==='E'?'Tutmazsa eşya aynı kalır.':this.kagit?'Tutmazsa bir seviye düşer, kırılmaz.':b.sans>=100?'Kesin tutar.':'Dikkat: tutmazsa eşya YANAR ve yok olur.'),el('button',{class:'btn ana',style:'width:100%',disabled:!tam,onclick:()=>this.net.esyaArtiBas(e.id,this.kagit||null)},'Yükselt'),el('p',{style:'margin-top:8px;text-align:center;font-weight:700'},this.basma)]})}

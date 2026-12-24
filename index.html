@@ -986,7 +986,7 @@ const gSec=it=>it?GEAR[it.type].s[it.t]:0;
 const TIERC=['#9a917f','#cfd6de','#e8664f','#6fd6f2','#ff3d4d','#b48cff','#ffc640','#6affe0','#ff5030'];
 const TMAX=8,TDROP=7,tierFor=l=>{let t=0;WPN.forEach((w,i)=>{if(w.lv<=l&&i<=TDROP)t=i});return t};
 /* +Basma: eşyanın şu anki artısına göre şans (%) ve altın */
-const ARTI_BASMA_ORANLARI=[[100,500],[90,1000],[80,2000],[70,4000],[60,8000],[50,15000],[40,30000],[30,50000],[20,100000]],CHANCE=ARTI_BASMA_ORANLARI.map(x=>x[0]);
+const ARTI_BASMA_ORANLARI=[[100,1000],[90,2000],[80,4000],[70,8000],[60,15000],[50,30000],[40,60000],[30,120000],[20,250000]],CHANCE=ARTI_BASMA_ORANLARI.map(x=>x[0]);
 const SEALN=['Koruma Mührü','Usta Mührü'],UP_SAFE=4,UP_USTA=10;
 const upMat=pl=>pl<3?{shard:0,ore:0}:pl<6?{shard:1,ore:0}:{shard:2,ore:1};
 
