@@ -161,7 +161,7 @@ export class Metin2Istemci{
  otoAvDegistir(){this.otoAvAktif=!this.otoAvAktif;$('otoAvBtn').textContent='Oto-Av: '+(this.otoAvAktif?'AÇIK':'KAPALI');$('otoAvBtn').classList.toggle('aktif',this.otoAvAktif)}
  pvpModuDegistir(){const v=this.net.benimVerim;if(v)this.net.pvpModuDegistir(v.pvpModu==='BARIS'?'SERBEST':'BARIS')}
  bolgeyeIsinlan(b){this.sistem.kapat();this.net.isinlan(b)}
- isinlandi(v){if(!this.ben)return;const e=this.ben.position;this.ekFx(SUTUN,'#9f8cff',.7,(k,q)=>{q.position.set(v.x,0,v.z);q.scale.set(1.4*(1-k*.5),9,1.4*(1-k*.5))},.7);e.set(v.x,0,v.z);this.hedef=this.otoH=this.otoYer=null;this.halka(v.x,v.z,4,'#9f8cff',.8);this.uyari(v.ad)}
+ isinlandi(v){if(!this.ben)return;const e=this.ben.position;this.ekFx(SUTUN,'#9f8cff',.7,(k,q)=>{q.position.set(v.x,0,v.z);q.scale.set(1.4*(1-k*.5),9,1.4*(1-k*.5))},.7);e.set(v.x,0,v.z);this.hedef=this.otoH=this.otoYer=null;this.halka(v.x,v.z,4,'#9f8cff',.8);this.uyari(v.ad);this.sohbetEkle('sistem','Işınlanma',v.ad+' bölgesine ışınlandın.')}
  zindanBaslat(tur){this.sistem.kapat();this.net.zindanaGir(tur)}
  binekDegistir(){const v=this.net.benimVerim;if(!v)return;this.net.binekDegistir();if(!v.binekteMi&&this.oda==='dunya')this.sohbetEkle('sistem','Binek','At çağrıldı (hız +%'+Math.round((BINEK_HIZ-1)*100)+').')}
  iksirIc(mavi){const s=performance.now(),i=mavi?5:4;if(s<this.cd[4]||s<this.cd[5])return;const v=this.net.benimVerim,ad=mavi?'Mavi İksir':'Kırmızı İksir';if(!v||v.olu||(mavi?v.sp>=v.h.msp:v.hp>=v.maxHp))return;if(!v.env.some(e=>e.ad===ad)){if(!this.otoAvAktif)this.uyari(ad+' kalmadı.');return}this.cd[i]=s+750;this.net.gonder('kullan',{ad})}
