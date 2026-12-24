@@ -48,7 +48,7 @@ canvas{display:block}#sahne,#ust{position:fixed;inset:0;width:100%;height:100%}#
 <div id="msj"></div>
 <div class="ekran" id="giris"><div class="pnl kutu"><h1>Örümcek Barones Yuvası</h1><p>Örümcek Zindanı, 2. kat. Barones’in savunmasını düşürmek için önce yuvadaki 4 yumurtayı kır.</p>
  <div class="zr" style="grid-template-columns:1fr"><button data-z="orum">Mağaraya gir</button></div>
- <p id="tuslar">WASD yürü · Fare kamera · Sol tık / Boşluk vur · 1 Kırmızı İksir · 2 Hava Kılıcı · 3 Kılıç Çevirme · M ses</p><p id="yuk" style="color:#ffb36a"></p></div></div>
+ <p id="tuslar">WASD yürü · Fare kamera · Sol tık / Boşluk vur · 1 Kırmızı İksir · 2 Hava Kılıcı · 3 Kılıç Çevirme · M ses</p><button class="btn" id="roseD">Rose’a dön</button><p id="yuk" style="color:#ffb36a"></p></div></div>
 <div class="ekran" id="son" hidden><div class="pnl kutu"><h1 id="sonb"></h1><p id="sony"></p><button class="btn" id="tekrar"></button> <button class="btn" id="menu">Ana ekran</button></div></div>
 <script>setTimeout(()=>{if(!window.__oyun)document.getElementById('yuk').textContent='Three.js yüklenemedi. İnternet bağlantını kontrol edip sayfayı yenile.'},12000)</script>
 <script type="module">
@@ -236,7 +236,8 @@ function uyariHalka(x,z,r,s,m){const g=new THREE.Group(),a=new THREE.Mesh(ge('ud
 function bossVur(m){titre=Math.max(titre,.4);halka1(m.hx,m.hz,m.hr*1.1,'#ff7a30',.6);kivilcim(m.hx,.3,m.hz,'#ffa050',16,5);sesCal(70,.5,'sawtooth',.12,30);if(Math.hypot(P.x-m.hx,P.z-m.hz)<m.hr)yarala(Z.vur*(m.ozel?6:4),m)}
 function tasAt(m){const g=new THREE.Group();ek(g,kure(),new THREE.MeshStandardMaterial({color:0x80ff30,emissive:0x50d010,emissiveIntensity:1.6}),0,0,0,.14);g.add(parilti('#70ff30',.9,.6));const dx=P.x-m.x,dz=P.z-m.z,d=Math.hypot(dx,dz)||1;g.position.set(m.x+dx/d*.6,1.5,m.z+dz/d*.6);scene.add(g);atis.push({g,vx:dx/d*13,vz:dz/d*13,vy:1.2,t:0,m,zehir:m.t.zehir});sesCal(240,.1,'triangle',.03,120)}
 /* ---------- girdiler ---------- */
-let kY=.6,kP=.36,kM=6.6,sol1=false,sur=null;const kilitle=()=>{if(!DOK)try{const p=$('sahne').requestPointerLock();p&&p.catch&&p.catch(()=>{})}catch(_){}};const kilitli=()=>document.pointerLockElement===$('sahne');
+let kY=.6,kP=.36,kM=6.6,sol1=false,sur=null;const kilitle=()=>{if(!DOK)try{const p=$('sahne').requestPointerLock();p&&p.catch&&p.catch(()=>{})}catch(_){}};$('roseD').onclick=()=>{try{if(window.opener&&!window.opener.closed){window.opener.focus();window.close();setTimeout(()=>location.href='../',400);return}}catch(_){}location.href='../'};
+const kilitli=()=>document.pointerLockElement===$('sahne');
 document.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>{kur(b.dataset.z);kilitle()});
 addEventListener('keydown',e=>{if(e.code==='Space'||e.code.startsWith('Arrow'))e.preventDefault();if(e.repeat)return;tus[e.code]=true;if(!oyun)return;if(e.code==='Digit1')iksir();if(e.code==='Digit2')havaKilici();if(e.code==='Digit3')cevirme();if(e.code==='KeyE')etkiles();if(e.code==='KeyM'){ses=!ses;logla(ses?'Ses açık.':'Ses kapalı.')}});
 addEventListener('keyup',e=>tus[e.code]=false);addEventListener('blur',()=>{for(const k in tus)tus[k]=false;sol1=false});

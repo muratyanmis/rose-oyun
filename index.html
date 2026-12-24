@@ -221,6 +221,9 @@ body:not(.touch) #sk #skedit{position:relative;left:auto;top:auto;order:-1;width
 #menu svg{width:26px;height:26px;fill:#f3d98b;filter:drop-shadow(0 1px 1px #000)}
 #menu em{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:3px;font:600 10px 'Noto Sans';font-style:normal;white-space:nowrap;color:#f3e6c4;text-shadow:0 1px 2px #000,0 0 3px #000}
 #menu kbd{position:absolute;right:-3px;bottom:-3px;background:#000c;border-radius:6px;padding:0 4px;font-size:10px;line-height:14px}
+.znd{display:flex;align-items:center;gap:10px;margin:6px 0;padding:8px 10px;border:1px solid #8f6d30;border-radius:6px;background:linear-gradient(#3a2416,#1d110a);color:#f3e6c4;text-decoration:none;text-align:left}.znd:hover{border-color:#f3d98b}.znd i{font-style:normal;font-size:24px}.znd span{flex:1;min-width:0}.znd b{display:block;font-size:14px;color:#f3d98b}.znd small{display:block;font-size:11px;color:#cbbfa6;line-height:1.35}.znd em{font-style:normal;font-size:12px;white-space:nowrap;color:#f3d98b}
+#portal .pomain{flex-shrink:0}
+.pol .znd{margin:4px 0;padding:4px 8px;gap:7px}.pol .znd small{display:none}.pol .znd i{font-size:16px}.pol .znd b{font-size:13px}.pol .znd em{font-size:11px}
 #menu .pk.on{background:radial-gradient(circle at 50% 38%,#d42a2a,#5a0909 75%);box-shadow:0 0 14px #f33,inset 0 0 0 2px #1d0f08}
 .s img{width:100%;height:100%;display:block}
 .s .k{position:absolute;left:3px;top:1px;font-size:11px;font-weight:700;color:var(--gold2);text-shadow:0 1px 2px #000}
@@ -607,6 +610,7 @@ body.touch .help .kb{display:none}
     <button class="mbtn" id="bRank" title="Sıralama (P)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.4A5 5 0 0 1 13 14.8V18h3v3H8v-3h3v-3.2A5 5 0 0 1 8.4 12H8a4 4 0 0 1-4-4V5h3V3zm0 4H6v1a2 2 0 0 0 1.2 1.8L7 7zm10 0-.2 2.8A2 2 0 0 0 18 8V7h-1z"/></svg><em>Sıralama</em><kbd>P</kbd></button>
     <button class="mbtn" id="bWar" title="Krallık Savaşı (V)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h2v20H5zM8 3h11l-3 4 3 4H8z"/></svg><em>Savaş</em><kbd>V</kbd></button>
     <button class="mbtn pk" id="bPk" aria-pressed="false" title="PK modu (K)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3l7.5 7.5-1.6 1.6L3 5V3h1zm16 0h1v2l-9.6 9.6 1.4 1.4-1.4 1.4-1.8-1.8L6.8 19l.7.7-1.4 1.4-3.2-3.2 1.4-1.4.7.7 3.4-3.8-1.8-1.8 1.4-1.4 1.4 1.4L20 3zM13.5 14.5l2-2 3.6 3.6 1.4-1.4 1.4 1.4-1.6 1.6 1.4 1.4-1.4 1.4-1.4-1.4-1.6 1.6-1.4-1.4 1.4-1.4-3.4-3.4z"/></svg><em>PK: Kapalı</em><kbd>K</kbd></button>
+    <button class="mbtn" id="bZnd" title="Zindanlar"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4 22V10a8 8 0 0 1 16 0v12h-4V10.5a4 4 0 0 0-8 0V22H4zm6 0V11h1v11h-1zm3 0V11h1v11h-1zm-3-7h4v1h-4v-1z"/></svg><em>Zindanlar</em></button>
     <button class="mbtn" id="bChat" title="Sohbet (Enter)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg><em>Sohbet</em><kbd>↵</kbd></button>
     <button class="mbtn" id="bSet" title="Ayarlar (O)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 2h3.4l.5 2.6 1.6.7 2.2-1.5 2.4 2.4-1.5 2.2.7 1.6 2.4.5v3.4l-2.6.5-.7 1.6 1.5 2.2-2.4 2.4-2.2-1.5-1.6.7-.5 2.6h-3.4l-.5-2.6-1.6-.7-2.2 1.5-2.4-2.4 1.5-2.2-.7-1.6L2 13.7v-3.4l2.6-.5.7-1.6-1.5-2.2 2.4-2.4 2.2 1.5 1.6-.7zM12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z"/></svg><em>Ayarlar</em><kbd>O</kbd></button>
     <button class="mbtn" id="bHorse" aria-pressed="false" title="Ata bin / in (H)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4l-3 1-2-2-1 3c-3 0-6 1-8 4l-2 1-1 3 2 1 1-1 1 2v6h2l1-5h6l1 5h2v-6l1-4 1-1 1 1 1-2-1-4-1-2z"/></svg><em>At</em><kbd>F4</kbd></button>
@@ -725,6 +729,11 @@ body.touch .help .kb{display:none}
   <p class="dim" style="margin-top:0">“Göksel çelik bile ejderha ateşinde yeniden doğar.”</p>
   <div id="fgb"></div>
 </div>
+<div id="zndw" class="win panel" hidden>
+  <h2>Zindanlar <button class="x" data-close aria-label="Kapat">×</button></h2>
+  <a class="znd" href="https://muratyanmis.github.io/rose-oyun/maymun-zindani/" target="rose-zindan" rel="opener"><i>🐒</i><span><b>Maymun Zindanı</b><small>3 zorluk · Seyis ve at becerileri · 20 dk</small></span><em>Gir ›</em></a><a class="znd" href="https://muratyanmis.github.io/rose-oyun/seytan-kulesi/" target="rose-zindan" rel="opener"><i>🗼</i><span><b>Şeytan Kulesi</b><small>5 kat · Lusifer Sandığı · 15 dk</small></span><em>Gir ›</em></a><a class="znd" href="https://muratyanmis.github.io/rose-oyun/orumcek-zindani/" target="rose-zindan" rel="opener"><i>🕷</i><span><b>Örümcek Barones</b><small>4 yumurtayı kır, Barones’i yen</small></span><em>Gir ›</em></a>
+  <p class="dim">Tek kişilik 3B bölümler yeni sekmede açılır; Rose açık kalır. Seviye ve eşyalar Rose hesabına geçmez.</p>
+</div>
 <div id="dgate" class="win panel" hidden>
   <h2>Zindan <button class="x" data-close aria-label="Kapat">×</button></h2>
   <div id="dgateb"></div>
@@ -780,6 +789,7 @@ body.touch .help .kb{display:none}
     <div class="pol"><button class="btn" id="poplay">OYNA</button>
       <button class="btn" id="poinst" hidden>📲 Telefona / bilgisayara yükle</button><p class="poih" id="poih" hidden></p>
       <a class="poon" href="https://claude.ai/artifact/9HWb2aedrsCp8zZRVogSux" target="_blank" rel="noopener">🌐 claude.ai sürümü (ayrı dünya)</a>
+      <div class="poh">3B ZİNDANLAR</div><a class="znd" href="https://muratyanmis.github.io/rose-oyun/maymun-zindani/" target="rose-zindan" rel="opener"><i>🐒</i><span><b>Maymun Zindanı</b><small>3 zorluk · Seyis ve at becerileri · 20 dk</small></span><em>Gir ›</em></a><a class="znd" href="https://muratyanmis.github.io/rose-oyun/seytan-kulesi/" target="rose-zindan" rel="opener"><i>🗼</i><span><b>Şeytan Kulesi</b><small>5 kat · Lusifer Sandığı · 15 dk</small></span><em>Gir ›</em></a><a class="znd" href="https://muratyanmis.github.io/rose-oyun/orumcek-zindani/" target="rose-zindan" rel="opener"><i>🕷</i><span><b>Örümcek Barones</b><small>4 yumurtayı kır, Barones’i yen</small></span><em>Gir ›</em></a>
       <div class="poh">KRALLIKLAR (OYUNDA)</div><div id="poking"></div>
       <div class="poh">SUNUCULAR</div><div id="posrv"></div><button class="btn pogm" id="pogm" type="button" hidden>🛡 GM Girişi</button></div>
     <div class="por"><div class="potabs" role="tablist" id="potabs">
@@ -4652,11 +4662,11 @@ function hud(){calc();
 
 /* ---------- pencereler ---------- */
 function toggle(id){const el=$(id);if(id==='gm'&&!GM){el.hidden=true;return}el.hidden=!el.hidden;if(!el.hidden){if(id==='gm')renderGm();if(id==='nm')renderNm();if(id==='shop')renderShop();if(id==='gorev')renderGq();if(id==='setw')renderSet();if(id==='inv')renderInv();if(id==='char')renderChar();if(id==='skw')renderSkw();if(id==='rank')renderRank();if(id==='war')renderWar();if(id==='party'){PT.sig='';renderParty()}if(id==='guild')renderGuild(true)}}
-function closeAll(){nmDlgX();for(const id of ['gorev','satis','seyis','biyolog','nm','lmap','enw','dgate','forge','setw','inv','char','shop','smith','rank','arena','skw','war','fish','camp','gm','tele','party','guild','market'])$(id).hidden=true}
+function closeAll(){nmDlgX();for(const id of ['gorev','satis','seyis','biyolog','nm','lmap','enw','dgate','zndw','forge','setw','inv','char','shop','smith','rank','arena','skw','war','fish','camp','gm','tele','party','guild','market'])$(id).hidden=true}
 $('dgateb').addEventListener('click',e=>{if(e.target.id==='dgin')dgGo(DG.sel)});$('dghg').onclick=()=>{if(DG.st==='demirci')dgKat(DG.kat+1);else if(DG.st==='zafer')dgOut()};$('dghq').onclick=()=>{if(DG.st==='zafer'||DG.q>RT()){DG.q=0;dgOut('Zindandan ayrıldın.')}else{DG.q=RT()+4;DG.sig=''}};
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('.win').hidden=true);
 $('bSet').onclick=()=>toggle('setw');$('sMus').onchange=e=>{SET.mus=e.target.checked?1:0;setSave();renderSet();if(SET.mus)musKick();else musApply()};$('sVol').oninput=e=>{SET.vol=+e.target.value;setSave();$('sVolv').textContent=SET.vol+'%';musApply()};$('sSong').onchange=e=>{musSong(+e.target.value);musKick()};$('sSfx').onchange=e=>{SET.sfx=e.target.checked?1:0;setSave();renderSet();musKick();musApply();sfx('ui')};$('sSfxv').oninput=e=>{SET.sfxv=+e.target.value;setSave();$('sSfxvv').textContent=SET.sfxv+'%';musApply()};$('sSfxv').onchange=()=>sfx('item');$('sChat').onchange=e=>{SET.chatOff=e.target.checked?1:0;setSave()};
-$('bInv').onclick=()=>toggle('inv');$('bChar').onclick=()=>toggle('char');$('bRank').onclick=()=>toggle('rank');$('bSk').onclick=()=>toggle('skw');$('bPk').onclick=()=>togglePk();
+$('bInv').onclick=()=>toggle('inv');$('bChar').onclick=()=>toggle('char');$('bRank').onclick=()=>toggle('rank');$('bZnd').onclick=()=>toggle('zndw');document.addEventListener('click',e=>{if(e.target.closest('.znd'))save()});$('bSk').onclick=()=>toggle('skw');$('bPk').onclick=()=>togglePk();
 function togglePk(){P.pk=!P.pk;const b=$('bPk');b.classList.toggle('on',P.pk);b.setAttribute('aria-pressed',P.pk);b.querySelector('em').textContent=P.pk?'PK: Açık':'PK: Kapalı';log(P.pk?'PK modu açık: kendi krallığından oyunculara da saldırabilirsin (ceza: -20 PvP).':'PK modu kapalı.',P.pk?'#ff6b6b':'#ccc')}
 function renderRank(){const rows=(NOBOTS?(RK.rows||[]).filter(r=>r.uid!==GD.uid).map(r=>({n:r.n,c:r.c,k:r.k,l:r.l,ki:r.kl,d:'–'})):roster.map(r=>({n:r.name,c:r.cls,k:r.king,l:r.lvl,ki:r.k,d:r.d}))).concat([{n:P.name,c:P.cls,k:P.king,l:P.lvl,ki:P.kills,d:P.deaths,me:1}]).sort((a,b)=>b.ki-a.ki||a.d-b.d);
  const kt={};for(const k in KING)kt[k]=0;rows.forEach(r=>kt[r.k]+=r.ki);const mx=Math.max(1,...Object.values(kt));
