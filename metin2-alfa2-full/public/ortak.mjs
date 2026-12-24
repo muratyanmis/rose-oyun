@@ -95,13 +95,13 @@ export const PARLAMA=a=>a>=9?'#ff2a1a':a===8?'#00b4ff':a===7?'#5ff0ff':null;
 
 /* ---------- sınıflar ve beceriler ---------- */
 /* bec: [ad, tür, çarpan, menzil, SP, bekleme sn, vuruş sayısı]
-   tür: alan (çevre) | koni (ön) | tekli (tek hedef) | heal (can) | guc (süreli saldırı gücü) | ofke (süreli vuruş ve yürüme hızı) */
+   tür: alan (çevre) | coklu (çevreye art arda darbe) | tekli (tek hedef) | heal (can) | guc (süreli ana statü artışı; çarpan = puan) | ofke (süreli vuruş ve yürüme hızı) */
 export const OFKE_HIZ=1.35,VURUS_ARA=o=>o?.32:.42;
 export const SINIF={
- Savasci:{ad:'Savaşçı',ana:'STR',renk:'#b3261e',st:{VIT:6,INT:3,STR:6,DEX:3},menzil:3.4,krit:0,bec:[['Hava Kılıcı','guc',.3,0,34,35,1],['Öfke','ofke',0,0,30,30,1],['Kılıç Çevirme','alan',2.8,8.5,28,8,1],['Üç Yönlü Kesme','koni',1.1,6.5,22,6,3]]},
- Ninja:{ad:'Ninja',ana:'DEX',renk:'#2a3a78',st:{VIT:3,INT:3,STR:4,DEX:8},menzil:3.2,krit:.12,bec:[['Suikast','tekli',3.5,6,20,8,1],['Bıçak Çevirme','alan',1.2,6.5,24,7,3],['Zehirli Bulut','alan',2.6,10,30,9,1],['Hızlı Saldırı','alan',2.4,8.5,24,6.5,1]]},
- Sura:{ad:'Sura',ana:'STR',renk:'#5a2a7a',st:{VIT:4,INT:5,STR:6,DEX:3},menzil:3.4,krit:0,bec:[['Büyülü Keskinlik','guc',.32,0,36,35,1],['Ateş Hayaleti','alan',2.2,9,24,5,1],['Karanlık Küre','tekli',3.6,13,34,10,1],['Parmak Darbesi','alan',2.5,6.5,26,7,1]]},
- Saman:{ad:'Şaman',ana:'INT',renk:'#e0d6c0',st:{VIT:3,INT:8,STR:3,DEX:4},menzil:3.6,krit:0,bec:[['Ejderha Yardımı','guc',.28,0,38,35,1],['İyileştirme','heal',.45,0,40,6,1],['Ejderha Kükremesi','alan',2.9,9.5,34,8.5,1],['Şimşek Çağırma','alan',2.7,12,32,7.5,1]]}};
+ Savasci:{ad:'Savaşçı',ana:'STR',renk:'#b3261e',st:{VIT:6,INT:3,STR:6,DEX:3},menzil:3.4,krit:0,becKrit:.3,bec:[['Hava Kılıcı','guc',25,0,34,35,1],['Öfke','ofke',0,0,30,30,1],['Kılıç Çevirme','alan',2.8,8.5,28,8,1],['Üç Yönlü Kesme','coklu',1.1,6.5,22,6,3]]},
+ Ninja:{ad:'Ninja',ana:'DEX',renk:'#2a3a78',st:{VIT:3,INT:3,STR:4,DEX:8},menzil:3.2,krit:.12,becKrit:.4,bec:[['Suikast','tekli',3.5,6,20,8,1],['Bıçak Çevirme','alan',1.2,6.5,24,7,3],['Zehirli Bulut','alan',2.6,10,30,9,1],['Hızlı Saldırı','alan',2.4,8.5,24,6.5,1]]},
+ Sura:{ad:'Sura',ana:'STR',renk:'#5a2a7a',st:{VIT:4,INT:5,STR:6,DEX:3},menzil:3.4,krit:0,becKrit:.25,bec:[['Büyülü Keskinlik','guc',30,0,36,35,1],['Ateş Hayaleti','alan',2.2,9,24,5,1],['Karanlık Küre','tekli',3.6,13,34,10,1],['Parmak Darbesi','alan',2.5,6.5,26,7,1]]},
+ Saman:{ad:'Şaman',ana:'INT',renk:'#e0d6c0',st:{VIT:3,INT:8,STR:3,DEX:4},menzil:3.6,krit:0,becKrit:.25,bec:[['Ejderha Yardımı','guc',22,0,38,35,1],['İyileştirme','heal',.45,0,40,6,1],['Ejderha Kükremesi','alan',2.9,9.5,34,8.5,1],['Şimşek Çağırma','alan',2.7,12,32,7.5,1]]}};
 /* at becerileri: [ad, at seviyesi, çarpan, menzil, bekleme sn, vuruş] */
 export const AT_BECERI=[['At Hücum',1,2.2,8,8,1],['Güç Dalgası',11,2.6,7.5,12,1],['Ok Fırtınası',21,1.1,15,15,3]];
 export const atBedel=sv=>1000*sv;
@@ -159,11 +159,11 @@ export class Dunya{
  hizi(o){return 7*(o.atta?BINEK_HIZ:1)*(o.ofke>this.t?OFKE_HIZ:1)}
 
  /* ---------- savaş ---------- */
- hasar(o,carpan,savunma){let a=o.h.atk*carpan*(o.guc>this.t?1+o.gucV:1)*(o.atta?1+o.k.at.sv*.01:1)*rastgele(.88,1.12);const kr=Math.random()<o.h.krit;if(kr)a*=1.8;return [Math.max(1,Math.round(Math.max(a*.25,a-savunma))),kr]}
- vurAlan(o,carpan,test,max){let n=0;
-  for(const s of [...this.slotlar.values()]){if(n>=max)break;if(s.oda!==o.oda||!test(s.x,s.z,s.boss?1.6:s.lider?.7:.3))continue;n++;const [h,kr]=this.hasar(o,carpan,s.sv*1.2);this.slotVur(o,s,h,kr)}
-  for(const m of [...this.metinler]){if(n>=max)break;if(m.oda!==o.oda||m.hp<=0||!test(m.x,m.z,1.2))continue;n++;const [h,kr]=this.hasar(o,carpan,m.seviye*1.5);this.metinVur(o,m,h,kr)}
-  if(o.pk||o.duello||this.savaslar.has(o.oda))for(const p of [...this.oyuncular.values()]){if(n>=max)break;if(p===o||p.oda!==o.oda||p.olu||!test(p.x,p.z,.3)||!this.pvpOlur(o,p))continue;n++;const [h,kr]=this.hasar(o,carpan*.45,p.h.def*.6);this.oyuncuVur(p,h,o,kr)}
+ hasar(o,carpan,savunma,krit){let a=(o.h.atk+(o.guc>this.t?o.gucV*3:0))*carpan*(o.atta?1+o.k.at.sv*.01:1)*rastgele(.88,1.12);const kr=Math.random()<Math.max(o.h.krit,krit||0);if(kr)a*=1.8;return [Math.max(1,Math.round(Math.max(a*.25,a-savunma))),kr]}
+ vurAlan(o,carpan,test,max,krit){let n=0;
+  for(const s of [...this.slotlar.values()]){if(n>=max)break;if(s.oda!==o.oda||!test(s.x,s.z,s.boss?1.6:s.lider?.7:.3))continue;n++;const [h,kr]=this.hasar(o,carpan,s.sv*1.2,krit);this.slotVur(o,s,h,kr)}
+  for(const m of [...this.metinler]){if(n>=max)break;if(m.oda!==o.oda||m.hp<=0||!test(m.x,m.z,1.2))continue;n++;const [h,kr]=this.hasar(o,carpan,m.seviye*1.5,krit);this.metinVur(o,m,h,kr)}
+  if(o.pk||o.duello||this.savaslar.has(o.oda))for(const p of [...this.oyuncular.values()]){if(n>=max)break;if(p===o||p.oda!==o.oda||p.olu||!test(p.x,p.z,.3)||!this.pvpOlur(o,p))continue;n++;const [h,kr]=this.hasar(o,carpan*.45,p.h.def*.6,krit);this.oyuncuVur(p,h,o,kr)}
   if(n)o.savasT=this.t;return n}
  pvpOlur(o,p){if(o.duello||p.duello)return o.duello===p.id&&p.duello===o.id;const ayni=o.k.loncaAd&&o.k.loncaAd===p.k.loncaAd;if(ayni)return false;if(this.savaslar.has(o.oda))return true;return o.pk&&o.oda==='dunya'&&o.k.seviye>=15&&p.k.seviye>=15&&Math.hypot(o.x,o.z)>KOY_R&&Math.hypot(p.x,p.z)>KOY_R}
  saldir(o,rotY){if(this.t-o.vurT<VURUS_ARA(o.ofke>this.t))return 0;o.kombo=this.t-o.vurT<1.3?(o.kombo+1)%4:0;o.vurT=this.t;if(Number.isFinite(rotY))o.rotY=rotY;const r=SINIF[o.k.sinif].menzil+(o.atta?.8:0);
@@ -253,12 +253,13 @@ const OLAY={
  metineVur(o,v){const m=this.metinler.find(q=>q.uid===v.metinUid&&q.oda===o.oda&&q.hp>0);if(!m||Math.hypot(m.x-o.x,m.z-o.z)>8)return;this.saldir(o,Math.atan2(m.x-o.x,m.z-o.z))},
  /* skillId: 1–4 */
  beceriKullan(o,v){const n=(v.skillId|0)-1,B=SINIF[o.k.sinif].bec[n];if(!B||(o.cd[n]||0)>this.t)return;const [ad,tur,c,r,sp,cd,vurus]=B,sv=o.k.bec[n],mal=Math.round(sp*(1+sv*.03));if(o.sp<mal){this.uyari(o,'SP yetersiz.');return}
-  o.sp-=mal;o.cd[n]=this.t+cd*.97;o.kirli=true;if(Number.isFinite(+v.rotY))o.rotY=+v.rotY;const kat=c*(1+sv*.045),oda=o.oda;let hx=o.x,hz=o.z;
-  if(tur==='guc'){o.guc=this.t+30;o.gucV=c*(1+sv*.03)}
-  else if(tur==='ofke')o.ofke=this.t+25;
+  o.sp-=mal;o.cd[n]=this.t+cd*.97;o.kirli=true;if(Number.isFinite(+v.rotY))o.rotY=+v.rotY;const kat=c*(1+sv*.045),oda=o.oda,krit=SINIF[o.k.sinif].becKrit;let hx=o.x,hz=o.z,bilgi;
+  if(tur==='guc'){o.guc=this.t+30;o.gucV=Math.round(c*(1+(sv-1)*.03));bilgi=`${ad} aktif! (+${o.gucV} ${SINIF[o.k.sinif].ana})`}
+  else if(tur==='ofke'){o.ofke=this.t+25;bilgi=ad+' aktif! Saldırı ve hareket hızı arttı.'}
   else if(tur==='heal')o.hp=Math.min(o.h.mhp,o.hp+o.h.mhp*c*(1+sv*.02));
-  else if(tur==='tekli'){const x=sayi(v.x,o.x),z=sayi(v.z,o.z),d=Math.hypot(x-o.x,z-o.z)||1,u=Math.min(d,r);hx=o.x+(x-o.x)/d*u;hz=o.z+(z-o.z)/d*u;this.vurAlan(o,kat,(a,b,e)=>Math.hypot(a-hx,b-hz)<1.6+e,1)}
-  else{const vur=()=>{if(!o.olu&&o.oda===oda&&this.oyuncular.has(o.id))this.vurAlan(o,kat,tur==='alan'?(a,b,e)=>Math.hypot(a-o.x,b-o.z)<r+e:this.koni(o,r,1),10)};vur();for(let i=1;i<vurus;i++)this.bekleyen.push({t:this.t+i*.2,f:vur})}
+  else if(tur==='tekli'){const x=sayi(v.x,o.x),z=sayi(v.z,o.z),d=Math.hypot(x-o.x,z-o.z)||1,u=Math.min(d,r);hx=o.x+(x-o.x)/d*u;hz=o.z+(z-o.z)/d*u;this.vurAlan(o,kat,(a,b,e)=>Math.hypot(a-hx,b-hz)<1.6+e,1,krit)}
+  else{const vur=()=>{if(!o.olu&&o.oda===oda&&this.oyuncular.has(o.id))this.vurAlan(o,kat,(a,b,e)=>Math.hypot(a-o.x,b-o.z)<r+e,10,krit)};vur();for(let i=1;i<vurus;i++)this.bekleyen.push({t:this.t+i*.22,f:vur})}
+  if(bilgi)this.cikis({id:o.id},'sohbetMesaji',{tip:'sistem',gonderen:'Beceri',mesaj:bilgi});
   this.cikis({oda},'beceriEfektiOynat',{oyuncuId:o.id,sinif:o.k.sinif,skillId:n+1,tur,ad,sure:tur==='guc'?30:0,x:hx,z:hz,r,rotY:o.rotY})},
  atBeceriKullan(o,v){const n=(v.skillId|0)-1,B=AT_BECERI[n];if(!B)return;if(!o.atta){this.uyari(o,'At becerileri at üstünde kullanılır.');return}const [ad,lv,c,r,cd,vurus]=B;if(o.k.at.sv<lv){this.uyari(o,`${ad} için atın ${lv}. seviye olmalı.`);return}if((o.cd['at'+n]||0)>this.t)return;o.cd['at'+n]=this.t+cd*.97;if(Number.isFinite(+v.rotY))o.rotY=+v.rotY;const oda=o.oda,sx=Math.sin(o.rotY),cz=Math.cos(o.rotY),bx=o.x,bz=o.z;let hx=o.x,hz=o.z;
   if(n===0){this.vurAlan(o,c,(x,z,e)=>{const dx=x-bx,dz=z-bz,i=dx*sx+dz*cz;return i>-1-e&&i<r+1+e&&Math.abs(dx*cz-dz*sx)<2+e},10);const S=DUNYA_R-1;hx=bx+sx*r;hz=bz+cz*r;const d=Math.hypot(hx,hz);if(d>S){hx*=S/d;hz*=S/d}o.x=hx;o.z=hz;o.hareketT=this.t;this.cikis({oda,haric:o.id},'oyuncuHareketEtti',{id:o.id,x:hx,y:0,z:hz,rotY:o.rotY,anim:'run'})}
