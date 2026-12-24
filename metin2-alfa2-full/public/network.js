@@ -30,6 +30,8 @@ export class Metin2Network{
  pvpModuDegistir(m){this.gonder('pvpModuDegistir',m)}
  duelloIstegiGonder(id){this.gonder('duelloIstegi',id)}
  binekDegistir(){this.gonder('binekDegistir')}
+ npcSatinAl(npcKodu,urunId,adet=1){this.gonder('npcSatinAl',{npcKodu,urunId,adet})}
+ npcEsyaSat(envanterIndex){this.gonder('npcEsyaSat',{envanterIndex})}
  sandikAc(envanterIndex){this.gonder('sandikAc',{envanterIndex})}
  esyaEfsunla(hedefIndex){this.gonder('esyaEfsunla',{hedefIndex})}
  /* envanterIndex: eşyanın kimliği ya da envanter sırası. İkinci değer true (Kutsama Kağıdı) ya da kâğıdın adı */

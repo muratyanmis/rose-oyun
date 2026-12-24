@@ -39,7 +39,7 @@ export class Sistemler{
   if((e.tur==='silah'||e.tur==='zirh')&&e.arti<9)b('+Bas',()=>this.demirci());
   const en=v.env.find(x=>x.ad==='Efsun Nesnesi');if(en&&(e.tur==='silah'||e.tur==='zirh')){const s=this.efOnay===e.id;b(s?'Eskiler silinecek, onayla':'Efsunla ('+en.adet+')',()=>this.efBas(e),s?' aktif':'')}
   if(!t){if(e.tur==='kitap'||e.tur==='ruh')b('Oku…',()=>this.karakter());else if(e.tur==='tas'){b('Silaha tak',()=>G('kullan',{yuva:'silah'}));b('Zırha tak',()=>G('kullan',{yuva:'zirh'}))}else if(e.tur==='sandik')b('Sandığı aç',()=>this.net.sandikAc(e.id));else if(['iksir','sure','pelerin','yem'].includes(e.tur))b('Kullan',()=>G('kullan'));
-   b('Sat ('+N(degeri(e)*.4)+')',()=>G('sat'));b('Yere at',()=>G('yereAt'))}
+   b('Sat ('+N(degeri(e)*.4)+')',()=>this.net.npcEsyaSat(e.id));b('Yere at',()=>G('yereAt'))}
   D.append(B);return g})}
 
  /* ---------- karakter ---------- */
@@ -69,7 +69,7 @@ export class Sistemler{
 
  /* ---------- dükkân, zindan, menü ---------- */
  npcPenceresiAc(tip='SATICI'){this.pencere('market',DUKKAN[tip][0],()=>[el('div',{class:'npc-sekme-bar'},...[['SATICI','Satıcı'],['SILAHCI','Silahçı'],['ZIRHCI','Zırhçı']].map(([k,a])=>el('button',{class:'mini-btn'+(k===tip?' aktif':''),onclick:()=>this.npcPenceresiAc(k)},a))),el('p',{class:'not'},'Yang: '+N(this.v.yang)+' · Eşya satmak için envanterden “Sat”a bas.'),
-  ...DUKKAN[tip][1].map(([ad,f])=>{const q=SILAH.find(x=>x[0]===ad)||ZIRH.find(x=>x[0]===ad),y=!q,al=n=>el('button',{class:'kck',disabled:this.v.yang<f*n,onclick:()=>this.net.gonder('satinAl',{ad,adet:n})},n>1?n+' al':'Al');return el('div',{class:'urun-satir'},el('span',{},ad+(q?` (Sv.${q[1]})`:''),el('div',{style:'color:#ffd700'},N(f)+' Yang'),el('div',{class:'not',style:'margin:0'},q?(tip==='SILAHCI'?'Saldırı ':'Savunma ')+q[2]:ACIKLAMA[ad])),el('span',{style:'flex:none'},al(1),y?' ':null,y?al(10):null))})])}
+  ...DUKKAN[tip][1].map(([ad,f,kod,pk])=>{const q=SILAH.find(x=>x[0]===ad)||ZIRH.find(x=>x[0]===ad),y=!q&&!pk,al=n=>el('button',{class:'kck',disabled:this.v.yang<f*n,onclick:()=>this.net.npcSatinAl(tip,kod,n)},n>1?n+' al':'Al');return el('div',{class:'urun-satir'},el('span',{},ad+(pk?' ×'+pk:'')+(q?` (Sv.${q[1]})`:''),el('div',{style:'color:#ffd700'},N(f)+' Yang'),el('div',{class:'not',style:'margin:0'},q?(tip==='SILAHCI'?'Saldırı ':'Savunma ')+q[2]:ACIKLAMA[ad])),el('span',{style:'flex:none'},al(1),y?' ':null,y?al(10):null))})])}
  market(){this.npcPenceresiAc()}silahci(){this.npcPenceresiAc('SILAHCI')}zirhci(){this.npcPenceresiAc('ZIRHCI')}
  zindan(){this.pencere('zindan','Zindan Takip Sistemi',()=>[...Object.entries(ZINDAN_CONFIG).map(([k,z])=>el('div',{class:'zindan-kart'},el('div',{},el('b',{style:'color:'+(k==='KULE'?'#ffd700':'#ff6b81')},z.ad),el('div',{class:'not',style:'margin:2px 0 0'},`Min Lv: ${z.minLv} | Boss: ${z.bossAd}`)),el('button',{class:'btn',disabled:this.v.seviye<z.minLv||this.oyun.oda!=='dunya',onclick:()=>this.oyun.zindanBaslat(k)},'Işınlan'))),el('p',{class:'not'},'Oda yalnız sana özeldir. 1. aşama: taşı kır, slotları temizle. 2. aşama: boss. Süre 15 dakika.')])}
  isinlanma(){this.pencere('isinlanma','Işınlanma Yüzüğü',()=>Object.entries(BOLGE_CONFIG).map(([k,b])=>el('button',{class:'bolge-btn',disabled:this.v.seviye<b.lv||this.v.yang<b.yang,onclick:()=>this.oyun.bolgeyeIsinlan(k)},el('span',{},b.ad),el('span',{style:'color:'+(k==='KOY1'?'#4cd137':k==='KIZIL'?'#ff6b81':'#ffd700')},`Lv.${b.lv} | ${b.yang?N(b.yang)+' Yang':'Ücretsiz'}`))))}
