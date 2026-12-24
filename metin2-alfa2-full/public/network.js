@@ -34,6 +34,7 @@ export class Metin2Network{
  /* envanterIndex: eşyanın kimliği ya da envanter sırası. İkinci değer true (Kutsama Kağıdı) ya da kâğıdın adı */
  esyaArtiBas(envanterIndex,kutsamaKullan=false){this.gonder('esyaArtiBas',{envanterIndex,kutsamaKullan:kutsamaKullan===true,kagit:typeof kutsamaKullan==='string'?kutsamaKullan:null})}
  pazarKur(baslik,esyalar){this.gonder('pazarKur',{baslik,esyalar})}
+ pazarKapat(pazarId){this.gonder('pazarKapat',{pazarId})}
  pazardanSatinAl(pazarId,itemId,fiyat){this.gonder('pazardanSatinAl',{pazarId,itemId,fiyat})}
  bolgeyeIsinlan(bolge){this.gonder('bolgeyeIsinlan',{bolge})}
  atGelistir(){this.gonder('atGelistir')}
