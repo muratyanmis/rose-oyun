@@ -140,6 +140,7 @@ body.touch #fishb kbd,body.touch #lootb kbd{display:none}body.touch #bGrv{left:c
 #dgh{position:fixed;left:50%;top:138px;transform:translateX(-50%);width:264px;padding:5px 9px;text-align:center;font-size:12px;line-height:1.35;color:#f3e9d2;background:rgba(16,8,16,.72);border:1px solid #8a5ac0;border-radius:8px;z-index:4;box-sizing:border-box}#dgh[hidden]{display:none}.dgr{display:flex;justify-content:space-between;gap:8px;color:#e0c8ff}#dghs{font-variant-numeric:tabular-nums;color:#ffd36a}.dgr2{display:flex;justify-content:center;gap:8px;margin-top:4px}#dgh .btn{padding:5px 12px;font-size:12px;min-height:30px}body.touch #dgh{top:118px;width:236px}.dgl{margin:6px 0;padding-left:24px}.dgl li{margin:3px 0}.dgl small{display:block;color:#cbbfa6}
 #tg{position:fixed;left:50%;top:84px;transform:translateX(-50%);width:240px;padding:6px 10px;text-align:center}
 #tgn{font-weight:700;font-size:13px}
+#mtb{position:fixed;left:50%;top:24%;transform:translateX(-50%);z-index:9;max-width:min(420px,56vw);padding:8px 16px;text-align:center;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(12,6,8,.86) 18%,rgba(12,6,8,.86) 82%,transparent);border-top:1px solid #d9b45a88;border-bottom:1px solid #d9b45a88;color:#f1e4c8;text-shadow:0 1px 2px #000}#mtb[hidden]{display:none}#mtb b{display:block;font:700 15px 'Cinzel',serif;color:var(--gold2)}#mtb span{display:block;font-weight:700;font-size:13px}#mtb .iyi{color:#8ae07a}#mtb .orta{color:#ffc04a}#mtb .kotu{color:#ff7a6a}#mtb small{display:block;font-size:11.5px;line-height:1.35}
 #mapw{position:fixed;right:10px;top:10px;width:158px;display:flex;flex-direction:column;gap:6px}
 #mm{width:158px;height:158px;border-radius:50%;border:3px solid #7a5f2a;box-shadow:0 0 0 2px #000,0 6px 20px #000a;background:#1d2a17}
 #chatw{position:fixed;left:10px;bottom:46px;width:min(420px,80vw);display:flex;gap:6px;padding:5px;z-index:9}#chatw input{flex:1;min-width:0;background:#120a08;border:1px solid #6a5030;color:#f6ecd6;padding:6px 8px;font:14px 'Noto Sans',sans-serif;border-radius:4px}#chatw button{background:#5a2a14;color:#f3d98b;border:1px solid #d9b45a;border-radius:4px;padding:0 10px;font:600 13px 'Noto Sans',sans-serif}
@@ -596,7 +597,7 @@ body.touch .help .kb{display:none}
   </div>
   <button id="warb" class="panel" hidden aria-label="Krallık savaşı durumu"></button>
   <div id="dgh" hidden><div class="dgr"><b id="dght"></b><span id="dghs"></span></div><div id="dghx"></div><div class="dgr2"><button class="btn go" id="dghg" hidden></button><button class="btn" id="dghq">Çık</button></div></div>
-  <div id="tg" class="panel" hidden><div id="tgn"></div><div class="bar hp"><i id="tgb"></i><span id="tgt"></span></div></div>
+  <div id="mtb" hidden></div><div id="tg" class="panel" hidden><div id="tgn"></div><div class="bar hp"><i id="tgb"></i><span id="tgt"></span></div></div>
   <div id="mapw">
     <canvas id="mm" width="316" height="316"></canvas>
     <div id="zn"></div>
@@ -1815,8 +1816,8 @@ const CHEST75=.03,BPOT={crm:{v:.1,dur:1800,k:'pcrm',u:1,b:'Kritik M.',d:'30 daki
 {const sb=(k,b,ef,v,d,c)=>BPOT[k]={v,dur:600,k:'p'+k,b,ef,lv:55,d:'10 dakika boyunca '+d+'.',c},su=(k,b,lv,ef,v,d,c)=>BPOT[k]={v,dur:180,k:'p'+k,b,ef,lv,d:'3 dakika boyunca '+d+'.',c};
  sb('sbr','Kırmızı Ş.','crit',.12,'kritik vuruş şansı <b>+%12</b>','255,80,80');sb('sbp','Pembe Ş.','prc',.12,'delici vuruş şansı <b>+%12</b>','255,140,200');sb('sbm','Mavi Ş.','atk',.12,'saldırı gücü <b>+%12</b>','90,150,255');sb('sbw','Beyaz Ş.','def',.15,'savunma <b>+%15</b>','235,235,245');sb('sbs','Sarı Ş.','asp',.12,'saldırı hızı <b>+%12</b>','255,215,90');sb('sbg','Yeşil Ş.','hp',.12,'maks. can <b>+%12</b>','120,220,120');
  su('sus','Şeftali S.',16,'spd',.15,'hareket hızı <b>+%15</b>','255,170,140');su('suc','Çançiçeği S.',20,'atk',.06,'saldırı gücü <b>+%6</b>','190,150,255');su('sug','Gümüş S.',32,'prc',.1,'delici vuruş şansı <b>+%10</b>','200,215,235');su('suk','Kızıl S.',36,'crit',.1,'kritik vuruş şansı <b>+%10</b>','255,90,70');su('suo','Kor S.',46,'atk',.1,'saldırı gücü <b>+%10</b>','255,140,50');su('sut','Kaya S.',48,'def',.12,'savunma <b>+%12</b>','190,170,140');su('sul','Lotus S.',50,'hp',.1,'maks. can <b>+%10</b>','255,150,210');su('suy','Yıldırım S.',52,'asp',.1,'saldırı hızı <b>+%10</b>','255,240,110');
- BPOT.xpt={dur:3600,k:'pxpt',u:1,b:'Tecrübe T.',d:'60 dakika boyunca kazandığın TP <b>+%50</b>.',c:'160,230,120'};BPOT.gdt={dur:3600,k:'pgdt',u:1,b:'Bereket T.',d:'60 dakika boyunca yerden aldığın altın <b>+%50</b>.',c:'255,211,90'}}
-const EPN={sbr:'Kırmızı Şebnem',sbp:'Pembe Şebnem',sbm:'Mavi Şebnem',sbw:'Beyaz Şebnem',sbs:'Sarı Şebnem',sbg:'Yeşil Şebnem',sus:'Şeftali Suyu',suc:'Çançiçeği Suyu',sug:'Gümüş Suyu',suk:'Kızıl Su',suo:'Kor Suyu',sut:'Kaya Suyu',sul:'Lotus Suyu',suy:'Yıldırım Suyu',xpt:'Tecrübe Tılsımı',gdt:'Bereket Tılsımı',kgk:'Krallık Değiştirme Kâğıdı',kant:'Kan Taşı',orkd:'Ork Dişi',ozut:'Araştırmacının Özütü',ochest:'Ork Reisi Sandığı',achest:'Kırmızı Abanoz Sandık'};
+ BPOT.xpt={dur:3600,k:'pxpt',u:1,b:'Tecrübe T.',d:'60 dakika boyunca kazandığın TP <b>+%50</b>.',c:'160,230,120'};BPOT.gdt={dur:3600,k:'pgdt',u:1,b:'Bereket T.',d:'60 dakika boyunca yerden aldığın altın <b>+%50</b>.',c:'255,211,90'};BPOT.held={dur:7200,k:'pheld',u:1,b:'Hırsız E.',d:'2 saat boyunca Metin taşlarının drop verimi <b>1,5 katına</b> çıkar.',c:'190,140,220'}}
+const EPN={sbr:'Kırmızı Şebnem',sbp:'Pembe Şebnem',sbm:'Mavi Şebnem',sbw:'Beyaz Şebnem',sbs:'Sarı Şebnem',sbg:'Yeşil Şebnem',sus:'Şeftali Suyu',suc:'Çançiçeği Suyu',sug:'Gümüş Suyu',suk:'Kızıl Su',suo:'Kor Suyu',sut:'Kaya Suyu',sul:'Lotus Suyu',suy:'Yıldırım Suyu',xpt:'Tecrübe Tılsımı',gdt:'Bereket Tılsımı',kgk:'Krallık Değiştirme Kâğıdı',kant:'Kan Taşı',orkd:'Ork Dişi',ozut:'Araştırmacının Özütü',ochest:'Ork Reisi Sandığı',achest:'Kırmızı Abanoz Sandık',held:'Hırsızın Eldiveni',cesp:'Cesaret Pelerini'};
 const isEpx=t=>Object.prototype.hasOwnProperty.call(EPN,t),EPBK=Object.keys(EPN).filter(k=>BPOT[k]),BUFK=[...MARKK,...EPBK];
 for(const k of EPBK){const c='rgb('+BPOT[k].c+')';if(k.startsWith('sb'))mkIcon(k,g=>{g.save();g.shadowColor=c;g.shadowBlur=12;g.fillStyle=c;g.beginPath();g.moveTo(32,8);g.bezierCurveTo(38,22,50,30,50,41);g.arc(32,41,18,0,Math.PI);g.bezierCurveTo(14,30,26,22,32,8);g.fill();g.restore();g.fillStyle='rgba(0,0,0,.18)';g.beginPath();g.arc(35,44,13,-.4,1.9);g.arc(31,41,14,1.7,-.2,true);g.fill();g.fillStyle='#ffffffcc';g.beginPath();g.ellipse(25,36,3.5,8,.45,0,7);g.fill()});
  else if(k.startsWith('su'))mkIcon(k,g=>{g.fillStyle='rgba(225,235,245,.28)';g.beginPath();g.moveTo(27,14);g.lineTo(27,24);g.lineTo(16,50);g.quadraticCurveTo(16,56,22,56);g.lineTo(42,56);g.quadraticCurveTo(48,56,48,50);g.lineTo(37,24);g.lineTo(37,14);g.closePath();g.fill();g.strokeStyle='#e8eef8aa';g.lineWidth=1.5;g.stroke();g.fillStyle=c;g.beginPath();g.moveTo(22,37);g.quadraticCurveTo(27,33,32,37);g.quadraticCurveTo(37,41,42,37);g.lineTo(46,50);g.quadraticCurveTo(46,54,42,54);g.lineTo(22,54);g.quadraticCurveTo(18,54,18,50);g.closePath();g.fill();g.fillStyle='#8a5a2c';g.fillRect(26,8,12,8);g.fillStyle='#ffffff88';g.fillRect(24,40,3,9)});
@@ -1850,6 +1851,8 @@ TAS.forEach((T,t)=>{const c=document.createElement('canvas');c.width=c.height=12
 mkIcon('orkd',g=>{const q=g.createLinearGradient(20,8,44,58);q.addColorStop(0,'#fffbe8');q.addColorStop(1,'#a8926a');g.fillStyle=q;g.strokeStyle='#4a3a22';g.lineWidth=2;g.beginPath();g.moveTo(16,10);g.quadraticCurveTo(38,4,46,18);g.quadraticCurveTo(52,38,34,58);g.quadraticCurveTo(38,36,24,28);g.quadraticCurveTo(14,20,16,10);g.fill();g.stroke()});
 mkIcon('ozut',g=>{g.shadowColor='#7affa0';g.shadowBlur=12;g.fillStyle='#3fd07a';g.beginPath();g.moveTo(26,20);g.lineTo(38,20);g.lineTo(50,48);g.quadraticCurveTo(50,57,32,57);g.quadraticCurveTo(14,57,14,48);g.fill();g.shadowBlur=0;g.fillStyle='#dfe8ea55';g.fillRect(26,10,12,14);g.fillStyle='#8a5a2a';g.fillRect(25,6,14,8);g.fillStyle='#ffffff88';g.fillRect(24,34,4,14)});
 mkIcon('ochest',g=>GICO.chest(g));mkIcon('achest',g=>{GICO.chest(g);g.globalCompositeOperation='source-atop';g.fillStyle='#c0202a66';g.fillRect(0,0,64,64);g.globalCompositeOperation='source-over'});
+mkIcon('held',g=>{g.fillStyle='#6a3a8a';g.strokeStyle='#2a1238';g.lineWidth=2;g.beginPath();g.moveTo(18,58);g.lineTo(16,34);g.lineTo(8,26);g.quadraticCurveTo(8,18,16,22);g.lineTo(21,27);g.lineTo(21,10);g.quadraticCurveTo(25,5,29,10);g.lineTo(30,22);g.lineTo(31,7);g.quadraticCurveTo(35,2,39,7);g.lineTo(39,22);g.lineTo(41,11);g.quadraticCurveTo(46,7,49,13);g.lineTo(47,40);g.lineTo(44,58);g.closePath();g.fill();g.stroke();g.fillStyle='#e8c050';g.fillRect(17,47,28,5);g.beginPath();g.arc(31,36,4.5,0,7);g.fill()});
+mkIcon('cesp',g=>{const q=g.createLinearGradient(12,8,52,58);q.addColorStop(0,'#ff6a5a');q.addColorStop(1,'#7a0c14');g.fillStyle=q;g.strokeStyle='#3a0408';g.lineWidth=2;g.beginPath();g.moveTo(22,10);g.lineTo(42,10);g.quadraticCurveTo(50,34,56,56);g.quadraticCurveTo(46,50,40,57);g.quadraticCurveTo(32,50,24,57);g.quadraticCurveTo(18,50,8,56);g.quadraticCurveTo(14,34,22,10);g.fill();g.stroke();g.fillStyle='#f0c850';g.fillRect(20,8,24,6);g.beginPath();g.arc(32,15,4,0,7);g.fill()});
 mkIcon('kant',g=>{g.shadowColor='#ff2a3a';g.shadowBlur=14;const q=g.createLinearGradient(16,8,48,58);q.addColorStop(0,'#ff8a8a');q.addColorStop(.45,'#c0101c');q.addColorStop(1,'#4a0408');g.fillStyle=q;g.beginPath();[[32,6],[48,22],[44,46],[30,58],[17,44],[16,22]].forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.fill();g.shadowBlur=0;g.strokeStyle='#ffc0c0aa';g.lineWidth=1.6;g.beginPath();g.moveTo(32,6);g.lineTo(29,30);g.lineTo(16,22);g.moveTo(29,30);g.lineTo(48,22);g.moveTo(29,30);g.lineTo(30,58);g.stroke()});
 mkIcon('epc',g=>{g.fillStyle='#f3c84a';g.beginPath();g.arc(32,32,22,0,7);g.fill();g.strokeStyle='#8a5a12';g.lineWidth=3;g.beginPath();g.arc(32,32,17,0,7);g.stroke();g.fillStyle='#6a1010';g.font='bold 18px serif';g.textAlign='center';g.fillText('EP',32,38)});
 function epCalc(){for(const k of EPBK){const B=BPOT[k];if(!B.ef||!(P[B.k]>0))continue;if(B.ef==='crit')S.crit+=B.v;else if(B.ef==='prc')S.pierce=(S.pierce||0)+B.v;else if(B.ef==='atk')S.atk=Math.round(S.atk*(1+B.v));else if(B.ef==='def')S.def=Math.round(S.def*(1+B.v));else if(B.ef==='spd')S.spd=Math.round(S.spd*(1+B.v));else if(B.ef==='asp')S.aspd/=1+B.v;else if(B.ef==='hp')S.mhp=Math.round(S.mhp*(1+B.v))}}
@@ -2228,26 +2231,126 @@ function dgTick(dt){const h=$('dgh');if(!DG.k||MAPID!==DG.k){if(!h.hidden)h.hidd
 function dgHud(){const h=$('dgh'),D=DGD[DG.k],q=dgF(),s=Math.max(0,Math.ceil(DG.t));h.hidden=false;const go=DG.st==='demirci'?(DG.kat+1)+'. Kata çık':DG.st==='zafer'?'Köye dön ('+Math.ceil(DG.w)+')':'',tx=DG.st==='zafer'?'Zindan tamamlandı!':DG.st==='gecis'?'Üst kata çıkılıyor… '+Math.ceil(DG.w):DG.st==='demirci'?(DG.sm?'Kule Demircisi’yle konuş ya da devam et':'Yükseltme hakkını kullandın'):q.a+' ('+DG.n+'/'+q.ad+')'+(q.g==='muhur'?' · Taş: '+DG.key:''),sig=[DG.kat,tx,go,s,DG.q>RT()].join('|');
  if(sig===DG.sig)return;DG.sig=sig;$('dght').textContent=DG.st==='zafer'?D.n:q.b;$('dghs').textContent=((s/60)|0)+':'+String(s%60).padStart(2,'0');$('dghx').textContent=tx;const b=$('dghg');b.hidden=!go;b.textContent=go;$('dghq').textContent=DG.q>RT()?'Emin misin?':'Çık'}
 function spawnWild(){if(MAP.stoneOnly||MAP.solo)return;for(let k=0;k<25;k++){const x=X0+80+R()*(2*HX-160),y=Y0+80+R()*(2*HY-160);const z=zoneAt(x,y);if(!z||dC(x,y)<460||fishSafe(x,y)||!freeSpot(x,y,16))continue;if(running&&Math.abs(x-P.x)<W/2+100&&Math.abs(y-P.y)<H/2+100)continue;const L=MAP.zm[z];const m=mkMob(L[(R()*L.length)|0],x,y,lvlAt(x,y));m.wild=1;mobs.push(m);return}}
-/* ---------- metin taşları: tür, bölgenin seviyesine göre seçilir ---------- */
-const METIN=[
- {kod:8001,lv:1,n:'Üzüntü Metini',c:'#9b59b6',slot:'ykopek',drop:[()=>anyBook(),()=>({type:'hp',count:3})]},
- {kod:8005,lv:25,n:'Siyah Metin',c:'#e74c3c',slot:'sruzgar',nadir:()=>spItem(30,'war',0),drop:[()=>anyBook()]},
- {kod:8007,lv:35,n:'Ruh Metini',c:'#4ad0c0',slot:'ghost',nadir:()=>spItem(30,'war',0),drop:[()=>anyBook()]},
- {kod:8009,lv:45,n:'Gölge Metini',c:'#7a5ae0',slot:'swolf',nadir:()=>spItem(30,'war',0),drop:[()=>anyBook()]},
- {kod:8011,lv:55,n:'Şeytan Metini',c:'#d02ad0',slot:'fimp',nadir:()=>spItem(30,'war',0),drop:[()=>anyBook()]},
- {kod:8013,lv:65,n:'Ölüm Metini',c:'#9ab0c0',slot:'wraith',nadir:()=>spItem(30,'war',0),drop:[()=>anyBook()]},
- {kod:8014,lv:70,n:'Katil Metini',c:'#ff4500',slot:'ahayalet',nadir:()=>spItem(75,'war',0),drop:[()=>anyBook(),()=>({type:'crystal',count:1})]},
- {kod:8024,lv:90,n:'Jeon-Un Metini',c:'#ff2a6a',slot:'kperi',nadir:()=>spItem(75,'war',0),drop:[()=>anyBook(),()=>({type:'crystal',count:1})]}],METINNADIR=.05;
+/* ---------- Metin taşları: METIN_TASLARI_DB ve MetinDropYoneticisi ----------
+   c: renk, kor: koruyucu slotları (can %75, %50 ve %25'e inince taşın çevresinde belirir) */
+const METIN_TASLARI_DB=[
+ {vnum:8001,ad:'Üzüntü Metini',seviye:5,idealMinLv:1,idealMaxLv:15,hp:1500,c:'#9b59b6',kor:['ykopek'],droplar:['Beceri Kitabı','0-15 Lv Zırh/Silah','Kırmızı İksir (K)','Taş (+0/+1)']},
+ {vnum:8002,ad:'Dövüş Metini',seviye:10,idealMinLv:1,idealMaxLv:20,hp:2500,c:'#4a90e0',kor:['akurt'],droplar:['Beceri Kitabı','10-20 Lv Zırh/Silah','Kırmızı İksir (O)','Taş (+0/+2)']},
+ {vnum:8003,ad:'Savaş Metini',seviye:15,idealMinLv:5,idealMaxLv:25,hp:4000,c:'#e08a30',kor:['akurt','boar'],droplar:['Beceri Kitabı','15-25 Lv Zırh/Silah','Taş (+0/+2)','Gümüş Bilezik']},
+ {vnum:8004,ad:'Hırs Metini',seviye:20,idealMinLv:10,idealMaxLv:30,hp:6500,c:'#e0c030',kor:['srasker','boar'],droplar:['Beceri Kitabı','18-26 Lv Zırhlar','Taş (+1/+3)','Altın Kolye']},
+ {vnum:8005,ad:'Siyah Metin',seviye:25,idealMinLv:15,idealMaxLv:35,hp:10000,c:'#e74c3c',kor:['sruzgar'],droplar:['Beceri Kitabı','26 Lv Zırhlar','Taş (+1/+3)','Abanoz Küpe']},
+ {vnum:8006,ad:'Karanlık Metin',seviye:30,idealMinLv:20,idealMaxLv:40,hp:15000,c:'#5a4ac0',kor:['srasker','sruzgar'],droplar:['Beceri Kitabı','30 Lv Silahlar (Dolunay/KDP)','34 Lv Zırhlar','Taş (+1/+3)']},
+ {vnum:8007,ad:'Kıskançlık Metini',seviye:35,idealMinLv:25,idealMaxLv:45,hp:22000,c:'#50c060',kor:['srasker','bork'],droplar:['Beceri Kitabı','34 Lv Zırhlar','Taş (+2/+3)','Gözlem Bandı']},
+ {vnum:8008,ad:'Ruh Metini',seviye:40,idealMinLv:30,idealMaxLv:50,hp:32000,c:'#4ad0c0',kor:['ghost'],droplar:['Beceri Kitabı','Ruh Taşı','42 Lv Zırhlar','Taş (+2/+4)']},
+ {vnum:8009,ad:'Gölge Metini',seviye:45,idealMinLv:35,idealMaxLv:55,hp:45000,c:'#7a5ae0',kor:['swolf'],droplar:['Beceri Kitabı','Ruh Taşı','42-48 Lv Zırhlar','Taş (+2/+4)','Kutsama Kağıdı']},
+ {vnum:8010,ad:'Dayanıklılık Metini',seviye:50,idealMinLv:40,idealMaxLv:60,hp:60000,c:'#e0a030',kor:['sasker'],droplar:['Beceri Kitabı','Ruh Taşı','48-54 Lv Zırhlar','Taş (+3/+4)']},
+ {vnum:8011,ad:'Şeytan Metini',seviye:55,idealMinLv:45,idealMaxLv:65,hp:80000,c:'#d02ad0',kor:['fimp'],droplar:['Beceri Kitabı','Ruh Taşı','54 Lv Zırhlar','Taş (+3/+4)','Büyülü Bakır']},
+ {vnum:8012,ad:'Lanet Metini',seviye:60,idealMinLv:50,idealMaxLv:70,hp:105000,c:'#6ab030',kor:['miskence','wraith'],droplar:['Beceri Kitabı','Ruh Taşı','54-61 Lv Zırhlar','Taş (+3/+4)']},
+ {vnum:8013,ad:'Ölüm Metini',seviye:65,idealMinLv:55,idealMaxLv:75,hp:135000,c:'#9ab0c0',kor:['wraith'],droplar:['Beceri Kitabı','Ruh Taşı','61 Lv Kalkan/Zırh','60 Lv Silahlar','Taş (+3/+4)']},
+ {vnum:8014,ad:'Katil Metini',seviye:70,idealMinLv:60,idealMaxLv:80,hp:170000,c:'#ff4500',kor:['ahayalet'],droplar:['Beceri Kitabı','Ruh Taşı','61 Lv Zırhlar','65 Lv Silahlar','Taş (+3/+4)','Hırsızın Eldiveni']},
+ {vnum:8024,ad:'Pung-Ma Metini',seviye:75,idealMinLv:65,idealMaxLv:85,hp:210000,c:'#40a0a0',kor:['hkopek','ohayalet'],droplar:['Beceri Kitabı','Ruh Taşı','65 Lv Silahlar (Su Perisi vb.)','Taş (+3/+4)']},
+ {vnum:8025,ad:'Ma-An Metini',seviye:80,idealMinLv:70,idealMaxLv:90,hp:260000,c:'#b060ff',kor:['ohayalet','wraith'],droplar:['Beceri Kitabı','Ruh Taşı','65 Lv Silahlar','61 Lv Zırhlar','Taş (+3/+4)']},
+ {vnum:8026,ad:'Tu-Young Metini',seviye:85,idealMinLv:75,idealMaxLv:95,hp:320000,c:'#ff6a3a',kor:['kagac','kperi'],droplar:['Beceri Kitabı','Ruh Taşı','65 Lv Silahlar (Muharebe/Hortlak)','66 Lv Zırhlar (Çelik)','Hırsızın Eldiveni','Tecrübe Yüzüğü']},
+ {vnum:8027,ad:'Jeon-Un Metini',seviye:90,idealMinLv:80,idealMaxLv:105,hp:400000,c:'#ff2a6a',kor:['kperi'],droplar:['Beceri Kitabı','Ruh Taşı','65 Lv Silahlar (Muharebe/Partizan)','66 Lv Siyah Çelik Zırhlar','Tecrübe Yüzüğü','Hırsızın Eldiveni','Kutsama Kağıdı']}];
+/* koruyucular: ad:[gövdesi alınan slot, renk, boy, can çarpanı] */
+const METIN_KORUYUCU={'Kızıl Hırsız Amazon':['srasker','#c02838'],'Kızıl Hırsız Suikastçı':['sruzgar','#a01828'],'Kızıl Hırsız Büyücü':['mbuyu','#c83048'],
+ 'Triton':['skom','#2a80c0'],'Köpekbalığı Askeri':['bork','#5a7a90'],'Müren Askeri':['yokcu','#3aa08a'],
+ 'Kral Yengeç':['kakrep','#d04a28',1.6,1.4],'Zırhlı Yengeç':['kakrep','#6a7a90',1.25],'Akrep Nişancı':['kakrep','#a0803a',1],
+ 'Tepegöz':['fogre','#8a7a5a',1.6,1.4],'Lemur Muhafızı':['yeti','#8a6a4a',1.15],'Lemur Prensi':['bygen','#c0a040',1.2],
+ 'Ogre Savaşçısı':['fogre','#6a8a4a',1.45],'Ogre Kasabı':['mcellat','#9a3a2a',1.45],'Ogre Büyücüsü':['obuyu','#5a5aa0',1.3],
+ 'Dev Golem':['bgolem','#8a8478',1.6,1.4],'Taş Golem':['ybgolem','#9a948a'],'Kaya Golemi':['ybgolem','#7a6a58',1.3],
+ 'Alev Savaşçısı':['fimp','#ff6a20',1.1],'Ayaz Golemi':['bgolem','#a0dcff'],'Ayaz Yeti':['yeti','#e0f0ff'],'Ayaz Böceği':['korumcek','#90d0f0'],
+ 'En-Tai Savaşçısı':['byasker','#4a9a5a'],'En-Tai Askeri':['srasker','#3a8a6a'],'En-Tai Rahibi':['mbuyu','#6ac08a'],
+ 'Güçlü En-Tai Dövüşçüsü':['bygen','#2a7a4a',1.35,1.3],'Güçlü En-Tai Savaşçısı':['byasker','#2a8a4a',1.25,1.3],'Güçlü En-Tai Rahibi':['mbuyu','#40a070',1.2,1.3]},METIN_KORAD={};
+{let i=0;for(const ad in METIN_KORUYUCU){const [k,c,sc,h]=METIN_KORUYUCU[ad],B=MT[k],y='mkr'+(i++),m=Object.assign({},B,{n:ad,c,hp:B.hp*(h||1)});if(sc)m.sc=sc;if(B.kk)m.kk=Object.assign({},B.kk,{tint:c});delete m.sp;MT[y]=m;METIN_KORAD[ad]=y}METIN_KORAD['Alev Hayaleti']='ahayalet';METIN_KORAD['Savaş Kaplanı']='skaplan'}
+const BETA_VE_BUYULU_ORMAN_METINLERI=[
+ {vnum:8051,ad:'Işıksızlık Metini',seviye:95,idealMinLv:90,idealMaxLv:110,hp:550000,c:'#6a4ab0',koruyucular:['Kızıl Hırsız Amazon','Kızıl Hırsız Suikastçı','Kızıl Hırsız Büyücü'],droplar:['Ruh Taşı','Tecrübe Yüzüğü (1 Saat)','Hırsızın Eldiveni (2 Saat)','Cesaret Pelerini','Kutsama Kağıdı','65-70 Lv Silah/Zırh','Büyülü Bakır']},
+ {vnum:8052,ad:'Korluğun Metini',seviye:95,idealMinLv:90,idealMaxLv:110,hp:580000,c:'#ff7a30',koruyucular:['Triton','Köpekbalığı Askeri','Müren Askeri'],droplar:['Ruh Taşı','Tecrübe Yüzüğü','Hırsızın Eldiveni','Cesaret Pelerini','Kutsama Kağıdı','Ejderha Tanrı Kağıdı']},
+ {vnum:8053,ad:'Mağrurluğun Metini',seviye:100,idealMinLv:90,idealMaxLv:115,hp:650000,c:'#f0c040',koruyucular:['Kral Yengeç','Zırhlı Yengeç','Akrep Nişancı'],droplar:['Ruh Taşı','Tecrübe Yüzüğü','Hırsızın Eldiveni','Cesaret Pelerini','Kutsama Kağıdı','Demircinin El Kitabı Malzemeleri']},
+ {vnum:8054,ad:'Öfkenin Metini',seviye:100,idealMinLv:90,idealMaxLv:115,hp:680000,c:'#ff3020',koruyucular:['Tepegöz','Lemur Muhafızı','Lemur Prensi'],droplar:['Ruh Taşı','Tecrübe Yüzüğü','Hırsızın Eldiveni','Cesaret Pelerini','Kutsama Kağıdı','Beceri Kitabı']},
+ {vnum:8055,ad:'Felaketin Metini',seviye:105,idealMinLv:95,idealMaxLv:120,hp:780000,c:'#a0e030',koruyucular:['Ogre Savaşçısı','Ogre Kasabı','Ogre Büyücüsü'],droplar:['Ruh Taşı','Tecrübe Yüzüğü','Hırsızın Eldiveni','Cesaret Pelerini','Kutsama Kağıdı','105 Lv Dönüşüm Parçaları']},
+ {vnum:8056,ad:'Namertlik Metini',seviye:105,idealMinLv:95,idealMaxLv:120,hp:820000,c:'#b0a090',koruyucular:['Dev Golem','Taş Golem','Kaya Golemi'],droplar:['Ruh Taşı','Tecrübe Yüzüğü','Hırsızın Eldiveni','Cesaret Pelerini','Kutsama Kağıdı','105 Lv Dönüşüm Parçaları']},
+ {vnum:8057,ad:'Cehennem Ateşi Metini',seviye:100,idealMinLv:95,idealMaxLv:120,hp:900000,c:'#ff5010',koruyucular:['Alev Hayaleti','Savaş Kaplanı','Alev Savaşçısı'],droplar:['Altın Dişli Çark','Ruh Taşı','Kutsama Kağıdı']},
+ {vnum:8058,ad:'Ayaz Metini',seviye:100,idealMinLv:95,idealMaxLv:120,hp:900000,c:'#80d8ff',koruyucular:['Ayaz Golemi','Ayaz Yeti','Ayaz Böceği'],droplar:['Buz Anahtarı','Ruh Taşı','Kutsama Kağıdı']},
+ {vnum:8059,ad:'Ağaç Yaratığı Metini',seviye:100,idealMinLv:95,idealMaxLv:115,hp:1100000,c:'#40c050',koruyucular:['En-Tai Savaşçısı','En-Tai Askeri','En-Tai Rahibi'],droplar:['Tecrübe Yüzüğü','Hırsızın Eldiveni','Cesaret Pelerini','Kutsama Kağıdı','Gümüş Yavru Sandık','Mithril']},
+ {vnum:8061,ad:'Orman Metini',seviye:120,idealMinLv:105,idealMaxLv:120,hp:1600000,c:'#20ffa0',koruyucular:['Güçlü En-Tai Dövüşçüsü','Güçlü En-Tai Savaşçısı','Güçlü En-Tai Rahibi'],droplar:['Tecrübe Yüzüğü','Hırsızın Eldiveni','Cesaret Pelerini','Kutsama Kağıdı','Efsun Nesnesi (B)','Arttırma Kağıdı (B)','Ağaç Zümrüdü']}];
+for(const M of BETA_VE_BUYULU_ORMAN_METINLERI)M.kor=M.koruyucular.map(a=>METIN_KORAD[a]);
+METIN_TASLARI_DB.push(...BETA_VE_BUYULU_ORMAN_METINLERI);
+/* hangi haritada hangi taşlar çıkar (Rose'da olmayan bölgelerin taşları seviyesi uyan haritalara kondu) */
+const METINK=[8001,8002,8003,8004],METINK2=[8005,8006,8007],METIN_HARITA={home:[...METINK,...METINK2],v_red:METINK,v_blue:METINK,v_gold:METINK,y_red:METINK2,y_blue:METINK2,y_gold:METINK2,
+ desert:[8008,8009,8010],valley:[8009],hwang:[8008,8009,8010,8011],ice:[8011,8013],orum:[8011,8012,8013],fire:[8014],ghost:[8024,8025],redf:[8026,8027],dungeon:[8012,8013,8014,8024,8025,8026],lair:[8027,8051,8052,8057],
+ s1:METINK,s2:[8004,...METINK2,8008],s3:[8008,8009,8010,8011,8012],s4:[8012,8013,8014,8024,8025],s5:[8025,8026,8027,8051,8052,8053,8054],s6:[8053,8054,8055,8056,8058,8059,8061]};
+/* can: 45.000'e kadar tablodaki gibi; üstü, tek kişi birkaç dakikada kırabilsin diye sıralama korunarak yumuşatılır */
+const METINHP=45000,metinCan=V=>V.hp<=METINHP?V.hp:Math.round(METINHP*Math.sqrt(V.hp/METINHP)/100)*100;
+const METINFARK=15,METINOZEL=['Tecrübe Yüzüğü','Hırsızın Eldiveni','Cesaret Pelerini'];
+class MetinDropYoneticisi{
+ constructor(){this.metinler=METIN_TASLARI_DB}
+ vnumIleGetir(vnum){return this.metinler.find(m=>m.vnum===vnum)||null}
+ seviyeyeGoreUygunMetinler(sv){return this.metinler.filter(m=>sv>=m.idealMinLv&&sv<=m.idealMaxLv)}
+ /* verim: aynı seviyede %100, her seviye farkı %6 düşürür, en az %10; oyuncu 15'ten fazla yüksekse 0 */
+ verim(sv,mSv,eldiven){const f=sv-mSv;if(f>METINFARK)return 0;const o=Math.max(10,100-Math.abs(f)*6);return eldiven?Math.min(100,o*1.5):o}
+ metinKirildiDropHesapla(karakterSeviyesi,metinVnum,hirsizEldiveniVarMi=false,gercekSeviye=0){
+  const metin=this.vnumIleGetir(metinVnum);if(!metin)return {basarili:false,mesaj:'Geçersiz Metin VNUM kodu.',dropOrani:0,dusenEsyalar:[]};
+  const sv=gercekSeviye||metin.seviye,oran=this.verim(karakterSeviyesi,sv,hirsizEldiveniVarMi);
+  if(!oran)return {basarili:true,metinAdi:metin.ad,vnum:metin.vnum,dropOrani:0,dusenEsyalar:[],mesaj:`Seviyen (${karakterSeviyesi}) bu metin (Sv.${sv}) için çok yüksek! Eşya düşmedi.`};
+  const L=[],sans=y=>R()*100<y,duz=d=>d.replace(/ \(\d+ Saat\)$/,''),ust=metin.seviye>=95;
+  if(metin.seviye>=40&&sans(oran*.25))L.push('Ruh Taşı');
+  if(sans(oran*.85))L.push('Beceri Kitabı');
+  /* 95+ taşlar: üç özel eşyanın her biri %35 taban oranla; Hırsızın Eldiveni bu oranı da 1,5 katına çıkarır */
+  if(ust){const ham=this.verim(karakterSeviyesi,sv,false);for(const d of metin.droplar)if(METINOZEL.includes(duz(d))&&sans(35*ham/100*(hirsizEldiveniVarMi?1.5:1)))L.push(duz(d))}
+  /* Orman Metini: ek havuz */
+  if(metin.vnum===8061)for(const d of ['Efsun Nesnesi (B)','Mithril'])if(sans(15))L.push(d);
+  const diger=metin.droplar.filter(d=>d!=='Beceri Kitabı'&&d!=='Ruh Taşı'&&!(ust&&METINOZEL.includes(duz(d))));
+  if(diger.length&&sans(oran))L.push(duz(diger[(R()*diger.length)|0]));
+  return {basarili:true,metinAdi:metin.ad,vnum:metin.vnum,dropOrani:Math.round(oran),dusenEsyalar:L.length?L:['Sadece Yang düştü'],mesaj:`${metin.ad} kırıldı! (Drop Verimi: %${Math.round(oran)})`}}
+}
+const metinDropMotoru=new MetinDropYoneticisi(),metinVerim=s=>metinDropMotoru.verim(P.lvl,s.lvl,P.pheld>0);
+/* tablodaki eşya adını Rose eşyasına çevirir */
+function metinEsya(ad,s){
+ const kad=(T,lv)=>{let m=0;T.forEach((w,i)=>{if(w.lv<=lv&&i<=TDROP)m=i});return m},art=()=>R()<.25?(R()<.3?2:1):0,taki=k=>({type:k,t:kad(WPN,s.lvl),plus:art()}),bir=(type,o)=>Object.assign({type,count:1},o);
+ let m;
+ if(ad==='Beceri Kitabı')return anyBook(true);
+ if(ad==='Ruh Taşı')return bir('crystal');
+ if(m=ad.match(/^Kırmızı İksir \((.)\)/))return {type:'hp',count:m[1]==='K'?3:6};
+ if(m=ad.match(/^Taş \(\+(\d)\/\+(\d)\)/)){const a=+m[1],b=+m[2];return bir('tas',{t:(R()*TAS.length)|0,plus:a+((R()*(b-a+1))|0)})}
+ if(/^30 Lv Silah/.test(ad))return metinSilah(30);
+ if(/^65 Lv Silah/.test(ad))return metinSilah(65);
+ if(m=ad.match(/^(\d+)(?:-(\d+))? Lv (.+)/)){if(/Dönüşüm/.test(m[3]))return {type:'ore',count:3};
+  const lv=+(m[2]||m[1]),z=/Zırh/.test(m[3]),w=/Silah/.test(m[3]);
+  if(/Kalkan/.test(m[3])&&!noShld(P.cls)&&R()<.5)return {type:'shld',t:kad(ARM,lv),plus:art()};
+  if(w&&(!z||R()<.5)){const cs=Object.keys(CLS),c=R()<.7?P.cls:cs[(R()*cs.length)|0],o={type:'weapon',t:kad(WPN,lv),plus:art(),c};if(c==='asn'){const q=R(),y=c===P.cls&&isArch();if(y?q<.1:q<.3)o.jm=1;else if(y?q<.75:q<.55)o.bw=1}if(AFN[c]&&R()<.75)o.af=(R()*AFN[c].length)|0;return o}
+  return {type:'armor',t:kad(ARM,lv),plus:art()}}
+ return ({'Gümüş Bilezik':()=>taki('brc'),'Altın Kolye':()=>taki('neck'),'Abanoz Küpe':()=>taki('ear'),'Gözlem Bandı':()=>taki('helm'),
+  'Kutsama Kağıdı':()=>bir('seal',{t:0}),'Ejderha Tanrı Kağıdı':()=>bir('seal',{t:1}),'Büyülü Bakır':()=>bir('ore'),'Mithril':()=>({type:'ore',count:2}),'Demircinin El Kitabı Malzemeleri':()=>({type:'shard',count:5}),
+  'Tecrübe Yüzüğü':()=>bir('xpt'),'Hırsızın Eldiveni':()=>bir('held'),'Cesaret Pelerini':()=>bir('cesp'),'Gümüş Yavru Sandık':()=>bir('chest'),
+  'Efsun Nesnesi (B)':()=>bir('ench',{t:1}),'Arttırma Kağıdı (B)':()=>bir('ench',{t:0}),'Ağaç Zümrüdü':()=>({type:'crystal',count:3}),'Altın Dişli Çark':()=>bir('kant'),'Buz Anahtarı':()=>bir('kant')}[ad]||(()=>null))()}
+function metinSilah(l){if(P.cls==='mag')return suraDrop(l);if(P.cls==='war')return wkDrop(l===30?30:75);const b=isArch();return spItem(l===30?30:75,P.cls,0,b,0)}
+/* ekran bildirimi */
+let mtbT=0;function metinBildir(d,L){const e=$('mtb');clearTimeout(mtbT);e.innerHTML=`<b>${escH(d.metinAdi)} kırıldı!</b><span class="${d.dropOrani>=70?'iyi':d.dropOrani>=30?'orta':'kotu'}">Drop verimi %${d.dropOrani}</span><small>${d.dropOrani?(L.length?L.map(escH).join(' · '):'Sadece altın düştü'):'Seviyen bu taş için çok yüksek: eşya düşmedi'}</small>`;e.hidden=false;mtbT=setTimeout(()=>{e.hidden=true},4500)}
+/* Cesaret Pelerini: çevredeki yaratıkları üstüne çeker */
+function cesUse(it){if(P.dead||MAP.safe)return;const L=mobs.filter(m=>m.kind==='mob'&&!m.gone&&!m.boss&&dst(m,P)<420).sort((a,b)=>dst(a,P)-dst(b,P)).slice(0,15);if(!L.length){log('Yakında çekilecek yaratık yok.','#cbbfa6');return}for(const m of L){m.aggro=true;m.state='chase'}it.count--;if(it.count<=0)inv.splice(inv.indexOf(it),1);sel=null;fx.push({k:'ring',x:P.x,y:P.y-20,t:0,d:.9,c:'224,60,60'});log('Cesaret Pelerini: '+L.length+' yaratık üstüne geliyor!','#ff9a6a');uiDirty=true;renderInv();save()}
 /* her taştan her sınıfın ve yolun bütün beceri kitapları çıkabilir; yarısı oyuncunun kendi yolundan */
 function anyBook(own){if(own&&R()<.5)return {type:'book',c:P.cls,b:brOf(P.cls),s:bkS(P.cls,brOf(P.cls)),count:1};const L=[];for(const c in CLS)CLS[c].br.forEach((B,b)=>B.sk.forEach((_,s)=>L.push({type:'book',c,b,s,count:1})));return L[(R()*L.length)|0]}
-const METINX={8015:{kod:8015,n:'Dayanıklılık Metini',c:'#e0a030',slot:'sasker',drop:[()=>anyBook()]},8016:{kod:8016,n:'Şeytan Metini',c:'#c01a4a',slot:'sasker',drop:[()=>anyBook()]},8014:METIN.find(v=>v.kod===8014)};
-const metin=s=>{if(s.kod)return METINX[s.kod];let q=METIN[0];for(const V of METIN)if(s.lvl>=V.lv)q=V;return MAP.cave?metinO(q):q};
+/* kod: Şeytan Kulesi taşları (kule kendi kodlarını kullanır) */
+const METINKOD={8015:8010,8016:8011,8014:8014},METING=new Map(METIN_TASLARI_DB.map(m=>[m.vnum,{kod:m.vnum,vnum:m.vnum,lv:m.seviye,n:m.ad,c:m.c,kor:m.kor}]));
+const METINKULE={8015:Object.assign({},METING.get(8010),{kod:8015,kor:['sasker']}),8016:Object.assign({},METING.get(8011),{kod:8016,c:'#c01a4a',kor:['sasker']})};
+const metin=s=>{if(s.kod)return METINKULE[s.kod]||METING.get(METINKOD[s.kod]);const q=METING.get(s.vnum)||METING.get(METIN_TASLARI_DB.reduce((a,b)=>Math.abs(b.seviye-s.lvl)<Math.abs(a.seviye-s.lvl)?b:a).vnum);return MAP.cave?metinO(q):q};
 /* örümcek mağarasındaki taşlardan örümcek çıkar */
-const MTO=new Map();function metinO(q){let v=MTO.get(q);if(!v)MTO.set(q,v=Object.assign({},q,{slot:q.lv>=65?'porumcek':q.lv>=55?'korumcek':'zorumcek'}));return v}
-function metinDrop(s){const V=metin(s),f=V.nadir&&R()<METINNADIR?V.nadir:V.drop[(R()*V.drop.length)|0],it=Object.assign({id:++uid},f===V.nadir&&P.cls==='mag'?suraDrop(Math.max(V.lv,s.lvl>=100?100:0)):f===V.nadir&&P.cls==='war'?wkDrop(s.lvl):f===V.nadir&&P.cls==='asn'&&s.lvl>=100&&R()<.5?spItem(105,'war',0):f());drop(s.x,s.y+10,{item:it});log('Yere "'+itemName(it)+'" düştü!','#ffd34d')}
-function addMobNear(s,aggro,el){for(let k=0;k<15;k++){const a=R()*6.28,d=60+R()*60,x=s.x+Math.cos(a)*d,y=s.y+Math.sin(a)*d;if(!freeSpot(x,y,14))continue;const m=mkMob(metin(s).slot,x,y,s.lvl,el);if(aggro){m.aggro=true;m.state='chase'}mobs.push(m);return m}}
-function spawnStone(){if(MAP.safe||MAP.solo)return;for(let k=0;k<50;k++){const x=X0+120+R()*(2*HX-240),y=Y0+120+R()*(2*HY-240);if(dC(x,y)<500||!freeSpot(x,y,44))continue;if(Math.hypot(x-P.x,y-P.y)<450)continue;if(stones.some(s=>Math.hypot(s.x-x,s.y-y)<(MAP.stoneOnly?240:300)))continue;if(WAR.fl.some(f=>Math.hypot(f.x-x,f.y-y)<170)||PORTALS.some(q=>Math.hypot(q.x-x,q.y-y)<260))continue;const lvl=lvlAt(x,y),hp=Math.round((260+lvl*150)*8);const s={kind:'stone',x,y,lvl,hp,maxhp:hp,def:lvl*2,waves:[.75,.5,.25],r:17,hitT:0};stones.push(s);for(let i=0;i<3;i++)addMobNear(s,false);return}}
-function stoneWaves(s){while(s.waves.length&&s.hp/s.maxhp<=s.waves[0]){s.waves.shift();const last=!s.waves.length;for(let i=0;i<3;i++)addMobNear(s,true);if(last)addMobNear(s,true,true);fx.push({k:'ring',x:s.x,y:s.y-40,t:0,d:.6,c:'255,110,170'});log(last?metin(s).n+' çatlıyor! Lider '+MT[metin(s).slot].n+' ortaya çıktı!':MT[metin(s).slot].n+' etrafta belirdi!','#f7a3c4')}}
+const MTO=new Map();function metinO(q){let v=MTO.get(q);if(!v)MTO.set(q,v=Object.assign({},q,{kor:[q.lv>=65?'porumcek':q.lv>=55?'korumcek':'zorumcek']}));return v}
+/* oyuncu taştan METINFARK seviyeden fazla yüksekse o taştan ve çıkardığı yaratıklardan eşya düşmez */
+const metinBos=s=>P.lvl-s.lvl>METINFARK;
+function metinDrop(s){const V=metin(s),d=metinDropMotoru.metinKirildiDropHesapla(P.lvl,V.vnum,P.pheld>0,s.lvl),L=[],koy=(it,i)=>{it.id=++uid;const a=i*1.9+s.x;drop(s.x+Math.cos(a)*34,s.y+14+Math.sin(a)*24,{item:it});L.push(itemName(it)+(it.count>1?' ×'+it.count:''))};
+ d.dusenEsyalar.forEach((ad,i)=>{const it=metinEsya(ad,s);if(it)koy(it,i)});
+ /* Triton Kılıcı: yalnız Sv.100+ taşlar */
+ if(d.dropOrani&&s.lvl>=100&&R()<.05&&(P.cls==='war'||(P.cls==='mag'||P.cls==='asn')&&R()<.5))koy(spItem(105,'war',0),7);
+ metinBildir(d,L);log(d.mesaj+(L.length?' Düşenler: '+L.join(', ')+'.':''),d.dropOrani?'#f7a3c4':'#cbbfa6');return d}
+function addMobNear(s,aggro,el,tur){for(let k=0;k<15;k++){const a=R()*6.28,d=60+R()*60,x=s.x+Math.cos(a)*d,y=s.y+Math.sin(a)*d;if(!freeSpot(x,y,14))continue;const K=metin(s).kor,m=mkMob(tur||K[(R()*K.length)|0],x,y,s.lvl,el);if(aggro){m.aggro=true;m.state='chase'}if(s.kind==='stone')m.tasL=s.lvl;mobs.push(m);return m}}
+/* haritanın taş listesinden, o an en az bulunan tür seçilir; taş önce kendi seviyesine yakın bölgeye konur */
+function spawnStone(){if(MAP.safe||MAP.solo)return;const H=METIN_HARITA[MAPID]||METIN_TASLARI_DB.filter(m=>m.seviye>=MAP.lv[0]-3&&m.seviye<=MAP.lv[1]).map(m=>m.vnum);if(!H.length)return;
+ const say=v=>stones.reduce((n,s)=>n+(s.vnum===v?1:0),0),en=Math.min(...H.map(say)),A=H.filter(v=>say(v)===en),vn=A[(R()*A.length)|0],V=METIN_TASLARI_DB.find(m=>m.vnum===vn);
+ for(let k=0;k<70;k++){const x=X0+120+R()*(2*HX-240),y=Y0+120+R()*(2*HY-240);if(dC(x,y)<500||!freeSpot(x,y,44))continue;if(k<40&&Math.abs(lvlAt(x,y)-V.seviye)>4+k*.2)continue;if(Math.hypot(x-P.x,y-P.y)<450)continue;if(stones.some(s=>Math.hypot(s.x-x,s.y-y)<(MAP.stoneOnly?240:300)))continue;if(WAR.fl.some(f=>Math.hypot(f.x-x,f.y-y)<170)||PORTALS.some(q=>Math.hypot(q.x-x,q.y-y)<260))continue;const lvl=V.seviye,hp=metinCan(V);const s={kind:'stone',vnum:V.vnum,x,y,lvl,hp,maxhp:hp,def:lvl*2,waves:[.75,.5,.25],r:17,hitT:0};stones.push(s);for(let i=0;i<3;i++)addMobNear(s,false);return}}
+/* can %75, %50 ve %25'e inince koruyucular (her türden) taşın çevresinde belirir; son dalgada bir de lider gelir */
+function stoneWaves(s){while(s.waves.length&&s.hp/s.maxhp<=s.waves[0]){s.waves.shift();const last=!s.waves.length,V=metin(s),K=V.kor,lid=K[0];for(let i=0;i<3;i++)addMobNear(s,true,false,K[i%K.length]);if(last)addMobNear(s,true,true,lid);fx.push({k:'ring',x:s.x,y:s.y-40,t:0,d:.6,c:'255,110,170'});log(last?V.n+' çatlıyor! Lider '+MT[lid].n+' ortaya çıktı!':[...new Set(K)].map(k=>MT[k].n).join(', ')+' etrafta belirdi!','#f7a3c4')}}
 
 function rollGear(lvl,mix){let mx=0;WPN.forEach((w,i)=>{if(w.lv<=lvl+2&&i<=TDROP)mx=i});const t=Math.max(0,mx-(R()<.45?1:0));const plus=R()<.25?(R()<.3?2:1):0;const r=R(),cs=Object.keys(CLS);if(r>=.55)return {id:++uid,type:GK[Math.min(GK.length-1,((r-.55)/.45*GK.length)|0)],t,plus};const w=r<.3;if(w){const c=!mix&&R()<.7?P.cls:cs[(R()*4)|0],o={id:++uid,type:'weapon',t,plus,c};if(c==='war'&&R()<.18)o.h2=o.mz=1;if(c==='asn'){const r2=R(),ar=c===P.cls&&isArch();if(ar?r2<.1:r2<.3)o.jm=1;else if(ar?r2<.75:r2<.55){o.bw=1}}if(AFN[c]&&R()<.75)o.af=(R()*AFN[c].length)|0;return o}return w?null:{id:++uid,type:'armor',t,plus}}
 function dropG(t){drop(t.x,t.y,{item:rollGear(t.lvl)});if(S.ef&&S.ef.drp2&&R()<S.ef.drp2/100)drop(t.x,t.y,{item:rollGear(t.lvl)})}
@@ -2547,7 +2650,7 @@ $('telebody').addEventListener('click',e=>{const pb=e.target.closest('[data-pg]'
 function toggleMount(quiet){if(!running)return;if(!P.mount&&(P.dead||P.ina||duel)){log('Şu an atına binemezsin.','#ff8a8a');return}
  P.mount=!P.mount;if(P.mount){P.fish=null;fx.push({k:'ring',x:P.x,y:P.y-20,t:0,d:.6,c:'230,200,150'});if(!quiet)log('Atına bindin. Hızın arttı! (H ile in)','#e8dcc0')}else if(!quiet)log('Attan indin.','#e8dcc0');else log('Saldırmak için attan indin.','#cbbfa6');
  calc();const b=$('bHorse');b.classList.toggle('on',P.mount);b.setAttribute('aria-pressed',P.mount);fishBtn()}
-function kill(t){t.gone=true;if(t.kind==='mob'&&OLU.length<14){t.oluT=0;OLU.push(t)}gqKill(t);if(!MAP.solo&&t.lvl>=70&&(t.boss?BN.d>0:t.kind==='stone'&&R()<.12))drop(t.x,t.y+24,{item:{id:++uid,type:'kant',count:1}});if(DG.k)setTimeout(()=>dgKill(t),0);if(P.target===t)P.target=null;
+function kill(t){t.gone=true;if(t.kind==='mob'&&OLU.length<14){t.oluT=0;OLU.push(t)}gqKill(t);if(!MAP.solo&&t.lvl>=70&&(t.boss?BN.d>0:t.kind==='stone'&&!metinBos(t)&&R()<.12))drop(t.x,t.y+24,{item:{id:++uid,type:'kant',count:1}});if(DG.k)setTimeout(()=>dgKill(t),0);if(P.target===t)P.target=null;
  if(t.type==='rival'){mobs.splice(mobs.indexOf(t),1);const r=t.rv;r.alive=false;r.d++;r.cdT=T+25;gainXP(t);
   if(t.friendly&&!t.duel){log(r.name+' kendi krallığından! PK cezası: -20 PvP puanı.','#ff8a8a');P.pvp=Math.max(0,P.pvp-20)}
   else{P.kills++;const pts=10+Math.max(0,t.lvl-P.lvl)*2;P.pvp+=pts;if(!t.duel)warScore(P.king,10,true);log('['+KING[r.king].n+'] '+r.name+' alt edildi! +'+pts+' PvP puanı',KING[r.king].c);float(P.x,P.y,'+'+pts+' PvP','#ff8fbd',true,3.5)}
@@ -2555,20 +2658,21 @@ function kill(t){t.gone=true;if(t.kind==='mob'&&OLU.length<14){t.oluT=0;OLU.push
   if(t.duel)endDuel(true);uiDirty=true;return}
  if(t.kind==='mob'){mobs.splice(mobs.indexOf(t),1);gainXP(partyXP(t));if(t.uz)uzKill(t);
   if(R()<.7)drop(t.x,t.y,{gold:Math.round(t.lvl*(3+R()*6)*(t.el?4:1)*(P.rate>1?3:1))});
+  if(t.tasL&&metinBos({lvl:t.tasL})){addAlign(Math.max(1,Math.round(t.lvl/4))*(t.el?5:1));return}
   if(R()<(t.el?.6:.05))dropG(t);
   if(R()<.09)drop(t.x,t.y,{item:{id:++uid,type:R()<.6?'hp':'mp',count:1}});
   if(t.el){drop(t.x,t.y,{item:{id:++uid,type:'shard',count:1}});if(R()<.08)drop(t.x,t.y,{item:{id:++uid,type:'ore',count:1}});if(R()<(P.rate>1?.2:.15))drop(t.x,t.y,{item:{id:++uid,type:'crystal',count:1}});if(R()<.25)drop(t.x,t.y,{item:{id:++uid,type:'book',c:P.cls,s:bkS(P.cls,0),count:1}})}
   if(t.boss){const my=BN.d>0;BN.alive=false;BN.e++;BN.d=0;BN.killAt=Date.now();if(my){if(MAPID==='lair'){drop(t.x,t.y+30,{item:{id:++uid,type:'dchest',count:1}});if(R()<DRDROP)drop(t.x-30,t.y+20,{item:{id:++uid,type:'dclaw',count:1}});if(R()<DRDROP)drop(t.x+30,t.y+20,{item:{id:++uid,type:'dscale',count:1}});log('🐉 Kor Kanatlı Ejderha düştü! Bir Ejderha Sandığı bıraktı. 30 dakika sonra yeniden uyanacak.','#ffb36a')}if((P.cls==='mag'&&t.lvl>=65||(P.cls==='war'||P.cls==='asn')&&t.lvl>=100)&&R()<.1){const q=Object.assign({id:++uid},P.cls!=='mag'?spItem(105,'war',0):suraDrop(t.lvl));drop(t.x-40,t.y+34,{item:q});log('✦ '+t.m.n+' bir '+itemName(q)+' düşürdü!','#ffd34d')}if(t.type==='oboss'){drop(t.x,t.y+36,{item:{id:++uid,type:'ochest',count:1}});if(!gqDone('b30')&&R()<.6)drop(t.x-34,t.y+30,{item:{id:++uid,type:'ozut',count:1}});log('🎁 Ork Reisi bir sandık düşürdü!','#ffd34d')}if(MAPID==='dungeon'){drop(t.x,t.y+30,{item:{id:++uid,type:'chest',count:1}});log('🎁 Kara Taht Efendisi bir Zindan Sandığı düşürdü!','#ffd34d')}drop(t.x,t.y,{gold:Math.round(t.lvl*400*(P.rate>1?3:1))});for(let i=0;i<3;i++)drop(t.x+(i-1)*30,t.y+20,{item:rollGear(t.lvl)});drop(t.x+34,t.y+34,{item:tasRoll(t.lvl,2)});drop(t.x-20,t.y-30,{item:{id:++uid,type:'ore',count:2}});if(R()<.5)drop(t.x+20,t.y-30,{item:{id:++uid,type:'seal',t:1,count:1}});for(let i=0;i<2;i++){drop(t.x,t.y-25,{item:{id:++uid,type:'crystal',count:1}});drop(t.x,t.y-25,{item:{id:++uid,type:'book',c:P.cls,s:bkS(P.cls,0),count:1}})}log('☠ '+t.m.n+' yenildi! Hazine düştü. 4 dakika sonra yeniden uyanacak.','#ffd36a');float(t.x,t.y,'ZAFER','#ffd36a',true,5)}else log('☠ '+t.m.n+' başka savaşçılar tarafından yenildi. 4 dakika sonra yeniden uyanacak.','#cbbfa6')}
   addAlign(Math.max(1,Math.round(t.lvl/4))*(t.el?5:1));
- }else{stones.splice(stones.indexOf(t),1);sfx('stone');drop(t.x+(R()-.5)*30,t.y+18,{item:{id:++uid,type:'enr',count:ENRDROP()}});gainXP({lvl:t.lvl,xp:t.lvl*70+90});fx.push({k:'ring',x:t.x,y:t.y-40,t:0,d:.9,c:'255,110,170'});
+ }else{stones.splice(stones.indexOf(t),1);sfx('stone');gainXP({lvl:t.lvl,xp:t.lvl*70+90});fx.push({k:'ring',x:t.x,y:t.y-40,t:0,d:.9,c:'255,110,170'});
   drop(t.x,t.y,{gold:Math.round(t.lvl*25+R()*t.lvl*20)});
-  const so=MAP.stoneOnly;if(R()<.55)drop(t.x,t.y,{item:rollGear(t.lvl,1)});if(so&&R()<.45)drop(t.x,t.y,{item:rollGear(t.lvl,1)});
-  if(R()<(so?.45:.18))drop(t.x,t.y,{item:{id:++uid,type:'bean',count:1}});
-  drop(t.x,t.y,{item:{id:++uid,type:'shard',count:1+(R()<.4?1:0)}});if(R()<.35)drop(t.x,t.y,{item:{id:++uid,type:'ore',count:1}});if(R()<.08)drop(t.x,t.y,{item:{id:++uid,type:'seal',t:0,count:1}});if(0){const cs=Object.keys(CLS);drop(t.x-12,t.y,{item:Object.assign({id:++uid},(()=>{const c=R()<.7?P.cls:cs[(R()*cs.length)|0],bw=c==='asn'&&(c===P.cls&&isArch()?R()<.8:R()<.4);return spItem(75,c,0,bw,bw?(R()*3)|0:0)})())})}if(R()<(t.boss?1:t.el?.15:.03))drop(t.x+12,t.y,{item:{id:++uid,type:'ench',t:t.boss&&R()<.35?2:R()<.35?1:0,count:1}});
-  drop(t.x,t.y,{item:{id:++uid,type:'hp',count:2}});
-  const bk=()=>drop(t.x,t.y,{item:Object.assign({id:++uid},anyBook(true))});
-  const f=P.rate>1;bk();bk();if(R()<(f?.9:.7))bk();if(R()<(f?.6:.4))bk();if(R()<(f?.3:.15))bk();const cr=()=>drop(t.x,t.y,{item:{id:++uid,type:'crystal',count:1}});if(R()<(f?.8:.6))cr();if(R()<(f?.4:.25))cr();
-  metinDrop(t);if(R()<.4)drop(t.x-16,t.y+26,{item:tasRoll(t.lvl)});addAlign(15+t.lvl);log(metin(t).n+' yok edildi!','#f7a3c4');}
+  if(metinBos(t)){addAlign(15+t.lvl);metinDrop(t);return}
+  const mv=metinVerim(t)/100;
+  drop(t.x+(R()-.5)*30,t.y+18,{item:{id:++uid,type:'enr',count:ENRDROP()}});
+  /* Rose'un kendi malzemeleri: şansları drop verimiyle azalır */
+  const so=MAP.stoneOnly;if(R()<(so?.45:.18)*mv)drop(t.x,t.y,{item:{id:++uid,type:'bean',count:1}});
+  if(R()<mv)drop(t.x,t.y,{item:{id:++uid,type:'shard',count:1+(R()<.4?1:0)}});if(R()<.35*mv)drop(t.x,t.y,{item:{id:++uid,type:'ore',count:1}});if(R()<(t.el?.15:.03)*mv)drop(t.x+12,t.y,{item:{id:++uid,type:'ench',t:R()<.35?1:0,count:1}});
+  metinDrop(t);addAlign(15+t.lvl);}
 }
 /* canavar hasarı: güç çarpanı (normal, patron) ve savunmanın ne kadar yüksek olursa olsun geçiremeyeceği en düşük pay */
 const MOBD=1.65,BOSSD=1.3,MOBMIN=.27;
@@ -4658,7 +4762,7 @@ function hud(){calc();
  $('mpb').style.width=(100*P.mp/S.mmp)+'%';$('mpt').textContent=Math.floor(P.mp)+' / '+S.mmp;
  buffBar()
  const xn=need(P.lvl);const sn=P.lvl>=LVMAX;$('xpb').style.width=(sn?100:100*P.xp/xn)+'%';$('xpt').textContent=sn?'Son seviye':'TP %'+(100*P.xp/xn).toFixed(1);
- const t=P.target;if(t&&!t.gone&&!t.boss){$('tg').hidden=false;$('tgn').textContent='Sv.'+t.lvl+' '+(t.kind==='stone'?metin(t).n:(t.el?'Lider ':'')+t.m.n);$('tgn').style.color=dcol(t.lvl);$('tgb').style.width=(100*t.hp/t.maxhp)+'%';$('tgt').textContent=Math.max(0,Math.ceil(t.hp))+' / '+t.maxhp}else $('tg').hidden=true;
+ const t=P.target;if(t&&!t.gone&&!t.boss){$('tg').hidden=false;$('tgn').textContent='Sv.'+t.lvl+' '+(t.kind==='stone'?metin(t).n+' · '+(metinBos(t)?'eşya düşmez':'verim %'+Math.round(metinVerim(t))):(t.el?'Lider ':'')+t.m.n);$('tgn').style.color=dcol(t.lvl);$('tgb').style.width=(100*t.hp/t.maxhp)+'%';$('tgt').textContent=Math.max(0,Math.ceil(t.hp))+' / '+t.maxhp}else $('tg').hidden=true;
  skillBar.barlariGuncelle(P.hp,S.mhp,P.mp,S.mmp,100*P.xp/xn);
  skEls.forEach((el,i)=>{const s=SK[i];skillBar.bekleme(el,P.cds[i]||0,s.cd);el.classList.toggle('aura',!!(s.tg&&(P.sb|0)&s.tg)||P.cls==='war'&&(s.k==='bless'&&P.bless>0&&!!P.blessF||s.k==='rage'&&P.rage>0||s.k==='shield'&&P.shield>0));el.classList.toggle('low',!!(s.mp&&P.mp<s.mp)||((i===6||i===7)&&!countOf(i===6?'hp':'mp')));if(i===6||i===7)el.querySelector('.n').textContent=countOf(i===6?'hp':'mp')});
  const sb=$('sptb');sb.hidden=!P.spt;sb.textContent=P.spt;
@@ -5008,7 +5112,7 @@ function detail(it,eq){const mkv=eq==='mk';if(mkv)eq=false;const g=isGear(it);co
   if(own)h+=`<div class="st"><span>Becerin</span><span>${skLab(L)}${L>=SK_M&&L<SK_M+9?' · '+(P.bk[it.s]||0)+'/'+BOOKS+' kitap':''}</span></div>`;
   h+=`<p class="dim" style="font-size:12px">M1–M10 arası her seviye için ${BOOKS} kitap okunur.</p>`}
  if(it.type==='schest')h+=`<p>Yeni maceracılara verilen sandık. İçinden: 1. seviye set <b>+6</b> (silah, zırh, kask, kalkan, kolye, ayakkabı, bilezik), 50 Kırmızı İksir, 50 Mavi İksir, 10 Rüzgâr İksiri ve 10 Şimşek İksiri çıkar.</p>`;
- if(BPOT[it.type])h+=`<p>${BPOT[it.type].d}${BPOT[it.type].lv?' Gereken seviye: '+BPOT[it.type].lv+'.':''}</p>`;if(it.type==='kant')h+='<p>Sürgün Mağarası’nın giriş taşı; her girişte 1 adet harcanır. Sohan Dağı’ndaki bekçiye götür. Şeytan Kulesi’ni bitirince, Sv.70+ bosslardan ve bazen Sv.70+ Metin Taşlarından düşer.</p>';if(GQI[it.type])h+='<p>'+GQI[it.type]+'</p>';if(it.type==='kgk')h+='<p>Bu sunucudaki tüm karakterlerinin krallığını değiştirir. Loncadan ve gruptan ayrılmış olman gerekir.</p>';
+ if(BPOT[it.type])h+=`<p>${BPOT[it.type].d}${BPOT[it.type].lv?' Gereken seviye: '+BPOT[it.type].lv+'.':''}</p>`;if(it.type==='cesp')h+='<p>Çevrendeki en çok 15 yaratığı üstüne çeker. Sv.95+ Metin taşlarından düşer.</p>';if(it.type==='held')h+='<p class="dim">Sv.70, 85, 90 ve 95+ Metin taşlarından düşer.</p>';if(it.type==='kant')h+='<p>Sürgün Mağarası’nın giriş taşı; her girişte 1 adet harcanır. Sohan Dağı’ndaki bekçiye götür. Şeytan Kulesi’ni bitirince, Sv.70+ bosslardan ve bazen Sv.70+ Metin Taşlarından düşer.</p>';if(GQI[it.type])h+='<p>'+GQI[it.type]+'</p>';if(it.type==='kgk')h+='<p>Bu sunucudaki tüm karakterlerinin krallığını değiştirir. Loncadan ve gruptan ayrılmış olman gerekir.</p>';
  if(it.type==='dchest')h+=`<p>Kor Kanatlı Ejderha’dan ve Beran-Setaou’dan düşer. Açınca rastgele bir <b>Sv.80</b> eşya çıkar: silah, zırh, kask, kolye, ayakkabı ya da bilezik.</p>`;
  if(it.type==='enr')h+=`<p>Metin taşlarından düşer. Sol üstteki <b>⚡ Enerji</b> düğmesiyle açılan Enerji Atölyesi’nde binek, marka ve efsun nesnesi almak için kullanılır.</p>`;
  if(it.type==='dclaw'||it.type==='dscale')h+=`<p>Kor Kanatlı Ejderha’dan %${Math.round(DRDROP*100)} şansla düşer. Köy meydanındaki <b>Ejder Ocağı Ustası</b>, Sv.80 (Göksel) silah ve zırhı <b>5 Ejderha Pençesi + 5 Ejderha Pulu</b> ile Ejderha Ruhu kademesine yükseltir.</p>`;
@@ -5056,7 +5160,7 @@ function detail(it,eq){const mkv=eq==='mk';if(mkv)eq=false;const g=isGear(it);co
  if(it.type==='hp'||it.type==='mp'||it.type==='ring')h+=`<button class="btn" data-act="use">Kullan</button>`;
  if(it.type==='tas')h+=`<button class="btn" data-act="tsk">${TAS[it.t].w?'Kuşanılı silaha':'Kuşanılı zırha'} tak (%${TASC[tasP(it.plus)]})</button>`;
  if(it.type==='cfish')h+=`<button class="btn" data-act="use">Ye</button>`;
- if(it.type==='bean'||it.type==='kgk')h+=`<button class="btn" data-act="use">Kullan</button>`;if(it.type==='chest'||it.type==='schest'||it.type==='dchest'||it.type==='ochest'||it.type==='achest')h+=`<button class="btn" data-act="use">Sandığı aç</button>`;if(BPOT[it.type])h+=`<button class="btn" data-act="use">${BPOT[it.type].u?'Kullan':'İç'}</button>`;
+ if(it.type==='bean'||it.type==='kgk')h+=`<button class="btn" data-act="use">Kullan</button>`;if(it.type==='chest'||it.type==='schest'||it.type==='dchest'||it.type==='ochest'||it.type==='achest')h+=`<button class="btn" data-act="use">Sandığı aç</button>`;if(it.type==='cesp')h+='<button class="btn" data-act="use">Kullan</button>';if(BPOT[it.type])h+=`<button class="btn" data-act="use">${BPOT[it.type].u?'Kullan':'İç'}</button>`;
  if((it.type==='book'&&it.c===P.cls&&(it.b|0)===brOf(P.cls))||it.type==='crystal')h+=`<button class="btn" data-act="read">Oku</button>`;
  if(it.type!=='ring'&&!isEpx(it.type))h+=`<button class="btn" data-act="sell">Sat</button>`;h+='</div>';return h}
 const INVMAX=50,IPG=25;let ipg=0,figKey='';
@@ -5145,6 +5249,7 @@ if(a==='uneq'&&sel==='w'&&rodEq){const pv=P.rodPrev||{};const back=[];for(const 
   if(isBow(it)&&weapon2){if(inv.length>=INVMAX){log('Sol eldeki hançeri çıkarmak için envanterde yer yok.','#ff8a8a');return}inv.push(weapon2);log(itemName(weapon2)+' çantaya kondu: yay iki elle kullanılır.','#ffb36a');weapon2=null}
   if(GEAR[it.type]){const o=eqx[it.type];eqx[it.type]=it;if(o)inv[sel]=o;else inv.splice(sel,1)}else if(it.type==='weapon'){const o=weapon||rodEq;if(rodEq){rodEq=null;P.rodPrev=null;P.fish=null}weapon=it;if(o)inv[sel]=o;else inv.splice(sel,1)}else{const o=armor;armor=it;if(o)inv[sel]=o;else inv.splice(sel,1)}
   log(itemName(it)+' kuşanıldı.',TIERC[it.t]);calc();if(it.type==='weapon')buildSK();if(!inv[sel])sel=null}
+ if(a==='use'&&it.type==='cesp'){cesUse(it);return}
  if(a==='use'&&it.type==='kgk'){kgOpen();return}
  if(a==='use'&&(it.type==='ochest'||it.type==='achest')){sel=null;$('det').hidden=true;gqChest(it);return}
  if(a==='sell'&&isEpx(it.type)){log('Bu eşya satılamaz.','#ff8a8a');return}
