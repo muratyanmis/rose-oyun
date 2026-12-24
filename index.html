@@ -3747,7 +3747,7 @@ make3DIcons();
 function classSpec(cls,tier,glow,cape,blade,h2,wt,ag,w2,jm,wp,bw){const T=tier||0,cp=/Cape|Cloak/;
  const base={look:cls,wp:wp|0,tier:T,glow,cape,blade,at:T,ag:!!ag,wt:wt|0,w2:w2||null,wn:cls==='war'?[[h2?'2H_Sword':'1H_Sword',h2===2?'spear':h2?'gsword':'sword']]:cls==='asn'?(bw?[['Knife',BKK[(bw|0)>1?(bw|0)-1:0]]]:[['Knife',jm?'katar':'dagger'],['Knife_Offhand','dagger',2]]):cls==='mag'?[['2H_Staff','saber']]:null,atk:cls==='war'&&h2?(h2===2?['2H_Melee_Attack_Chop','2H_Melee_Attack_Spin']:['2H_Melee_Attack_Chop']):ATK[cls]};
  if(cls==='war'&&h2)return Object.assign(base,{name:'Knight',show:n=>!/Offhand|Badge_Shield|Rectangle_Shield|Spike_Shield|Round_Shield|^1H_Sword/.test(n)&&!/Helmet/.test(n)&&(T>=2&&T<5||!cp.test(n))});
- if(cls==='war')return Object.assign(base,{name:'Knight',show:n=>!/Offhand|Rectangle_Shield|Spike_Shield|Round_Shield|2H_Sword/.test(n)&&!/Helmet/.test(n)&&(T>=2&&T<5||!cp.test(n))});
+ if(cls==='war')return Object.assign(base,{name:'Knight',show:n=>!/Offhand|Badge_Shield|Rectangle_Shield|Spike_Shield|Round_Shield|2H_Sword/.test(n)&&!/Helmet/.test(n)&&(T>=2&&T<5||!cp.test(n))});
  if(cls==='asn')return Object.assign(base,{name:'Rogue',show:n=>!/Crossbow|Throwable/.test(n)&&!(bw&&/Knife_Offhand/.test(n))&&(T>=2&&T<5||!cp.test(n))});
  if(cls==='mag')return Object.assign(base,{name:'Mage',show:n=>!/Wand|Spellbook|Mage_Hat/.test(n)&&(T>=2&&T<5||!cp.test(n))});
  return Object.assign(base,{name:'Rogue',show:n=>!/Crossbow|Throwable|Knife/.test(n)&&(T>=2&&T<5||!cp.test(n)),extra:'fan'})}
