@@ -40,6 +40,7 @@ export class Metin2Network{
  loncaExpBagisla(){this.gonder('loncaExpBagisla')}
  loncaSavasiIlanEt(hedefLoncaAd){this.gonder('loncaSavasiIlanEt',{hedefLoncaAd})}
  zindanaGir(zindanTuru){this.gonder('zindanaGir',{zindanTuru})}
+ zindanHedefineVur(){this.gonder('zindanHedefineVur')}
  zindandanCik(){this.gonder('zindandanCik')}
  sohbetGonder(m){this.gonder('sohbetGonder',m)}
  eventleriDinle(){const s=this.socket,o=this.oyun,oda=v=>{this.benimId=v.benimId;this.benimVerim=v.benimVerim;o.sahneyiBaslat(v.benimVerim,v.oyuncular,v.aktifMetinler,v.yerdekiEsyalar,v)};
@@ -59,5 +60,5 @@ export class Metin2Network{
   s.on('sohbetMesaji',v=>o.sohbetEkle(v.tip,v.gonderen,v.mesaj));s.on('uyariMesaji',m=>o.uyari(m));
   s.on('basmaSonucu',v=>o.sistem.basmaSonucu(v));s.on('pazarKuruldu',v=>o.pazarEkle(v));s.on('pazarGuncellendi',v=>o.pazarEkle(v));s.on('pazarKapandi',v=>o.pazarSil(v.pazarId));s.on('loncaBilgisiGuncelle',v=>o.sistem.loncaGeldi(v));s.on('loncaDavetiGeldi',v=>o.sistem.soru('Lonca daveti',`${v.kimdenAd} seni [${v.loncaAd}] loncasına davet etti.`,()=>this.gonder('loncaDavetKabul',{loncaAd:v.loncaAd})));
   s.on('loncaSavasiTeklifi',v=>o.sistem.soru('Lonca savaşı',`[${v.ilanEdenLonca}] lideri ${v.liderAd} loncana savaş ilan etti. Çevrimiçi üyelerin arenaya ışınlanacak.`,()=>this.gonder('loncaSavasiKabul',{ilanEdenLonca:v.ilanEdenLonca})));s.on('loncaSavasiBasladi',v=>{o.savasDurum(v);o.uyari('Lonca savaşı başladı! İlk 100 puan kazanır.',4000)});s.on('loncaSavasSkorGuncelle',v=>o.savasDurum(v));s.on('loncaSavasiBitti',v=>{o.savasDurum(null);o.uyari(v.kazanan?`[${v.kazanan}] savaşı kazandı!`:'Savaş berabere bitti.',5000)});
-  s.on('zindanAsamaGecti',v=>o.uyari(v.mesaj,4500));s.on('zindanDurum',v=>o.zindanDurum(v))}
+  s.on('zindanBasladi',v=>o.zindanSahnesiKur(v));s.on('zindanHedefHasar',v=>o.zindanHedefGuncelle(v));s.on('zindanAsamaGecti',v=>o.zindanBossDogur(v));s.on('zindanBitti',v=>o.zindaniKapat(v.mesaj,v.yeniPos));s.on('zindanDurum',v=>o.zindanDurum(v))}
 }

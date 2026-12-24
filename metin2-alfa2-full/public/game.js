@@ -150,6 +150,10 @@ export class Metin2Istemci{
  sohbetEkle(tip,g,m){const K=$('sohbetGecmisi'),alt=K.scrollHeight-K.scrollTop-K.clientHeight<30;K.append(el('div',{class:'msg-'+tip},(g?g+': ':'')+m));while(K.childElementCount>80)K.firstChild.remove();if(alt)K.scrollTop=K.scrollHeight}
  uyari(m,s=2600){const b=$('bildirim');b.textContent=m;b.style.opacity=1;clearTimeout(this.uT);this.uT=setTimeout(()=>b.style.opacity=0,s)}
  savasDurum(z){this.savas=z;$('loncaSavasSkorBar').hidden=!z;if(z){$('savasLonca1').textContent=z.lonca1+': '+z.skor1;$('savasLonca2').textContent=z.lonca2+': '+z.skor2}}
+ zindanHedefGuncelle(h){$('zindanCan').hidden=!h||h.hp<=0;if(!h)return;$('zindanCanBar').style.width=kis(h.hp/h.maxHp*100,0,100)+'%';$('zindanCanYazi').textContent=N(h.hp)+' / '+N(h.maxHp)}
+ zindanSahnesiKur(v){this.zindanHedefGuncelle(v.hedef);this.uyari(v.ad,3500)}
+ zindanBossDogur(v){this.zindanHedefGuncelle(v.hedef);this.uyari(v.mesaj,4500);const h=v.hedef;if(h&&h.tip==='BOSS'){this.sars=.5;this.ses.metinKirildi();this.ekFx(SUTUN,'#ff2a2a',1.4,(k,q)=>{q.position.set(h.x,0,h.z);q.scale.set(2.6*(1-k*.6),12,2.6*(1-k*.6))},.6);this.halka(h.x,h.z,9,'#ff2a2a',1.2)}else this.ses.seviyeSesi()}
+ zindaniKapat(mesaj){this.zindanHedefGuncelle(null);this.uyari(mesaj,3500);this.sohbetEkle('sistem','Zindan',mesaj)}
  zindanDurum(z){const K=$('zindanUstBilgi');this.zindan=z;K.hidden=!z;if(z){z.son=performance.now()+z.sure*1000}}
  otoAvDegistir(){this.otoAvAktif=!this.otoAvAktif;$('otoAvBtn').textContent='Oto-Av: '+(this.otoAvAktif?'AÇIK':'KAPALI');$('otoAvBtn').classList.toggle('aktif',this.otoAvAktif)}
  pvpModuDegistir(){const v=this.net.benimVerim;if(v)this.net.pvpModuDegistir(v.pvpModu==='BARIS'?'SERBEST':'BARIS')}
