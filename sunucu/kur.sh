@@ -36,7 +36,7 @@ acl_file /etc/mosquitto/rose.acl
 listener 18830 127.0.0.1
 allow_anonymous true
 acl_file /etc/mosquitto/rose.acl
-message_size_limit 65536
+max_packet_size 65536
 max_queued_messages 2000
 autosave_interval 300
 A
@@ -46,11 +46,13 @@ cat > /etc/nginx/conf.d/rose-ortak.conf <<'A'
 map $http_upgrade $rose_baglanti { default upgrade; '' close; }
 limit_conn_zone $binary_remote_addr zone=rose_ip:10m;
 A
-S=/etc/nginx/sites-available/rose
+S=/etc/nginx/sites-available/rose; ALTI=""
+# IPv6 kapalı makinede nginx'in hazır sayfası açılışı engeller
+if [ -e /proc/net/if_inet6 ]; then ALTI="listen [::]:80;"; elif [ -f /etc/nginx/sites-available/default ]; then sed -i 's/^\(\s*\)listen \[::\]/\1# listen [::]/' /etc/nginx/sites-available/default; fi
 # certbot'un eklediği HTTPS ayarını ezmemek için dosya yalnızca adres değişince yeniden yazılır
 if ! grep -qs "server_name $ADRES;" $S; then cat > $S <<A
 server {
-    listen 80;
+    listen 80; $ALTI
     server_name $ADRES;
     root $KOK;
     index index.html;
@@ -63,7 +65,7 @@ server {
         image/jpeg jpg jpeg; image/webp webp; image/svg+xml svg; text/plain txt;
     }
     charset utf-8;
-    charset_types text/html text/css text/javascript application/json text/plain;
+    charset_types text/css text/javascript application/json text/plain;
     location ~ ^/(\.|sunucu/|metin2-alfa2-full/|README) { return 404; }
     location = /mqtt {
         proxy_pass http://127.0.0.1:9001;
