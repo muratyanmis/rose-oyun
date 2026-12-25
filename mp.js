@@ -4,7 +4,9 @@
    arayüzünü kullandığı için aynı arayüz burada taklit edilir. */
 (()=>{'use strict';
 const qs=new URLSearchParams(location.search);
-const URLS=[qs.get('mq')||'wss://broker.emqx.io:8084/mqtt'];
+/* GitHub Pages'te genel sunucu, kendi sunucumuzda (sunucu/kur.sh) aynı adresteki /mqtt kullanılır */
+const GENEL=/(^|\.)github\.io$/.test(location.hostname)||!/^https?:$/.test(location.protocol);
+const URLS=[qs.get('mq')||(GENEL?'wss://broker.emqx.io:8084/mqtt':location.protocol.replace('http','ws')+'//'+location.host+'/mqtt')];
 const NS='rose-oyun/w1/';
 const rid=()=>Math.random().toString(36).slice(2,10)+Math.random().toString(36).slice(2,6);
 let UID=null;try{UID=localStorage.getItem('rose-web-uid');if(!UID){UID='w'+rid();localStorage.setItem('rose-web-uid',UID)}}catch(_){UID='w'+rid()}
