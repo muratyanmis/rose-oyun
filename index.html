@@ -367,6 +367,7 @@ body:not(.touch) .kexp{display:block;position:absolute;left:34px;right:34px;bott
  repeating-linear-gradient(90deg,transparent 0 6px,#7a6a58 6px 9px,transparent 9px 18px,#7a6a58 18px 21px,transparent 21px 30px),linear-gradient(#2a221c,#120d0a);background-size:30px 14px,100% 100%;background-position:0 16px,0 0;background-repeat:repeat-x,no-repeat}
 .ver{position:fixed;left:10px;bottom:52px;z-index:13;font-size:12px;color:#998f7f;pointer-events:none}
 #bye{text-align:center;color:#f3e9d2;font-size:16px}
+#tasi{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:12px;background:rgba(6,2,2,.72)}#tasi[hidden],#tasig[hidden]{display:none}#tasik{width:100%;box-sizing:border-box;resize:none;font:16px/1.3 monospace;word-break:break-all;background:#0c0504;color:var(--ink);border:1px solid #8f6d30;border-radius:6px;padding:8px;user-select:text;-webkit-user-select:text}#tasig{display:block;margin-bottom:10px;text-decoration:none}
 #gmlog{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:12px;background:rgba(6,2,2,.72);backdrop-filter:blur(4px)}#gmlog[hidden]{display:none}
 .gmlb{width:min(380px,94vw);max-height:96vh;overflow:auto;background:linear-gradient(#2a0e0c,#140806);border:1px solid var(--gold);border-radius:10px;box-shadow:0 0 0 4px rgba(217,180,90,.12),0 18px 60px #000;padding:20px 22px 14px;text-align:center;color:var(--ink)}
 .gmcr{width:64px;height:74px;filter:drop-shadow(0 4px 10px rgba(240,106,152,.35))}.gmlb h2{font:800 24px 'Cinzel',serif;color:var(--gold2);margin:6px 0 2px;letter-spacing:.04em}.gmls{margin:0 0 14px;color:#cbbfa6;font-size:14px}
@@ -823,7 +824,7 @@ body.touch #atsk{bottom:30px}
     <div class="scols">
       <div id="slist" role="listbox" aria-label="Sunucular"></div>
       <div><div id="clist" role="listbox" aria-label="Kanallar"></div>
-        <div class="sbtns"><button class="btn go" id="sgo">Bağlan</button><button class="btn" id="sexit">Çıkış</button><button class="btn" id="sportal">← Portal</button></div></div>
+        <div class="sbtns"><button class="btn go" id="sgo">Bağlan</button><button class="btn" id="sexit">Çıkış</button><button class="btn" id="sportal">← Portal</button><button class="btn" id="stasi">Kaydımı Taşı</button></div></div>
     </div>
     <div id="srvinfo"></div>
   </div>
@@ -845,6 +846,10 @@ body.touch #atsk{bottom:30px}
   <div id="cbtns"><button class="btn go" id="cplay">Başla</button><button class="btn" id="cnew">Oluştur</button><button class="btn" id="cdelb">Sil</button><button class="btn gr" id="ckch" hidden>Krallık Değiştir</button><button class="btn gr" id="chelpb">Nasıl Oynanır</button><button class="btn gr" id="cbk">Geri</button></div>
 </div>
 <div id="chelp" class="panel win" hidden><h2>Nasıl Oynanır <button class="x" id="chelpx" aria-label="Kapat">×</button></h2><div id="chelpb2"></div></div>
+<div id="tasi" hidden role="dialog" aria-modal="true" aria-labelledby="tasih"><div class="gmlb"><h2 id="tasih">Kaydımı Taşı</h2><p class="gmls" id="tasis"></p>
+  <textarea id="tasik" rows="4" aria-label="Taşıma kodu" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><p class="gmle" id="tasie" role="status"></p>
+  <a class="btn go" id="tasig" hidden>Yeni adreste aç</a><div class="gmlbt"><button type="button" class="btn gr" id="tasix">Kapat</button><button type="button" class="btn go" id="tasio"></button></div>
+  <small class="gmln" id="tasin"></small></div></div>
 <div id="cdel" hidden><div class="panel"><p id="cdeltx"></p><div class="acts" style="justify-content:center"><button class="btn" id="cdelyes" style="background:linear-gradient(#b31d1d,#5a0909)">Evet, sil</button><button class="btn" id="cdelno">Vazgeç</button></div></div></div>
 <div id="title" hidden>
   <div class="box">
@@ -5616,6 +5621,44 @@ $('chelpb').onclick=()=>{$('chelp').hidden=false};$('chelpx').onclick=()=>{$('ch
 $('cbk').onclick=()=>{hideCsel();showSrv()};
 $('chelpb2').appendChild(document.querySelector('#title .help'));
 $('sexit').onclick=()=>{$('sbox').hidden=true;$('bye').hidden=false};
+/* ---------- kaydımı taşı: eski adreste (github.io) kod verir, yeni adreste kodu alır ----------
+   YENI: yeni sunucunun adresi ('https://alanadi.com/'). Boşken yalnızca kod kopyalanır, doluysa tek dokunuşluk bağlantı da çıkar. */
+const TASI={YENI:'',eski:/(^|\.)github\.io$/.test(location.hostname),MAX:6e5,LOG:'rose-tasi'};
+const tasOku=k=>{try{return localStorage.getItem(k)}catch(_){return null}},tasJs=t=>{try{const o=JSON.parse(t);return o&&typeof o==='object'?o:null}catch(_){return null}};
+/* kod başka birinden de gelebilir: yazıların içine sayfa kodu gizlenemesin */
+const tasTemiz=(v,d=0)=>{if(typeof v==='string')return v.replace(/[<>"`&]/g,'').slice(0,4000);if(v===null||typeof v==='number'||typeof v==='boolean')return v;if(typeof v!=='object'||d>12)return null;
+ if(Array.isArray(v))return v.map(x=>tasTemiz(x,d+1));const o={};for(const k of Object.keys(v))if(k!=='__proto__'&&!/[<>"`&]/.test(k))o[k]=tasTemiz(v[k],d+1);return o};
+const tasAkis=async(b,A)=>new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new A('deflate'))).arrayBuffer());
+async function tasiKod(){const c=[],kr={};for(let sv=0;sv<SRV.length;sv++){for(let i=0;i<SLOTS;i++){const d=slotData(sv,i);if(d)c.push([SRV[sv].id,i,d])}const k=tasOku(kKey(sv));if(KING[k])kr[SRV[sv].id]=k}
+ if(!c.length)return null;const x={};for(const k of ['rose-ayar','rose-gwc','maymun-zindani-v1','seytan-kulesi-v1']){const o=tasJs(tasOku(k));if(o)x[k]=o}
+ const ham=new TextEncoder().encode(JSON.stringify({v:1,u:epUid(),c,kr,x,ep:tasJs(tasOku(EPK)),ban:+tasOku('rose-ban')||0}));let t='R',b=ham;if(window.CompressionStream)try{b=await tasAkis(ham,CompressionStream);t='Z'}catch(_){}
+ let q='';for(let i=0;i<b.length;i+=8192)q+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return {n:c.length,kod:'ROSE'+t+'1.'+b64u(btoa(q))+'.'}}
+async function tasiCoz(raw){const m=/^ROSE([RZ])1\.([A-Za-z0-9_-]+)\.$/.exec(String(raw||'').replace(/\s+/g,''));if(!m||m[2].length>TASI.MAX)throw new Error('Kod eksik ya da yanlış. Eski adreste "Kodu Kopyala"ya basıp tamamını yapıştır.');
+ if(m[1]==='Z'&&!window.DecompressionStream)throw new Error('Bu tarayıcı kodu açamıyor. Tarayıcını güncelleyip tekrar dene.');
+ let o=null;try{let b=Uint8Array.from(atob(b64n(m[2])),c=>c.charCodeAt(0));if(m[1]==='Z')b=await tasAkis(b,DecompressionStream);o=tasTemiz(JSON.parse(new TextDecoder().decode(b)))}catch(_){}
+ if(!o||o.v!==1||!Array.isArray(o.c)||!o.c.length)throw new Error('Kod bozuk. Eski adresten yeniden kopyala.');return o}
+/* var olan karakterin üstüne yazmaz; aynı karakter bu cihazda ikinci kez alınamaz */
+function tasiYaz(o){const u=typeof o.u==='string'&&/^[a-z0-9]{4,40}$/i.test(o.u)?o.u:'',yeni=!SRV.some((_,sv)=>srvCharCount(sv)),L0=tasJs(tasOku(TASI.LOG)),L=Array.isArray(L0)?L0:[],al=[],var_=[],dolu=[],W=[];
+ for(const e of o.c){if(!Array.isArray(e))continue;const sv=SRV.findIndex(s=>s.id===e[0]),d=e[2];if(sv<0||!d||!d.p||!CLS[d.p.cls]||typeof d.p.name!=='string'||!d.p.name)continue;const ad=d.p.name=d.p.name.slice(0,14),iz=u+':'+SRV[sv].id+':'+ad.toLowerCase();
+  if(L.includes(iz)||[...Array(SLOTS).keys()].some(i=>{const q=slotData(sv,i);return q&&String(q.p.name).toLowerCase()===ad.toLowerCase()})){var_.push(ad);continue}
+  const bos=i=>i>=0&&i<SLOTS&&!slotData(sv,i)&&!W.some(w=>w[0]===slotKey(sv,i)),y=bos(e[1]|0)?e[1]|0:[...Array(SLOTS).keys()].find(bos);if(y==null){dolu.push(ad);continue}
+  W.push([slotKey(sv,y),JSON.stringify(d)]);if(!kingOf(sv)&&KING[d.p.king]&&!W.some(w=>w[0]===kKey(sv)))W.push([kKey(sv),o.kr&&KING[o.kr[SRV[sv].id]]?o.kr[SRV[sv].id]:d.p.king]);L.push(iz);al.push(ad)}
+ if(al.length){W.push([TASI.LOG,JSON.stringify(L)]);
+  if(yeni){if(u)W.push(['rose-web-uid',u]);if(o.ep&&typeof o.ep==='object'&&!tasOku(EPK))W.push([EPK,JSON.stringify(o.ep)])}
+  for(const k of ['rose-ayar','rose-gwc','maymun-zindani-v1','seytan-kulesi-v1'])if(o.x&&o.x[k]&&typeof o.x[k]==='object'&&!tasOku(k))W.push([k,JSON.stringify(o.x[k])]);
+  if(+o.ban>Date.now()&&+o.ban>(+tasOku('rose-ban')||0))W.push(['rose-ban',String(+o.ban)]);
+  const geri=W.map(([k])=>[k,tasOku(k)]);try{for(const [k,v] of W)localStorage.setItem(k,v)}catch(_){for(const [k,v] of geri)try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}throw new Error('Tarayıcı kaydı saklayamadı (yer yok ya da gizli sekme). Hiçbir şey değişmedi.')}}
+ return {al,var_,dolu}}
+let tasB=false;const tasDe=(t,ok)=>{$('tasie').style.color=ok?'#8fe08f':'';$('tasie').textContent=t};
+async function tasiAc(kod){const E=TASI.eski;$('tasi').hidden=false;tasDe('');$('tasig').hidden=true;$('tasik').readOnly=E;$('tasik').value=kod||'';$('tasio').disabled=false;$('tasio').textContent=E?'Kodu Kopyala':'Kaydımı Al';
+ $('tasis').textContent=E?'Bu cihazdaki bütün karakterlerini, eşyalarını ve EP bakiyeni yeni adrese taşır. Kodu kopyala, yeni adreste sunucu seçme ekranındaki "Kaydımı Taşı"ya basıp yapıştır.':'Eski adresten kopyaladığın kodu buraya yapıştır. Buradaki karakterlerin silinmez.';
+ $('tasin').textContent=E?'Kodu kimseye verme: içinde karakterlerin ve oyuncu kimliğin var. Buradaki kaydın silinmez.':'Yalnızca kendi kodunu kullan.';
+ if(!E)return;$('tasio').disabled=true;const k=await tasiKod().catch(()=>null);if(!k){tasDe('Bu cihazda taşınacak karakter yok.');return}$('tasik').value=k.kod;$('tasio').disabled=false;tasDe(k.n+' karakter hazır.',1);if(TASI.YENI){$('tasig').href=TASI.YENI+'#tasi='+k.kod;$('tasig').hidden=false}}
+$('stasi').onclick=()=>tasiAc();$('tasix').onclick=()=>{$('tasi').hidden=true;$('tasik').value=''};$('tasi').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape')$('tasix').click()});
+$('tasio').onclick=async()=>{const T_=$('tasik');if(TASI.eski){let ok=false;try{await navigator.clipboard.writeText(T_.value);ok=true}catch(_){T_.focus();T_.select();T_.setSelectionRange(0,T_.value.length);try{ok=document.execCommand('copy')}catch(e){}}tasDe(ok?'Kopyalandı. Şimdi yeni adreste yapıştır.':'Kopyalanamadı. Koda basılı tutup "Tümünü seç" ve "Kopyala" de.',ok);return}
+ if(tasB)return;tasB=true;$('tasio').disabled=true;try{const o=await tasiCoz(T_.value);if(running)throw new Error('Önce oyundan çıkıp sunucu seçme ekranına dön.');const R=tasiYaz(o);const ek=(R.var_.length?' Zaten alınmış: '+R.var_.join(', ')+'.':'')+(R.dolu.length?' Yuva olmadığı için alınamadı: '+R.dolu.join(', ')+'.':'');
+  if(!R.al.length)throw new Error((ek||'Kodda alınacak karakter yok.').trim());T_.value='';tasDe('Taşındı: '+R.al.join(', ')+'.'+ek,1);setTimeout(()=>location.reload(),ek?5000:1800)}catch(e){tasDe(e.message);tasB=false;$('tasio').disabled=false}};
+if(!TASI.eski&&location.hash.startsWith('#tasi=')){const k=location.hash.slice(6);history.replaceState(null,'',location.pathname+location.search);tasiAc(k)}
 $('sback').onclick=()=>{$('sbox').hidden=false;$('bye').hidden=true};
 $('tsrv').onclick=showSrv;
 $('pname').addEventListener('keydown',e=>{if(e.key==='Enter')$('cgo').click()});
