@@ -367,6 +367,7 @@ body:not(.touch) .kexp{display:block;position:absolute;left:34px;right:34px;bott
  repeating-linear-gradient(90deg,transparent 0 6px,#7a6a58 6px 9px,transparent 9px 18px,#7a6a58 18px 21px,transparent 21px 30px),linear-gradient(#2a221c,#120d0a);background-size:30px 14px,100% 100%;background-position:0 16px,0 0;background-repeat:repeat-x,no-repeat}
 .ver{position:fixed;left:10px;bottom:52px;z-index:13;font-size:12px;color:#998f7f;pointer-events:none}
 #bye{text-align:center;color:#f3e9d2;font-size:16px}
+.esr{display:flex;gap:6px}.sbtns .esr .btn{flex:1;font-size:13px;padding:4px 4px}#esd{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:12px;background:rgba(6,2,2,.72)}#esd[hidden],#esd [hidden]{display:none}#esd input{width:100%;box-sizing:border-box;text-align:center;font:700 16px/1.4 monospace;background:#0c0504;color:var(--ink);border:1px solid #8f6d30;border-radius:6px;padding:10px 4px;margin-bottom:8px;user-select:text;-webkit-user-select:text}#esd .btn{width:100%;min-height:42px;font-family:'Cinzel',serif;font-size:15px;margin-bottom:8px}#esd .btn.go{background:linear-gradient(#a3262a,#5a0c0c)}#esd .btn.gr{background:linear-gradient(#6a6a66,#3c3c3a);border-color:#9a9a92}
 #tasi{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:12px;background:rgba(6,2,2,.72)}#tasi[hidden],#tasig[hidden]{display:none}#tasik{width:100%;box-sizing:border-box;resize:none;font:16px/1.3 monospace;word-break:break-all;background:#0c0504;color:var(--ink);border:1px solid #8f6d30;border-radius:6px;padding:8px;user-select:text;-webkit-user-select:text}#tasig{display:block;margin-bottom:10px;text-decoration:none}
 #gmlog{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:12px;background:rgba(6,2,2,.72);backdrop-filter:blur(4px)}#gmlog[hidden]{display:none}
 .gmlb{width:min(380px,94vw);max-height:96vh;overflow:auto;background:linear-gradient(#2a0e0c,#140806);border:1px solid var(--gold);border-radius:10px;box-shadow:0 0 0 4px rgba(217,180,90,.12),0 18px 60px #000;padding:20px 22px 14px;text-align:center;color:var(--ink)}
@@ -824,7 +825,7 @@ body.touch #atsk{bottom:30px}
     <div class="scols">
       <div id="slist" role="listbox" aria-label="Sunucular"></div>
       <div><div id="clist" role="listbox" aria-label="Kanallar"></div>
-        <div class="sbtns"><button class="btn go" id="sgo">Bağlan</button><button class="btn" id="sexit">Çıkış</button><button class="btn" id="sportal">← Portal</button><button class="btn" id="stasi">Kaydımı Taşı</button></div></div>
+        <div class="sbtns"><button class="btn go" id="sgo">Bağlan</button><button class="btn" id="sexit">Çıkış</button><button class="btn" id="sportal">← Portal</button><div class="esr"><button class="btn" id="sesle">Cihaz Eşle</button><button class="btn" id="stasi">Kaydımı Taşı</button></div></div></div>
     </div>
     <div id="srvinfo"></div>
   </div>
@@ -846,10 +847,15 @@ body.touch #atsk{bottom:30px}
   <div id="cbtns"><button class="btn go" id="cplay">Başla</button><button class="btn" id="cnew">Oluştur</button><button class="btn" id="cdelb">Sil</button><button class="btn gr" id="ckch" hidden>Krallık Değiştir</button><button class="btn gr" id="chelpb">Nasıl Oynanır</button><button class="btn gr" id="cbk">Geri</button></div>
 </div>
 <div id="chelp" class="panel win" hidden><h2>Nasıl Oynanır <button class="x" id="chelpx" aria-label="Kapat">×</button></h2><div id="chelpb2"></div></div>
+<div id="esd" hidden role="dialog" aria-modal="true" aria-labelledby="esh"><div class="gmlb"><h2 id="esh">Cihaz Eşle</h2><p class="gmls" id="ess"></p>
+  <div id="esyok"><button type="button" class="btn go" id="esyap">Bu cihazın kodunu göster</button><input id="esin" aria-label="Diğer cihazın kodu" placeholder="Diğer cihazın kodu" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40"><button type="button" class="btn go" id="esgir">Kodla eşle</button></div>
+  <div id="esvar"><input id="eskod" readonly aria-label="Eşleme kodu"><button type="button" class="btn go" id="eskop">Kodu Kopyala</button><button type="button" class="btn gr" id="essil">Eşlemeyi Kaldır</button></div>
+  <p class="gmle" id="ese" role="status"></p><button type="button" class="btn gr" id="esx">Kapat</button><small class="gmln">Kodu kimseye verme: bu kodu bilen karakterlerinle oynayabilir.</small></div></div>
 <div id="tasi" hidden role="dialog" aria-modal="true" aria-labelledby="tasih"><div class="gmlb"><h2 id="tasih">Kaydımı Taşı</h2><p class="gmls" id="tasis"></p>
   <textarea id="tasik" rows="4" aria-label="Taşıma kodu" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><p class="gmle" id="tasie" role="status"></p>
   <a class="btn go" id="tasig" hidden>Yeni adreste aç</a><div class="gmlbt"><button type="button" class="btn gr" id="tasix">Kapat</button><button type="button" class="btn go" id="tasio"></button></div>
   <small class="gmln" id="tasin"></small></div></div>
+<div id="esat" hidden role="alertdialog" aria-modal="true" style="position:fixed;inset:0;z-index:60;background:rgba(6,2,2,.85)"><div style="height:100%;display:grid;place-items:center;padding:12px"><div class="gmlb"><h2>Başka cihazda açıldı</h2><p class="gmls">Karakterlerinle başka bir cihazdan oyuna girildi. Burada devam etmek istersen yeniden bağlan.</p><div class="gmlbt"><button type="button" class="btn go" onclick="location.reload()">Yeniden bağlan</button></div></div></div></div>
 <div id="cdel" hidden><div class="panel"><p id="cdeltx"></p><div class="acts" style="justify-content:center"><button class="btn" id="cdelyes" style="background:linear-gradient(#b31d1d,#5a0909)">Evet, sil</button><button class="btn" id="cdelno">Vazgeç</button></div></div></div>
 <div id="title" hidden>
   <div class="box">
@@ -5506,7 +5512,7 @@ function renderSrv(){$('slist').innerHTML=SRV.map((v,i)=>{const sp=srvHasSave(i)
  $('srvinfo').textContent=SRV[srvSel].d+' Aynı sunucu ve kanaldaki oyuncular birbirini görür; arkadaşlarınla aynı kanalı seç.'}
 function eqFix(){if(noShld(P.cls)&&eqx.shld){inv.push(eqx.shld);eqx.shld=null}if(weapon2&&(P.cls!=='asn'||wcls(weapon2)!=='asn')){inv.push(weapon2);weapon2=null}}
 function makeSave(){return {v:3,roster:roster.map(r=>({name:r.name,cls:r.cls,king:r.king,lvl:r.lvl,k:r.k,d:r.d})),p:{king:P.king,rate:P.rate,kills:P.kills,deaths:P.deaths,pvp:P.pvp,ap:P.ap,cls:P.cls,name:P.name,lvl:P.lvl,xp:P.xp,gold:P.gold+(TR.esc?TR.esc.g:0),str:P.str,vit:P.vit,dex:P.dex,int:P.int,pts:P.pts,al:P.al,pt:Math.round(P.pt||0),fc:P.fc||0,fbest:P.fbest||0,fb:P.fb||{},mount:!!P.mount,map:MAP.solo?'v_'+P.king:MAPID,war:P.war||null,vicT:Math.round(P.vicT||0),skl:P.skl,bdy:2,sfa:1,spt:P.spt,bk:P.bk,br:P.br==null?null:P.br|0,align:P.align,mkq:P.mkq||[],mnts:P.mnts||['horse'],mntx:P.mntx||{},mt:P.mt||'horse',cos:P.cos||{},cosk:P.cosk||null,tcam:P.tcam||0,gq:P.gq,atl:P.atl|0,asv:P.asv|0,ats:P.ats|0,...Object.fromEntries(BUFK.map(k=>[BPOT[k].k,Math.round(P[BPOT[k].k]||0)])),sko:skOrd(),hp:P.hp,mp:P.mp,x:MAP.solo?CX:P.x,y:MAP.solo?CY+80:P.y},w:weapon,a:armor,r:rodEq,w2:weapon2,x:eqx,inv:TR.esc?inv.concat(TR.esc.it):inv,uid}}
-function save(){if(!running)return;try{localStorage.setItem(KEY,JSON.stringify(makeSave()))}catch(e){}rkSync()}
+function save(){if(!running||ES.dur)return;try{localStorage.setItem(KEY,JSON.stringify(makeSave()))}catch(e){}rkSync();esTara();esGonder()}
 /* yenilenen yollar (Beden, Şifa · altı beceri): eski kayıttaki seviyeler ve kitaplar benzer beceriye geçer; M[eski]=yeni */
 function brConv(d,c,br,M){if(Array.isArray(d.inv))for(const x of d.inv)if(x&&x.type==='book'&&x.c===c&&(x.b|0)===br&&M[x.s]!=null)x.s=M[x.s];
  if(P.cls!==c||P.br!==br)return;const a=P.skl.slice(),b=P.bk.slice(),any=a.some(v=>v>0);P.skl=[any?1:0,0,0,0,0,0];P.bk=[0,0,0,0,0,0];M.forEach((n,o)=>{P.skl[n]=a[o]|0;P.bk[n]=b[o]|0});P.sko=null;if(any)setTimeout(()=>log('⚔ '+CLS[c].br[br].n+' yenilendi: altı yeni beceri! Eski seviyelerin ve kitapların yeni becerilere aktarıldı.','#ffd36a'),1800)}
@@ -5517,7 +5523,7 @@ function newGame(cls,name,king,rate){cls=CLS[cls]?cls:'war';Object.assign(P,{mkq
  weapon=null;weapon2=null;armor=null;rodEq=null;P.pspd=0;P.pasp=0;for(const mk of BUFK)P[BPOT[mk].k]=0;P.mnts=['horse'];P.mt='horse';P.mntx={};P.cos={};P.cosk=null;P.tcam=0;P.gq=gqSan();P.asv=1;P.ats=0;P.atl=1;P.map='v_'+P.king;P.x=CX;P.y=CY+80;eqx={helm:null,shld:null,neck:null,boot:null,brc:null,ear:null};inv=[{id:9,type:'ring',t:0},{id:3,type:'schest',count:1}];uid=10;
  if(P.rate===5){P.lvl=15;P.pts=42;P.spt=14;P.gold=20000;inv=[{id:13,type:'ring',t:0},{id:3,type:'schest',count:1},{id:5,type:'shard',count:5},{id:11,type:'ore',count:2},{id:12,type:'seal',t:0,count:2}]}
  genRoster();mobs=mobs.filter(m=>m.type!=='rival');calc();P.hp=S.mhp;P.mp=S.mmp}
-function start(){setTimeout(()=>{if(running&&P.lvl>=5&&P.br==null)brOpen()},2500);if(P.map&&P.map!==MAPID&&MAPS[P.map])setMapNow(P.map);warInitFlags();$('create').hidden=true;$('ksel').hidden=true;hideCsel();P.x=clamp(P.x,X0+60,X1-60);P.y=clamp(P.y,Y0+60,Y1-60);cselOn=false;$('title').hidden=true;$('srv').hidden=true;$('sband').hidden=true;$('sver').hidden=true;$('create').hidden=true;buildSK();$('hud').hidden=false;cam.x=P.x;cam.y=P.y;running=true;const pb=$('bPk');pb.classList.toggle('on',!!P.pk);pb.querySelector('em').textContent=P.pk?'PK: Açık':'PK: Kapalı';uiDirty=true;log('Hoş geldin! Buradasın: '+MAP.n+' · '+MAP.zn[0]+'. Köyün dışındaki parlayan Metin Taşlarını bul ve kır!','#f7a3c4');log('Köydeki Tüccar iksir satar, Demirci silahını güçlendirir, Yol Ustası seni başka bölgelere ışınlar (mini haritaya basınca bölge haritası, M ile Dünya Haritası açılır).','#e8dcc0');log('Dikkat: rakip krallıkların oyuncuları köy dışında sana saldırır!',KING[P.king].c);save()}
+function start(){esBasla();setTimeout(()=>{if(running&&P.lvl>=5&&P.br==null)brOpen()},2500);if(P.map&&P.map!==MAPID&&MAPS[P.map])setMapNow(P.map);warInitFlags();$('create').hidden=true;$('ksel').hidden=true;hideCsel();P.x=clamp(P.x,X0+60,X1-60);P.y=clamp(P.y,Y0+60,Y1-60);cselOn=false;$('title').hidden=true;$('srv').hidden=true;$('sband').hidden=true;$('sver').hidden=true;$('create').hidden=true;buildSK();$('hud').hidden=false;cam.x=P.x;cam.y=P.y;running=true;const pb=$('bPk');pb.classList.toggle('on',!!P.pk);pb.querySelector('em').textContent=P.pk?'PK: Açık':'PK: Kapalı';uiDirty=true;log('Hoş geldin! Buradasın: '+MAP.n+' · '+MAP.zn[0]+'. Köyün dışındaki parlayan Metin Taşlarını bul ve kır!','#f7a3c4');log('Köydeki Tüccar iksir satar, Demirci silahını güçlendirir, Yol Ustası seni başka bölgelere ışınlar (mini haritaya basınca bölge haritası, M ile Dünya Haritası açılır).','#e8dcc0');log('Dikkat: rakip krallıkların oyuncuları köy dışında sana saldırır!',KING[P.king].c);save()}
 let saved=null;
 let pickC='war',pickK='red',pickR=5;
 const KDESC={red:'Ateş ve cesaret',blue:'Rüzgâr ve bilgelik',gold:'Toprak ve onur'};
@@ -5659,6 +5665,72 @@ $('tasio').onclick=async()=>{const T_=$('tasik');if(TASI.eski){let ok=false;try{
  if(tasB)return;tasB=true;$('tasio').disabled=true;try{const o=await tasiCoz(T_.value);if(running)throw new Error('Önce oyundan çıkıp sunucu seçme ekranına dön.');const R=tasiYaz(o);const ek=(R.var_.length?' Zaten alınmış: '+R.var_.join(', ')+'.':'')+(R.dolu.length?' Yuva olmadığı için alınamadı: '+R.dolu.join(', ')+'.':'');
   if(!R.al.length)throw new Error((ek||'Kodda alınacak karakter yok.').trim());T_.value='';tasDe('Taşındı: '+R.al.join(', ')+'.'+ek,1);setTimeout(()=>location.reload(),ek?5000:1800)}catch(e){tasDe(e.message);tasB=false;$('tasio').disabled=false}};
 if(!TASI.eski&&location.hash.startsWith('#tasi=')){const k=location.hash.slice(6);history.replaceState(null,'',location.pathname+location.search);tasiAc(k)}
+/* ---------- cihaz eşleme: aynı karakterler tarayıcıda ve uygulamada ----------
+   Kayıt cihazda kalır; eşlenmişse şifreli bir kopyası çevrimiçi sunucuda tek mesajda durur. Anahtar yalnızca koddan türetilir.
+   Her kaydın damgası [dönem, zaman]: oyuna giren cihaz dönemi bir artırır, büyük damga kazanır. Yeni cihaz girince eskisi oyundan çıkar. */
+const ESKEY='rose-es',ESAB='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const ES={k:'',id:'',key:null,e:0,mx:0,m:{},sid:Math.random().toString(36).slice(2),act:null,syn:false,dur:false,izin:false,kir:false,son:0,yaz:0,sub:'',ack:0};
+const esAnah=()=>{const a=[];for(let sv=0;sv<SRV.length;sv++){for(let i=0;i<SLOTS;i++)a.push(slotKey(sv,i));a.push(kKey(sv))}return a.concat([EPK,'rose-gwc','maymun-zindani-v1','seytan-kulesi-v1'])};
+const esSlot=k=>SRV.some((v,sv)=>[...Array(SLOTS).keys()].some(i=>slotKey(sv,i)===k));
+const esOz=s=>{if(s==null)return '';let a=2166136261,b=5381;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,16777619);b=(Math.imul(b,33)+c)|0}return s.length+'.'+(a>>>0).toString(36)+(b>>>0).toString(36)};
+const esBuyuk=(a,b)=>!b?true:!a?false:a[0]!==b[0]?a[0]>b[0]:a[1]>b[1];
+const esNorm=c=>{const k=String(c||'').toUpperCase().replace(/İ/g,'I').replace(/[^A-Z0-9]/g,'');return k.length===20&&[...k].every(x=>ESAB.includes(x))?k:''},esGoster=k=>k.match(/.{4}/g).join('-');
+const esKayit=()=>{if(ES.dur||!ES.k)return;try{localStorage.setItem(ESKEY,JSON.stringify({k:ES.k,e:ES.e,mx:ES.mx,m:ES.m}))}catch(_){}};
+async function esTuret(k){const h=async t=>new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t+k)));const a=await h('rose-es|id|');return {id:[...a.slice(0,16)].map(x=>x.toString(16).padStart(2,'0')).join(''),key:await crypto.subtle.importKey('raw',await h('rose-es|key|'),'AES-GCM',false,['encrypt','decrypt'])}}
+async function esSifrele(o,key){let b=new TextEncoder().encode(JSON.stringify(o)),t='R';if(window.CompressionStream&&window.DecompressionStream)try{b=await tasAkis(b,CompressionStream);t='Z'}catch(_){}
+ const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,b)),q=new Uint8Array(12+c.length);q.set(iv);q.set(c,12);let s='';for(let i=0;i<q.length;i+=8192)s+=String.fromCharCode.apply(null,q.subarray(i,i+8192));return t+btoa(s)}
+async function esCoz(p,key){if(!/^[RZ]/.test(p)||p.length>9e5)return null;try{const q=Uint8Array.from(atob(p.slice(1)),c=>c.charCodeAt(0));let b=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:q.subarray(0,12)},key,q.subarray(12)));if(p[0]==='Z')b=await tasAkis(b,DecompressionStream);
+ const o=JSON.parse(new TextDecoder().decode(b));return o&&o.v===1&&o.d&&typeof o.d==='object'&&o.act?o:null}catch(e){if(p[0]==='Z'&&!window.DecompressionStream)ES.eskiT=true;return null}}
+/* gelen değer geçerliyse saklanacak yazı, silinmişse null, geçersizse undefined */
+function esDeger(k,v){if(v===null)return null;if(typeof v!=='string'||v.length>8e5)return;if(k.endsWith('-king'))return KING[v]?v:undefined;const o=tasTemiz(tasJs(v));if(!o)return;if(esSlot(k)&&!(o.p&&CLS[o.p.cls]&&typeof o.p.name==='string'))return;return JSON.stringify(o)}
+/* bu cihazda değişen kayıtları damgala */
+function esTara(){if(!ES.k||ES.dur)return;let ch=false;for(const k of esAnah()){const h=esOz(tasOku(k)),m=ES.m[k];if(m?m[2]===h:!h)continue;
+  if(!running&&ES.syn&&!ch&&ES.e<ES.mx){ES.e=ES.mx=ES.mx+1;ES.act={e:ES.e,s:ES.sid}}ES.m[k]=[ES.e,Math.max(Date.now(),m?m[1]+1:0),h];ch=true}
+ if(ch){ES.kir=true;esKayit()}}
+async function esGonder(zorla){if(!ES.k||!ES.syn||ES.dur||!ES.kir||ES.mes||(!zorla&&Date.now()-ES.son<8000))return;ES.mes=true;ES.kir=false;ES.son=Date.now();
+ try{const d={};for(const k in ES.m){const v=tasOku(k);d[k]=[ES.m[k][0],ES.m[k][1],esOz(v)===ES.m[k][2]?v:undefined];if(d[k][2]===undefined){delete d[k];ES.kir=true}}
+  const id=ES.id,p=await esSifrele({v:1,u:epUid(),act:ES.act||{e:0,s:''},d},ES.key);if(ES.dur||!ES.syn||id!==ES.id||!roseMp.es.pub(id,p,true))ES.kir=true}catch(e){ES.kir=true}ES.mes=false}
+function esBirles(o){let ch=false;const oyun=running&&!ES.dur;for(const k of esAnah()){const g=o.d[k],m=ES.m[k];if(!Array.isArray(g)||!Number.isFinite(g[0])||!Number.isFinite(g[1])){if(m)ES.kir=true;continue}
+  if(oyun&&k===KEY){if(esBuyuk(g,m)){ES.m[k]=[ES.e,Math.max(g[1],m?m[1]:0)+1,m?m[2]:''];ES.kir=true}continue}
+  if(!esBuyuk(g,m)){if(esBuyuk(m,g))ES.kir=true;continue}const v=esDeger(k,g[2]);if(v===undefined)continue;const es=tasOku(k);
+  try{if(es!=null&&es!==v&&esSlot(k))localStorage.setItem('rose-es-yedek',JSON.stringify({k,t:Date.now(),d:es}));if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(_){continue}ES.m[k]=[g[0],g[1],esOz(v)];if(es!==v)ch=true}
+ ES.mx=Math.max(ES.mx,+o.act.e||0);esKayit();return ch}
+const esCiz=()=>{if(running)return;if(!$('csel').hidden)renderCsel();else if(!$('srv').hidden)renderSrv()};
+async function esGeldi(p,id,key){if(p[0]==='?'){if(p===ES.sor&&id===ES.id)setTimeout(()=>{if(roseMp.es.on()&&!ES.syn&&p===ES.sor&&!ES.bek){ES.syn=true;ES.kir=true;esDurum();esTara();esGonder(1)}},1500);return}
+ if(!p||id!==ES.id||ES.dur)return;ES.bek=(ES.bek|0)+1;const o=await esCoz(p,key);ES.bek--;if(id!==ES.id||ES.dur)return;if(!o){if(ES.eskiT)esDurum();else if(roseMp.es.on()&&!ES.syn&&!ES.bek){ES.syn=true;ES.kir=true;esDurum();esGonder(1)}return}
+ const a=o.act,at=running&&a.s!==ES.sid&&(a.e>ES.e||(a.e===ES.e&&String(a.s)>ES.sid));if(at){save();ES.dur=true}
+ if(!ES.act||a.e>ES.act.e)ES.act={e:+a.e||0,s:String(a.s)};if(!at)esTara();const ch=esBirles(o);
+ if(at){ES.dur=false;esKayit();ES.dur=true;running=false;$('esat').hidden=false;return}
+ const ilk=!ES.syn;if(ilk){ES.syn=true;esDurum()}if(ch)esCiz();if(ES.kir)esGonder(ilk)}
+function esBagla(){const {id,key}=ES;if(ES.sub===id)return;ES.sub=id;const R=roseMp.es,sor=()=>{if(ES.id!==id)return;ES.syn=false;ES.sor='?'+ES.sid+Math.random();setTimeout(()=>{if(ES.id===id)R.pub(id,ES.sor,false)},200)};R.sub(id,p=>esGeldi(p,id,key));R.conn(on=>{if(ES.id!==id)return;ES.syn=false;esDurum();if(on)sor()});if(R.on())sor()}
+async function esAc(k){const t=await esTuret(k);ES.k=k;ES.id=t.id;ES.key=t.key;esBagla()}
+/* oyuna girerken: bu cihaz sahipliği alır */
+function esBasla(){if(!ES.k||ES.dur)return;ES.e=ES.mx=ES.mx+1;ES.act={e:ES.e,s:ES.sid};ES.kir=true;esKayit();setTimeout(()=>{save();esGonder(1)},50)}
+setTimeout(()=>{const o=tasJs(tasOku(ESKEY)),k=o&&esNorm(o.k);if(k&&window.roseMp&&window.crypto&&crypto.subtle){ES.k=k;ES.e=+o.e||0;ES.mx=Math.max(ES.e,+o.mx||0);if(o.m&&typeof o.m==='object')ES.m=o.m;esTara();esAc(k).catch(()=>{})}},0);
+setInterval(()=>{if(ES.k&&!ES.dur){if(!running)esTara();esGonder()}},3000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&running&&ES.k&&!ES.dur){save();esGonder(1)}});
+/* eşitlenmeden oyuna girilirse eski kayıtla devam edilir; önce son hâli bekle */
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#cplay,#cgo,#cdelyes');if(!b||!ES.k||ES.syn||ES.izin)return;e.stopImmediatePropagation();e.preventDefault();if(ES.bekle)return;ES.bekle=true;const yz=b.textContent;b.textContent='Eşitleniyor…';const t0=Date.now(),iv=setInterval(()=>{const gec=Date.now()-t0>9000;if(!ES.syn&&!gec)return;clearInterval(iv);ES.bekle=false;b.textContent=yz;
+  if(ES.syn){if(b.id==='cplay')b.click()}else if(confirm('Diğer cihazdaki son kayda ulaşılamadı. Bu cihazdaki kayıtla devam edersen diğer cihazda oynadıkların kaybolabilir. Devam edilsin mi?')){ES.izin=true;b.click()}},200)},true);
+const esDe=(t,ok)=>{$('ese').style.color=ok?'#8fe08f':'';$('ese').textContent=t};
+function esDurum(){if($('esd').hidden||!ES.k)return;if(ES.syn)esDe('✓ Eşitlendi',1);else esDe(ES.eskiT?'Bu tarayıcı eski, kaydı açamıyor. Güncelleyip tekrar dene.':'Bağlanıyor…')}
+function esPen(){$('esd').hidden=false;const v=!!ES.k;$('esyok').hidden=v;$('esvar').hidden=!v;$('esin').value='';if(v)$('eskod').value=esGoster(ES.k);esDe('');
+ $('ess').textContent=v?'Bu kodu diğer cihazda "Cihaz Eşle"ye yazınca aynı karakterlerle oradan da oynarsın.':'Tarayıcıda ve uygulamada aynı karakterlerle oyna. Karakterlerinin olduğu cihazda kodu göster, diğer cihazda o kodu yaz.';esDurum()}
+const esOlur=()=>{if(window.roseMp&&window.crypto&&crypto.subtle)return true;esDe('Bu adreste cihaz eşleme çalışmıyor (https gerekli).');return false};
+$('sesle').onclick=esPen;$('esx').onclick=()=>{$('esd').hidden=true};$('esd').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape')$('esx').click();if(e.key==='Enter'&&e.target===$('esin'))$('esgir').click()});
+$('esyap').onclick=async()=>{if(!esOlur()||ES.mesg)return;if(!SRV.some((_,sv)=>srvCharCount(sv)))return esDe('Bu cihazda karakter yok. Kodu, karakterlerinin olduğu cihazda göster.');ES.mesg=true;try{const k=[...crypto.getRandomValues(new Uint8Array(20))].map(x=>ESAB[x&31]).join('');ES.m={};ES.e=ES.mx=1;ES.act={e:1,s:ES.sid};ES.k=k;esTara();await esAc(k);esPen()}catch(_){ES.k='';esDe('Kod oluşturulamadı, tekrar dene.')}ES.mesg=false};
+$('eskop').onclick=async()=>{const i=$('eskod');let ok=false;try{await navigator.clipboard.writeText(i.value);ok=true}catch(_){i.focus();i.select();try{ok=document.execCommand('copy')}catch(e){}}esDe(ok?'Kopyalandı.':'Kopyalanamadı, kodu elle yaz.',ok)};
+$('essil').onclick=()=>{if(!confirm('Bu cihazın eşlemesi kaldırılsın mı? Karakterlerin bu cihazda kalır ama artık diğer cihazla eşitlenmez.'))return;ES.k='';ES.id='';ES.syn=false;try{localStorage.removeItem(ESKEY)}catch(_){}esPen()};
+$('esgir').onclick=async()=>{if(!esOlur()||ES.mesg)return;const k=esNorm($('esin').value);if(!k)return esDe('Kod 20 harf ve rakamdan oluşur. Eksik ya da yanlış yazılmış.');ES.mesg=true;esDe('Kayıt aranıyor…',1);
+ try{const t=await esTuret(k);const o=await new Promise(res=>{let bit=false;const son=v=>{if(!bit){bit=true;res(v)}};roseMp.es.sub(t.id,async p=>{if(p&&p[0]!=='?'){const q=await esCoz(p,t.key);if(q)son(q);else if(ES.eskiT)son('eski')}});setTimeout(()=>son(null),12000)});
+  if(o==='eski')throw new Error('Bu tarayıcı eski, kaydı açamıyor. Güncelleyip tekrar dene.');if(!o)throw new Error(roseMp.es.on()?'Bu kodla kayıt bulunamadı. Diğer cihazda "✓ Eşitlendi" yazdığını kontrol et.':'Sunucuya bağlanılamadı. İnternetini kontrol et.');esKatil(k,o);esDe('Eşlendi! Karakterlerin geliyor…',1);setTimeout(()=>location.reload(),1500)}catch(e){esDe(e.message);ES.mesg=false}};
+/* bu cihazdaki karakterler silinmez: boş yuvalara kayar, yer yoksa eşleme yapılmaz */
+function esKatil(k,o){const W=[],m={};for(const a of esAnah()){const g=o.d[a];if(!Array.isArray(g))continue;const v=esDeger(a,g[2]);if(v===undefined)continue;m[a]=[+g[0]||0,+g[1]||0,esOz(v)];W.push([a,v])}
+ const son=a=>{const w=W.find(x=>x[0]===a);return w?w[1]:null};for(let sv=0;sv<SRV.length;sv++)for(let i=0;i<SLOTS;i++){const a=slotKey(sv,i),d=slotData(sv,i),x=tasOku(a);if(!d)continue;if(son(a)===x)continue;
+  let y=-1;for(let j=0;j<SLOTS;j++){const b=slotKey(sv,j);if(son(b)==null&&(j===i||!slotData(sv,j))){y=j;break}}if(y<0)throw new Error('Yuva yetmiyor: bu cihazdaki "'+d.p.name+'" için '+SRV[sv].n+' sunucusunda boş yer yok. Önce bir karakteri sil.');const b=slotKey(sv,y),w=W.find(q=>q[0]===b);if(w)w[1]=x;else W.push([b,x]);if(y!==i&&son(a)==null){const w2=W.find(q=>q[0]===a);if(!w2)W.push([a,null])}}
+ const L=epGet(),wE=W.find(q=>q[0]===EPK),R=tasJs(wE&&wE[1]);if(L.b>0&&R&&!(R.used||[]).some(u=>L.used.includes(u))){R.b=Math.min(EPMAX,(+R.b||0)+L.b);R.used=(R.used||[]).concat(L.used);wE[1]=JSON.stringify(R)}
+ const e=+o.act.e||0;W.push([ESKEY,JSON.stringify({k,e,mx:e,m})]);if(typeof o.u==='string'&&/^[a-z0-9]{4,40}$/i.test(o.u))W.push(['rose-web-uid',o.u]);
+ const geri=W.map(([a])=>[a,tasOku(a)]),koy=([a,v])=>v==null?localStorage.removeItem(a):localStorage.setItem(a,v);try{W.forEach(koy)}catch(_){try{geri.forEach(koy)}catch(e){}throw new Error('Tarayıcı kaydı saklayamadı. Hiçbir şey değişmedi.')}}
 $('sback').onclick=()=>{$('sbox').hidden=false;$('bye').hidden=true};
 $('tsrv').onclick=showSrv;
 $('pname').addEventListener('keydown',e=>{if(e.key==='Enter')$('cgo').click()});

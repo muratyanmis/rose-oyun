@@ -106,6 +106,8 @@ const db={
 const user={id:async()=>UID,isOwner:async()=>false};
 let started=false;const start=()=>{if(started)return;started=true;M.sub(T.pres+'+');M.sub(T.hello);M.sub(T.db+'#');M.connect()};
 window.claude={use:async n=>{start();return n==='room'?room:n==='db'?db:n==='user'?user:null}};
-window.roseMp={peer:PEER,uid:UID,state:()=>({on:M.on,peers:peers.size,docs:docs.size,ready:dbReady})};
+/* cihaz eşleme (index.html, ES): şifreli kayıt tek bir kalıcı mesajda durur */
+const es={on:()=>M.on,sub:(id,f)=>{const t=NS+'es/'+id;M.onx('msg',(k,p)=>{if(k===t)f(p)});M.sub(t);start()},conn:f=>M.onx('conn',f),pub:(id,p,ret)=>!!M.pub(NS+'es/'+id,p,ret)};
+window.roseMp={es,peer:PEER,uid:UID,state:()=>({on:M.on,peers:peers.size,docs:docs.size,ready:dbReady})};
 addEventListener('pagehide',()=>{if(M.on){M.pub(T.pres+PEER,'');M.send(new Uint8Array([0xe0,0]))}});
 })();
