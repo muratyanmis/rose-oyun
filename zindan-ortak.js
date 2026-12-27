@@ -29,8 +29,12 @@ export function zindanOrtak(S){
   const ele=(h,o,sc)=>{if(!h||!o)return;h.updateWorldMatrix(true,false);const w=h.getWorldScale(new THREE.Vector3()).x||1;o.scale.multiplyScalar(sc/w);o.position.multiplyScalar(1/w);h.add(o)};
   if(oy1.w)for(const s of oy1.w.children.filter(o=>o.isSprite))ele(sag,s,1);if(S.yay){yay=S.yay;yay.traverse(o=>{o.userData.ben=1;if(o.isMesh)o.visible=true});yay.position.set(0,0,0);ele(sol,yay,1)}
   Z.ben=b;Z.k=1+Math.max(0,b.lvl-65)*.012;Z.hazir=true;if(S.gelince)S.gelince(b);return true})().catch(e=>{console.warn('karakter getirilemedi',e);return false});
+ /* silah artısı ve efsun: vuruşun çarpanı, kritik ve delici. bec: beceri vuruşu. S.tur: yaratığın türü (oni, bst) */
+ let becT=-9,gosT=0;const gu=()=>(Z.ben&&Z.ben.guc)||{k:1,bec:1,cr:0,pr:0,hiz:1};Z.hiz=()=>gu().hiz||1;
+ Z.vurus=(m,bec)=>{const g=gu(),y=k=>+g[k]||0;let e=y('el');if(m.tip==='metin')e+=y('tas');else e+=y(S.tur);if(m.boss)e+=y('bos');if(bec)becT=sa;if(sa-becT<5)e+=y('sb');
+  const kr=R()<Math.min(.95,.2+y('cr')),dl=!kr&&R()<y('pr');return {kr,c:g.k*(bec?g.bec:1)*(1+e/100)*(1+y('mob')/100)*(kr?2:dl?1.2:1)}};
  /* her karede, oyuncuTik'ten sonra */
- Z.tik=dt=>{yerTik(dt);if(!mix)return;if(P.at>at0+.05){const a=Z.ben.atk,c=S.yayli&&S.yayli()?'Spellcast_Shoot':a[(S.kombo?S.kombo():0)%a.length]||a[0];vurAnim(c,Math.max(.4,P.at))}at0=P.at;if(yay){const y=!!(S.yayli&&S.yayli());for(const o of silah)o.visible=!y}
+ Z.tik=dt=>{yerTik(dt);if(gosT){gosT=0;const g=gu(),h=Math.round((g.k*(1+((+g.mob||0)+(+g.el||0)+(+g[S.tur]||0))/100)-1)*100);if(h>0)S.logla('Silah artın ve efsunların: +%'+h+' hasar'+(g.cr>=.01?', +%'+Math.round(g.cr*100)+' kritik':''),'#ffd98a')}if(!mix)return;if(P.at>at0+.05){const a=Z.ben.atk,c=S.yayli&&S.yayli()?'Spellcast_Shoot':a[(S.kombo?S.kombo():0)%a.length]||a[0];vurAnim(c,Math.max(.4,P.at)/Z.hiz())}at0=P.at;if(yay){const y=!!(S.yayli&&S.yayli());for(const o of silah)o.visible=!y}
   const hiz=Math.hypot(P.x-(Z.px??P.x),P.z-(Z.pz??P.z))/Math.max(dt,.001);Z.px=P.x;Z.pz=P.z;Z.hz=(Z.hz||0)+(Math.min(hiz,12)-(Z.hz||0))*Math.min(1,dt*14);tek-=dt;
   if(tek<=0){if(P.binili||P.olu||Z.hz<.5)taban('Idle',1);else if(Z.hz<3)taban('Walking_A',Math.max(.6,Z.hz/2));else taban('Running_A',Math.min(1.4,Math.max(.8,Z.hz/5.4)))}
   mix.update(dt);if(P.binili)otur(L);kok.position.y=P.binili?.02:0};
@@ -43,7 +47,7 @@ export function zindanOrtak(S){
  const altinAl=(n,x,z)=>{n=Math.round(n);if(n>0&&yolla({g:n})){Z.altin+=n;S.hasarYaz(x,1.9,z,'+'+n.toLocaleString('tr-TR')+' altın',5)}};
  Z.dus=(x,z,g)=>{if(!Z.ben||!g)return;const s=new THREE.Sprite(new THREE.SpriteMaterial({map:doku(Z.ben.ikon[g.ic]),depthWrite:false}));s.scale.setScalar(.75);const h=new THREE.Mesh(new THREE.RingGeometry(.42,.52,28),new THREE.MeshBasicMaterial({color:'#ffd34d',transparent:true,opacity:.8,side:THREE.DoubleSide,depthWrite:false}));h.rotation.x=-Math.PI/2;h.position.y=.06;const q=new THREE.Group();q.add(s,h);q.position.set(x,0,z);scene.add(q);Z.yerde.push({g,q,s,x,z,t:0});if(Z.yerde.length>40)kaldir(0)};
  const kaldir=i=>{const e=Z.yerde.splice(i,1)[0];scene.remove(e.q);e.s.material.dispose();e.q.children[1].geometry.dispose();e.q.children[1].material.dispose()};
- Z.temizle=()=>{while(Z.yerde.length)kaldir(0);Z.toplanan=[];Z.altin=0};let uy=-9,sa=0;
+ Z.temizle=()=>{while(Z.yerde.length)kaldir(0);Z.toplanan=[];Z.altin=0;gosT=1;becT=-9};let uy=-9,sa=0;
  function yerTik(dt){sa+=dt;for(let i=Z.yerde.length-1;i>=0;i--){const e=Z.yerde[i];e.t+=dt;e.s.position.y=.6+Math.sin(sa*4+e.x)*.08+Math.max(0,1-e.t*2.5)*Math.sin(e.t*7)*1.1;if(P.olu||e.t<.5||Math.hypot(e.x-P.x,e.z-P.z)>1.6)continue;
    if(!yerVar(e.g.it)){if(sa-uy>4){uy=sa;S.logla('Çantan dolu: '+e.g.ad+' alınamadı.','#ff8a7a')}continue}
    if(!al(e.g))continue;S.hasarYaz(e.x,1.5,e.z,'+ '+e.g.ad,6);S.sesCal(700,.18,'sine',.07,1300);kaldir(i)}}
